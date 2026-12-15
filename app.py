@@ -1,4 +1,4 @@
-"""ReasonCheck Streamlit UI entrypoint (Phase 7).
+"""VerdictReason Streamlit UI entrypoint (Phase 7).
 
 Provides a clean, authoritative legal research interface for Indian bail
 jurisprudence with lazy-loaded FastEmbed/ChromaDB singletons, 4 clickable
@@ -81,10 +81,10 @@ def _extract_reasoning_excerpt(document: str) -> str:
 
 
 def render_welcome() -> None:
-    st.title("ReasonCheck")
+    st.title("VerdictReason")
     st.subheader("Court Reasoning Analyser for Indian Bail Jurisprudence")
     st.markdown(
-        "ReasonCheck retrieves relevant bail orders from a curated corpus of Indian "
+        "VerdictReason retrieves relevant bail orders from a curated corpus of Indian "
         "Supreme Court and High Court judgments and synthesises recurring judicial "
         "reasoning themes anchored to verifiable case citations."
     )
@@ -153,7 +153,7 @@ def render_results(response: dict[str, Any]) -> None:
     status = response.get("status")
 
     if status == "blocked":
-        st.warning(response.get("message") or "Query blocked by ReasonCheck guardrails.")
+        st.warning(response.get("message") or "Query blocked by VerdictReason guardrails.")
         return
 
     if status == "no_match":
@@ -189,7 +189,7 @@ def render_footer() -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="ReasonCheck — Bail Reasoning Analyser", layout="wide")
+    st.set_page_config(page_title="VerdictReason — Bail Reasoning Analyser", layout="wide")
 
     if "query_input" not in st.session_state:
         st.session_state["query_input"] = ""

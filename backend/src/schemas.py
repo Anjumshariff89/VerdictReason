@@ -1,4 +1,4 @@
-"""Pydantic v2 request and response schemas for ReasonCheck API."""
+"""Pydantic v2 request and response schemas for VerdictReason API."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-# ReasonCheck — Zero-Docker Production Deployment Guide
+# VerdictReason — Zero-Docker Production Deployment Guide
 
 **Architecture:** Supabase (PostgreSQL + `pgvector`) · Render Free Web Service (FastAPI, Python 3.11, 512 MB RAM) · Vercel (Next.js)
 
@@ -68,4 +68,4 @@ This verifies:
 - `OPTIONS /api/analyze` returns `Access-Control-Allow-Origin` matching your Vercel origin.
 - Adversarial guardrails block judge-bias queries in `< 5s`.
 - Warm `POST /api/analyze` completes in `< 5s`.
-- Next.js frontend returns `200` and renders the ReasonCheck UI (with cold-start loading feedback).
+- Next.js frontend returns `200` and renders the VerdictReason UI (with cold-start loading feedback).

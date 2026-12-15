@@ -123,7 +123,7 @@ def ingest_chunks(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Ingest ReasonCheck chunks into Supabase")
+    parser = argparse.ArgumentParser(description="Ingest VerdictReason chunks into Supabase")
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument("--dry-run", action="store_true", help="Embed without calling Supabase")
     args = parser.parse_args()

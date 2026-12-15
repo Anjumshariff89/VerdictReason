@@ -1,4 +1,4 @@
-"""ReasonCheck FastAPI backend entrypoint."""
+"""VerdictReason FastAPI backend entrypoint."""
 
 from __future__ import annotations
 
@@ -13,12 +13,22 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from postgrest.exceptions import APIError as PostgrestAPIError
 
+from src.auth import (
+    AuthError,
+    ForgotPasswordRequest,
+    LoginRequest,
+    register_with_password,
+    send_password_reset,
+    sign_in_with_password,
+    sign_out_token,
+    verify_access_token,
+)
 from src.generator import synthesize_reasoning
 from src.guardrails import RESEARCH_DISCLAIMER, validate_query, validate_response
 from src.retriever import get_cached_embedder, retrieve_judgments
@@ -44,7 +54,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="ReasonCheck API",
+    title="VerdictReason API",
     description="AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence",
     version="0.1.0",
     lifespan=lifespan,
@@ -75,7 +85,7 @@ def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
 @app.get("/health")
 def health() -> dict[str, str]:
     """Health-check endpoint for local and Render monitoring."""
-    return {"status": "ok", "service": "ReasonCheck API"}
+    return {"status": "ok", "service": "VerdictReason API"}
 
 
 @app.post("/api/retrieve", response_model=RetrieveResponse)
@@ -169,6 +179,58 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
     )
 
 
+@app.post("/api/auth/login")
+def auth_login_endpoint(payload: LoginRequest) -> JSONResponse:
+    """Optional Supabase Auth email/password sign-in."""
+    try:
+        data = sign_in_with_password(payload.email, payload.password)
+        return JSONResponse(status_code=200, content=data)
+    except AuthError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+
+
+@app.post("/api/auth/register")
+def auth_register_endpoint(payload: LoginRequest) -> JSONResponse:
+    """Register a new Supabase Auth email/password user."""
+    try:
+        data = register_with_password(payload.email, payload.password)
+        return JSONResponse(status_code=200, content=data)
+    except AuthError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+
+
+@app.get("/api/auth/me")
+def auth_me_endpoint(authorization: str | None = Header(default=None)) -> JSONResponse:
+    """Verify active Supabase Auth bearer token."""
+    token = ""
+    if authorization and authorization.lower().startswith("bearer "):
+        token = authorization[7:].strip()
+    try:
+        data = verify_access_token(token)
+        return JSONResponse(status_code=200, content=data)
+    except AuthError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+
+
+@app.post("/api/auth/logout")
+def auth_logout_endpoint(authorization: str | None = Header(default=None)) -> JSONResponse:
+    """Sign out active Supabase Auth session."""
+    token = None
+    if authorization and authorization.lower().startswith("bearer "):
+        token = authorization[7:].strip()
+    return JSONResponse(status_code=200, content=sign_out_token(token))
+
+
+@app.post("/api/auth/forgot-password")
+def auth_forgot_password_endpoint(payload: ForgotPasswordRequest) -> JSONResponse:
+    """Send password reset email via Supabase Auth."""
+    try:
+        data = send_password_reset(payload.email, payload.redirect_to)
+        return JSONResponse(status_code=200, content=data)
+    except AuthError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+
+
 # Mount static Next.js export (frontend/out) AFTER all /api/* and /health routes
 FRONTEND_OUT_DIR = REPO_ROOT / "frontend" / "out"
 if FRONTEND_OUT_DIR.is_dir():
@@ -176,4 +238,4 @@ if FRONTEND_OUT_DIR.is_dir():
 else:
     @app.get("/")
     def root_fallback() -> dict[str, str]:
-        return {"status": "ok", "service": "ReasonCheck API"}
+        return {"status": "ok", "service": "VerdictReason API"}

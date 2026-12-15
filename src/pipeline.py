@@ -1,4 +1,4 @@
-"""End-to-end ReasonCheck query pipeline wiring guardrails, retrieval, and synthesis."""
+"""End-to-end VerdictReason query pipeline wiring guardrails, retrieval, and synthesis."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
-PROBLEM STATEMENT: ReasonCheck – An AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence
+PROBLEM STATEMENT: VerdictReason – An AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence
 
 OVERVIEW
 
-ReasonCheck is an AI-powered Retrieval-Augmented Generation (RAG) legal research assistant that helps users analyse how Indian courts reason when granting or rejecting bail across different crime categories.
+VerdictReason is an AI-powered Retrieval-Augmented Generation (RAG) legal research assistant that helps users analyse how Indian courts reason when granting or rejecting bail across different crime categories.
 Instead of manually reading through lengthy court orders or relying on keyword-heavy legal portals, users can ask natural-language questions about judicial reasoning—such as why courts deny bail in narcotics cases or what factors support anticipatory bail in fraud cases. The system retrieves relevant bail orders from a fixed corpus of Indian court judgments, synthesises the recurring judicial themes, and anchors every point to a verifiable case reference.
 It also provides statutory transition context, explicitly noting where retrieved judgments cite provisions under the Indian Penal Code (IPC) or Code of Criminal Procedure (CrPC) that have since been replaced by the Bharatiya Nyaya Sanhita (BNS) and Bharatiya Nagarik Suraksha Sanhita (BNSS).
 
@@ -10,7 +10,7 @@ PROBLEM
 
 Indian bail orders are dense, fact-specific judicial narratives that weigh multiple factors—such as offence gravity, custody duration, parity with co-accused, flight risk, and statutory bars under special legislation.
 Traditional legal search tools return long lists of raw documents based on keyword matches, forcing students, researchers, and litigants to read dozens of orders manually to spot patterns in reasoning. Meanwhile, general-purpose AI chatbots often fabricate citations, present probabilistic statistics as legal rules, speculate on judicial bias, or confuse repealed IPC/CrPC sections with current BNS/BNSS provisions.
-ReasonCheck addresses this gap through natural-language query understanding, hybrid semantic, keyword, and metadata search, strict corpus grounding, and automated statutory transition notices.
+VerdictReason addresses this gap through natural-language query understanding, hybrid semantic, keyword, and metadata search, strict corpus grounding, and automated statutory transition notices.
 
 USERS
 
@@ -98,7 +98,7 @@ UI REQUIREMENTS
 
 The application must provide a clean, readable, and authoritative interface built for structured legal research using React + Vite + TypeScript, Tailwind CSS + shadcn/ui, and Lucide React, communicating with the FastAPI backend over REST APIs.
  * Welcome Screen
- * ReasonCheck branding and subtitle (Court Reasoning Analyser for Indian Bail Jurisprudence).
+ * VerdictReason branding and subtitle (Court Reasoning Analyser for Indian Bail Jurisprudence).
  * Short overview explaining how it synthesises judicial reasoning from retrieved judgments.
  * Clear disclaimer stating that outputs reflect retrieved historical judgments only and do not constitute legal advice.
  * Example Prompts
@@ -166,7 +166,7 @@ Overall Architecture:
 Important implementation note:
  * Do not use text-embedding-004; it has been retired. Use the currently supported Gemini embedding model (gemini-embedding-2) and keep the embedding model and dimensions consistent during document indexing and query processing. Verify the exact Gemini Flash model ID before implementation (gemini-2.5-flash is deprecated; use a current Gemini Flash model such as gemini-3.5-flash-lite or gemini-3.8-flash).
 Final deployment decision:
- * Vercel + Render + Supabase. This gives ReasonCheck a separate frontend, backend, and cloud database without requiring Docker.
+ * Vercel + Render + Supabase. This gives VerdictReason a separate frontend, backend, and cloud database without requiring Docker.
 
 RAG ARCHITECTURE
 

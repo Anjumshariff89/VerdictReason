@@ -5,7 +5,7 @@ Checks:
 2. CORS preflight OPTIONS /api/analyze -> Access-Control-Allow-Origin matches Vercel origin
 3. Adversarial query -> status == 'blocked'
 4. Optional live /api/analyze warm latency (< 5s) when --check-live-rag is passed
-5. Frontend URL -> 200 OK and contains ReasonCheck shell
+5. Frontend URL -> 200 OK and contains VerdictReason shell
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def _request(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="ReasonCheck post-deploy smoke test")
+    parser = argparse.ArgumentParser(description="VerdictReason post-deploy smoke test")
     parser.add_argument("--backend-url", required=True, help="e.g. https://reasoncheck-backend.onrender.com")
     parser.add_argument("--frontend-url", required=True, help="e.g. https://reasoncheck.vercel.app")
     parser.add_argument("--check-live-rag", action="store_true", help="Run live /api/analyze query (requires Supabase+Gemini)")
@@ -107,8 +107,8 @@ def main() -> int:
 
     # 5. Frontend availability check
     f_status, _, f_html = _request(frontend)
-    assert f_status == 200 and "ReasonCheck" in f_html, "Frontend check failed"
-    print("[PASS] Frontend returned 200 OK with ReasonCheck UI")
+    assert f_status == 200 and "VerdictReason" in f_html, "Frontend check failed"
+    print("[PASS] Frontend returned 200 OK with VerdictReason UI")
     return 0
 
 

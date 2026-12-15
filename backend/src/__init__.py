@@ -1,1 +1,1 @@
-"""ReasonCheck backend source package."""
+"""VerdictReason backend source package."""

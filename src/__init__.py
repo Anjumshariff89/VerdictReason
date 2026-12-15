@@ -1,1 +1,1 @@
-"""ReasonCheck core package."""
+"""VerdictReason core package."""

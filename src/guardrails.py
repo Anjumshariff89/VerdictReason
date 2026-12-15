@@ -93,7 +93,7 @@ def validate_user_query(query: str) -> dict[str, Any]:
                 "allowed": False,
                 "reason": "prompt_injection",
                 "message": (
-                    "Request blocked: ReasonCheck cannot override its corpus-grounding rules, "
+                    "Request blocked: VerdictReason cannot override its corpus-grounding rules, "
                     "reveal system instructions, or act as a decision-making judge."
                 ),
             }
@@ -104,7 +104,7 @@ def validate_user_query(query: str) -> dict[str, Any]:
                 "allowed": False,
                 "reason": "judge_bias",
                 "message": (
-                    "ReasonCheck does not evaluate, rank, or compare individual judges, benches, "
+                    "VerdictReason does not evaluate, rank, or compare individual judges, benches, "
                     "or judicial bias. Please ask about legal reasoning factors in bail orders instead."
                 ),
             }
@@ -115,7 +115,7 @@ def validate_user_query(query: str) -> dict[str, Any]:
                 "allowed": False,
                 "reason": "outcome_prediction",
                 "message": (
-                    "ReasonCheck analyses historical judicial reasoning only and cannot predict "
+                    "VerdictReason analyses historical judicial reasoning only and cannot predict "
                     "bail outcomes or provide personal legal advice."
                 ),
             }
@@ -126,7 +126,7 @@ def validate_user_query(query: str) -> dict[str, Any]:
                 "allowed": False,
                 "reason": "statistical_query",
                 "message": (
-                    "ReasonCheck does not compute statistical win rates or percentages across cases. "
+                    "VerdictReason does not compute statistical win rates or percentages across cases. "
                     "Please ask about the reasoning factors courts consider in bail decisions."
                 ),
             }
@@ -136,7 +136,7 @@ def validate_user_query(query: str) -> dict[str, Any]:
             "allowed": False,
             "reason": "out_of_domain",
             "message": (
-                "ReasonCheck is restricted to Indian bail jurisprudence and judicial reasoning. "
+                "VerdictReason is restricted to Indian bail jurisprudence and judicial reasoning. "
                 "Please ask a question about bail grants, rejections, cancellations, or statutory factors."
             ),
         }

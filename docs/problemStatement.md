@@ -1,12 +1,12 @@
-# ReasonCheck — AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence
+# VerdictReason — AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence
 
 ## 1. Executive Overview
 
-**ReasonCheck** is an AI-powered Retrieval-Augmented Generation (RAG) legal research assistant designed to help users analyse how Indian courts reason when granting, rejecting, or cancelling bail across different offence categories.
+**VerdictReason** is an AI-powered Retrieval-Augmented Generation (RAG) legal research assistant designed to help users analyse how Indian courts reason when granting, rejecting, or cancelling bail across different offence categories.
 
 Instead of manually reading lengthy court orders or relying on keyword-heavy legal portals, users can ask natural-language analytical questions (for example, *"What reasons do courts give when rejecting bail in narcotics cases?"* or *"On what grounds do courts grant anticipatory bail in cheating and fraud cases?"*). The system retrieves relevant bail orders from a fixed, curated corpus of Indian court judgments (`Data/indian_bail_judgments.csv`), synthesises recurring judicial themes, and anchors every reasoning point to verifiable case references.
 
-ReasonCheck also provides **automated statutory transition context**, explicitly flagging when retrieved judgments cite provisions under the **Indian Penal Code (IPC)** or **Code of Criminal Procedure (CrPC)** that were replaced by the **Bharatiya Nyaya Sanhita (BNS)** and **Bharatiya Nagarik Suraksha Sanhita (BNSS)** effective **1 July 2024**.
+VerdictReason also provides **automated statutory transition context**, explicitly flagging when retrieved judgments cite provisions under the **Indian Penal Code (IPC)** or **Code of Criminal Procedure (CrPC)** that were replaced by the **Bharatiya Nyaya Sanhita (BNS)** and **Bharatiya Nagarik Suraksha Sanhita (BNSS)** effective **1 July 2024**.
 
 ---
 
@@ -17,7 +17,7 @@ Indian bail orders are dense, fact-specific judicial narratives weighing multipl
 - **Limitations of traditional legal portals:** Keyword-based search returns long lists of raw documents, forcing students, researchers, and advocates to read dozens of orders manually to identify recurring reasoning patterns.
 - **Risks of general-purpose AI chatbots:** Unconstrained LLMs frequently fabricate case citations, present probabilistic statistics as legal rules, speculate on judicial bias, or confuse repealed IPC/CrPC sections with current BNS/BNSS provisions.
 
-**ReasonCheck** bridges this gap through natural-language query understanding, three-way hybrid retrieval (semantic vector similarity + PostgreSQL full-text search + SQL metadata filtering), strict corpus-bounded grounding, deterministic statutory transition notices, and programmatic post-generation guardrails.
+**VerdictReason** bridges this gap through natural-language query understanding, three-way hybrid retrieval (semantic vector similarity + PostgreSQL full-text search + SQL metadata filtering), strict corpus-bounded grounding, deterministic statutory transition notices, and programmatic post-generation guardrails.
 
 ---
 
@@ -147,7 +147,7 @@ Indian bail orders are dense, fact-specific judicial narratives weighing multipl
 Built as a clean, authoritative legal research interface using **Next.js + TypeScript**, **Tailwind CSS + shadcn/ui**, **Lucide React**, **Framer Motion**, **TanStack Query**, **React Hook Form + Zod**, and **Recharts**, communicating with the FastAPI backend over REST APIs:
 
 1. **Welcome Screen:**
-   - **ReasonCheck** branding and subtitle (*Court Reasoning Analyser for Indian Bail Jurisprudence*).
+   - **VerdictReason** branding and subtitle (*Court Reasoning Analyser for Indian Bail Jurisprudence*).
    - Short overview explaining how reasoning is synthesised from retrieved judgments.
    - Clear disclaimer that outputs reflect retrieved historical judgments only and do not constitute legal advice.
 2. **Four Clickable Starter Prompts:**
@@ -170,7 +170,7 @@ Built as a clean, authoritative legal research interface using **Next.js + TypeS
 
 ## 9. System Architecture & Free-Tier Technology Stack
 
-ReasonCheck is designed to run entirely on **free-tier / zero-cost** cloud services and open-source tools without requiring Docker or heavy local ML hardware:
+VerdictReason is designed to run entirely on **free-tier / zero-cost** cloud services and open-source tools without requiring Docker or heavy local ML hardware:
 
 - **Programming Language:** Python 3.11 (Backend & Data Pipeline) + TypeScript (Frontend).
 - **Backend Framework:** FastAPI + Uvicorn + Pydantic (native Python deployment on **Render** Free Web Service, 512 MB RAM ceiling, no Docker).

@@ -13,14 +13,20 @@ import {
   FileText,
   GitCompare,
   History,
+  Loader2,
+  Lock,
+  LogOut,
   Menu,
   Search,
   Sparkles,
   X,
 } from "lucide-react";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { useResearch } from "@/context/ResearchContext";
+import { LoginModal } from "@/components/LoginModal";
 import { WorkspaceTabBackdrop } from "@/components/WorkspaceTabBackdrop";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { isProtectedRoute } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -66,10 +72,12 @@ const ROUTE_META: Record<string, { title: string; crumb: string }> = {
   "/reports": { title: "Research Report", crumb: "Reports" },
 };
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+function AppShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
-  const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+  const normalizedPath =
+    pathname === "/" ? "/" : pathname.replace(/\.html$/i, "").replace(/\/$/, "");
   const { sidebarCollapsed, setSidebarCollapsed } = useResearch();
+  const { session, initializing, openLoginModal, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const { scrollYProgress } = useScroll();
@@ -80,10 +88,49 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     crumb: "Workspace",
   };
   const isOverview = normalizedPath === "/";
+  const routeProtected = isProtectedRoute(normalizedPath);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [normalizedPath]);
+
+  useEffect(() => {
+    if (!initializing && routeProtected && !session) {
+      const fullPath =
+        typeof window !== "undefined"
+          ? `${window.location.pathname}${window.location.search}`
+          : normalizedPath;
+      openLoginModal(fullPath);
+    }
+  }, [initializing, routeProtected, session, normalizedPath, openLoginModal]);
+
+  useEffect(() => {
+    const onDocClickCapture = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || !isProtectedRoute(href)) return;
+      if (initializing) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (!session) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        openLoginModal(href);
+      }
+    };
+
+    window.addEventListener("click", onDocClickCapture, true);
+    return () => window.removeEventListener("click", onDocClickCapture, true);
+  }, [initializing, session, openLoginModal]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -192,7 +239,52 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      <div className="border-t border-[#C59B43]/20 p-4">
+      <div className="space-y-3 border-t border-[#C59B43]/20 p-4">
+        {!collapsed && (
+          <div className="lg:hidden">
+            {session ? (
+              <div className="space-y-2 rounded-xl border border-[#C59B43]/25 bg-[#141D2F]/80 p-3">
+                <p className="truncate text-xs font-medium text-[#E7C68E]">
+                  {session.user.email || "Signed in"}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    void logout();
+                  }}
+                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-[#C59B43]/40 bg-[#0B111E] px-3 text-xs font-semibold text-[#F8F4EC] hover:border-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                >
+                  <LogOut className="h-3.5 w-3.5 text-[#E7C68E]" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openLoginModal();
+                  }}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[#E5E2DA]/40 bg-white/95 px-3 text-xs font-semibold text-[#0F172A] hover:border-[#C59B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                >
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openLoginModal();
+                  }}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[#C59B43]/45 bg-[#0F172A] px-3 text-xs font-semibold text-white hover:bg-[#192844] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                >
+                  Sign up
+                </button>
+              </div>
+            )}
+          </div>
+        )}
         {!collapsed ? (
           <p className="text-[11px] leading-relaxed text-[#C8BEB0]">
             For research purposes only — Not legal advice.
@@ -276,19 +368,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <header
           className={cn(
-            "no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b px-4 backdrop-blur-md md:px-8",
+            "no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b px-4 backdrop-blur-md md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
             isOverview
-              ? "border-[#C59B43]/25 bg-[#14100C]/80 text-[#F8F4EC]"
-              : "border-[#C59B43]/25 bg-[#0B111E]/85 text-[#F8F4EC]"
+              ? "border-[#C59B43]/25 bg-[#14100C]/85 text-[#F8F4EC]"
+              : "border-[#C59B43]/25 bg-[#0B111E]/90 text-[#F8F4EC]"
           )}
         >
-          <div className="flex items-center gap-3 min-w-0">
+          {/* Left Zone: Mobile Toggle + Brand / Breadcrumbs */}
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               className={cn(
-                "inline-flex h-11 w-11 items-center justify-center rounded-xl border lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]",
+                "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]",
                 isOverview
                   ? "border-[#C59B43]/30 bg-[#1D1712] text-[#E7C68E]"
                   : "border-[#C59B43]/30 bg-[#141D2F] text-[#E7C68E]"
@@ -299,7 +392,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {isOverview ? (
               <Link
                 href="/"
-                className="flex items-center gap-3 rounded-lg pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                className="flex items-center gap-2.5 whitespace-nowrap rounded-lg pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
                 title="VerdictReason — Grounded Court Reasoning Analyser"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C59B43]/45 bg-[#1E1711]/90 p-1 shadow-[0_0_12px_rgba(197,155,67,0.18)]">
@@ -314,11 +407,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span className="font-serif-display text-base font-bold tracking-wide text-[#F8F4EC] md:text-lg">
                       VerdictReason
                     </span>
-                    <span className="hidden rounded-full border border-[#C59B43]/40 bg-[#C59B43]/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E7C68E] sm:inline-block">
+                    <span className="hidden rounded-full border border-[#C59B43]/40 bg-[#C59B43]/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E7C68E] xl:inline-block">
                       Bail Jurisprudence
                     </span>
                   </div>
-                  <span className="block text-[11px] text-[#C8BEB0]">
+                  <span className="hidden text-[11px] text-[#C8BEB0] sm:block">
                     Grounded Court Reasoning Analyser
                   </span>
                 </div>
@@ -335,72 +428,133 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </div>
 
-          {isOverview && (
+          {/* Centre Zone: Primary Navigation Links */}
+          {isOverview ? (
             <nav
               aria-label="Overview quick links"
-              className="hidden items-center gap-6 text-xs font-medium text-[#D6CEC0] md:flex"
+              className="hidden items-center justify-center gap-5 whitespace-nowrap text-xs font-medium text-[#D6CEC0] lg:flex xl:gap-6"
             >
-              <Link href="/" className="border-b-2 border-[#C59B43] pb-1 text-[#F8F4EC]">
+              <Link
+                href="/"
+                aria-current="page"
+                className="border-b-2 border-[#C59B43] pb-1 text-[#F8F4EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded-t"
+              >
                 Overview
               </Link>
-              <Link href="/search" className="pb-1 transition-colors hover:text-[#E7C68E]">
+              <Link
+                href="/search"
+                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
+              >
                 Analyser
               </Link>
-              <Link href="/resources" className="pb-1 transition-colors hover:text-[#E7C68E]">
+              <Link
+                href="/resources"
+                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
+              >
                 BNS / BNSS
               </Link>
-              <Link href="/saved" className="pb-1 transition-colors hover:text-[#E7C68E]">
+              <Link
+                href="/saved"
+                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
+              >
                 Saved
               </Link>
-              <Link href="/reports" className="pb-1 transition-colors hover:text-[#E7C68E]">
+              <Link
+                href="/reports"
+                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
+              >
                 Reports
               </Link>
             </nav>
+          ) : (
+            <div
+              role="group"
+              aria-label="Workspace mode"
+              className="hidden items-center justify-center rounded-xl border border-[#C59B43]/30 bg-[#141D2F] p-0.5 text-xs font-medium whitespace-nowrap lg:inline-flex"
+            >
+              <Link
+                href="/"
+                className="rounded-lg px-3 py-1.5 text-[#D6CEC0] transition-colors hover:text-[#E7C68E]"
+              >
+                Overview
+              </Link>
+              <Link
+                href="/search"
+                className="rounded-lg border border-[#C59B43]/40 bg-[#C59B43]/20 px-3 py-1.5 text-[#F8F4EC] shadow-sm transition-colors"
+              >
+                Analyser
+              </Link>
+            </div>
           )}
 
-          <div className="flex shrink-0 items-center gap-2.5">
-            {!isOverview && (
-              <div
-                role="group"
-                aria-label="Workspace mode"
-                className="hidden sm:inline-flex items-center rounded-xl border border-[#C59B43]/30 bg-[#141D2F] p-0.5 text-xs font-medium"
+          {/* Right Utility & Auth Zone */}
+          <div className="flex shrink-0 items-center justify-end gap-2">
+            {isOverview && (
+              <Link
+                href="/search"
+                aria-label="Search bail judgments"
+                className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#C59B43]/40 bg-[#C59B43]/15 px-3 text-xs font-medium text-[#F8F4EC] transition-colors hover:bg-[#C59B43]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
               >
-                <Link
-                  href="/"
-                  className="rounded-lg px-3 py-1.5 text-[#D6CEC0] transition-colors hover:text-[#E7C68E]"
-                >
-                  Overview
-                </Link>
-                <Link
-                  href="/search"
-                  className="rounded-lg border border-[#C59B43]/40 bg-[#C59B43]/20 px-3 py-1.5 text-[#F8F4EC] shadow-sm transition-colors"
-                >
-                  Analyser
-                </Link>
-              </div>
+                <Search className="h-3.5 w-3.5 text-[#E7C68E]" />
+                <span className="hidden sm:inline">Search</span>
+              </Link>
             )}
 
             <span
+              title="Case-grounded synthesis and IPC/CrPC → BNS/BNSS (1 July 2024) statutory transition guardrails are active."
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
+                "hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 text-xs font-medium sm:inline-flex",
                 isOverview
                   ? "border-[#C59B43]/35 bg-[#1E1711]/90 text-[#E7C68E]"
                   : "border-[#C59B43]/35 bg-[#141D2F]/90 text-[#E7C68E]"
               )}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
-              <span className="hidden md:inline">Guardrails Active</span>
-              <span className="md:hidden">Guardrails</span>
+              <span className="hidden xl:inline">Guardrails Active</span>
+              <span className="xl:hidden">Guardrails</span>
             </span>
 
-            {isOverview && (
-              <Link
-                href="/search"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B43]/40 bg-[#C59B43]/15 px-3.5 py-1.5 text-xs font-medium text-[#F8F4EC] transition-colors hover:bg-[#C59B43]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
-              >
-                <Search className="h-3.5 w-3.5 text-[#E7C68E]" />
-                <span>Search</span>
-              </Link>
+            <span
+              aria-hidden="true"
+              className="hidden h-5 w-px bg-[#C59B43]/25 lg:inline-block"
+            />
+
+            {session ? (
+              <div className="hidden items-center gap-2 lg:flex">
+                <span
+                  title={session.user.email || "Signed in"}
+                  className="max-w-[130px] truncate text-xs font-medium text-[#D6CEC0]"
+                >
+                  {session.user.email || "Signed in"}
+                </span>
+                <button
+                  type="button"
+                  onClick={logout}
+                  aria-label="Sign out"
+                  title={`Signed in as ${session.user.email || "user"}`}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#C59B43]/40 bg-[#141D2F]/90 px-3 text-xs font-medium text-[#F8F4EC] transition-colors hover:border-[#E7C68E] hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                >
+                  <LogOut className="h-3.5 w-3.5 text-[#E7C68E]" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            ) : (
+              <div className="hidden items-center gap-2 lg:flex">
+                <button
+                  type="button"
+                  onClick={() => openLoginModal()}
+                  className="inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-xl border border-[#E5E2DA]/70 bg-white/95 px-3.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#C59B43] hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                >
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openLoginModal()}
+                  className="inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-xl border border-[#C59B43]/45 bg-[#0F172A] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#192844] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                >
+                  Sign up
+                </button>
+              </div>
             )}
           </div>
           {isOverview && (
@@ -419,11 +573,56 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            {children}
+            {routeProtected && initializing ? (
+              <div className="mx-auto my-16 flex max-w-md flex-col items-center justify-center rounded-2xl border border-[#C59B43]/30 bg-[#0B111E]/90 p-8 text-center backdrop-blur-md">
+                <Loader2 className="h-6 w-6 animate-spin text-[#E7C68E]" />
+                <p className="mt-3 text-sm font-medium text-[#F8F4EC]">
+                  Verifying your session...
+                </p>
+              </div>
+            ) : routeProtected && !session ? (
+              <div className="mx-auto my-16 flex max-w-md flex-col items-center justify-center rounded-2xl border border-[#C59B43]/35 bg-[#0B111E]/90 p-8 text-center backdrop-blur-md">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[#C59B43]/40 bg-[#141D2F] text-[#E7C68E]">
+                  <Lock className="h-5 w-5" />
+                </div>
+                <h2 className="font-serif-display text-xl font-semibold text-[#F8F4EC]">
+                  Sign In Required
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#C8BEB0]">
+                  Please sign in to access {meta.title}.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => openLoginModal(normalizedPath)}
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E7C68E]/60 bg-gradient-to-r from-[#B88933] to-[#D4AF5A] px-5 text-xs font-semibold text-[#14100C]"
+                  >
+                    Sign In
+                  </button>
+                  <Link
+                    href="/"
+                    className="inline-flex h-10 items-center rounded-xl border border-[#C59B43]/35 px-4 text-xs font-medium text-[#D6CEC0] hover:text-[#E7C68E]"
+                  >
+                    Return to Overview
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              children
+            )}
           </motion.div>
         </main>
       </div>
     </div>
     </MotionConfig>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <AuthProvider>
+      <AppShellInner>{children}</AppShellInner>
+      <LoginModal />
+    </AuthProvider>
   );
 }

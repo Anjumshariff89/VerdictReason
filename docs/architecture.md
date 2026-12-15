@@ -1,6 +1,6 @@
-# ReasonCheck — System Architecture Specification
+# VerdictReason — System Architecture Specification
 
-> **Project:** ReasonCheck – An AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence  
+> **Project:** VerdictReason – An AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence  
 > **Frontend:** Next.js + TypeScript + Tailwind CSS + shadcn/ui (Vercel)  
 > **Backend:** Python 3.11 + FastAPI + Uvicorn + Pydantic (Render Free Web Service, 512 MB RAM, Zero Docker)  
 > **Database & Hybrid Search:** Supabase PostgreSQL + `pgvector` (HNSW) + PostgreSQL FTS + Reciprocal Rank Fusion (RRF)  
@@ -10,7 +10,7 @@
 
 ## 1. System Overview & Design Principles
 
-**ReasonCheck** implements a corpus-bounded Retrieval-Augmented Generation (RAG) architecture for Indian bail jurisprudence. It separates a responsive **Next.js** research frontend (hosted on **Vercel**) from a lightweight **Python 3.11 + FastAPI** backend (deployed natively on **Render's 512 MB RAM free tier** with **zero Docker**, **zero PyTorch**, **zero `sentence-transformers`**, **zero paid APIs**, and **zero external web scraping**).
+**VerdictReason** implements a corpus-bounded Retrieval-Augmented Generation (RAG) architecture for Indian bail jurisprudence. It separates a responsive **Next.js** research frontend (hosted on **Vercel**) from a lightweight **Python 3.11 + FastAPI** backend (deployed natively on **Render's 512 MB RAM free tier** with **zero Docker**, **zero PyTorch**, **zero `sentence-transformers`**, **zero paid APIs**, and **zero external web scraping**).
 
 All judicial reasoning synthesis is strictly grounded in `Data/indian_bail_judgments.csv` (`1,200` curated Indian bail orders), chunked into **300–450 token** segments, embedded via **`fastembed` ONNX (`BAAI/bge-small-en-v1.5`, 384-dim)**, and indexed in **Supabase PostgreSQL** (`pgvector` HNSW + PostgreSQL Full-Text Search). At runtime, queries execute three-way hybrid search combined via **Reciprocal Rank Fusion (RRF)**, synthesise themes via **`google-genai` (Gemini Flash)**, and pass through deterministic Python guardrails enforcing corpus citations, `"Based on the cases retrieved..."` framing, judge-bias neutrality, non-statistical output, and **IPC/CrPC → BNS/BNSS (effective 1 July 2024)** transition disclosures.
 
@@ -86,7 +86,7 @@ VerdictReason/
 │   ├── src/
 │   │   ├── app/                           # Next.js App Router pages & layout
 │   │   ├── components/
-│   │   │   ├── WelcomeHeader.tsx          # ReasonCheck branding & research disclaimer
+│   │   │   ├── WelcomeHeader.tsx          # VerdictReason branding & research disclaimer
 │   │   │   ├── StarterPrompts.tsx         # 4 clickable example research prompts
 │   │   │   ├── QueryFilterForm.tsx        # React Hook Form + Zod + shadcn/ui filter controls
 │   │   │   ├── ThematicSummary.tsx        # 'Based on the cases retrieved...' + Statutory Banner

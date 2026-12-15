@@ -1,4 +1,4 @@
--- ReasonCheck Phase 2: Supabase PostgreSQL + pgvector + FTS + RRF Migration
+-- VerdictReason Phase 2: Supabase PostgreSQL + pgvector + FTS + RRF Migration
 -- Run in Supabase SQL Editor before executing backend/ingest.py.
 
 -- 1. Enable pgvector extension

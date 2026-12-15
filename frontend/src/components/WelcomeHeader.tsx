@@ -10,7 +10,7 @@ export function WelcomeHeader() {
         </div>
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#102A43] md:text-3xl">
-            ReasonCheck
+            VerdictReason
           </h1>
           <p className="text-sm font-medium text-[#B48A3E]">
             Court Reasoning Analyser for Indian Bail Jurisprudence

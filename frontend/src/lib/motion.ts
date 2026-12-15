@@ -1,7 +1,7 @@
 import type { Transition, Variants } from "framer-motion";
 
 /**
- * Shared ReasonCheck motion presets — smooth judicial pacing that never
+ * Shared VerdictReason motion presets — smooth judicial pacing that never
  * leaves elements stuck at opacity 0 during fast scrolls or route transitions.
  */
 export const EASE_JUDICIAL = [0.22, 1, 0.36, 1] as const;

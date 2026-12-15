@@ -1,4 +1,4 @@
-# Implementation Plan: ReasonCheck – Court Reasoning Analyser for Indian Bail Jurisprudence
+# Implementation Plan: VerdictReason – Court Reasoning Analyser for Indian Bail Jurisprudence
 
 **Target Stack:** Next.js (TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form, Zod, Recharts) · Python 3.11 + FastAPI · FastEmbed (`BAAI/bge-small-en-v1.5`, ONNX, no PyTorch) · Supabase PostgreSQL (`pgvector` HNSW + Full-Text Search + Reciprocal Rank Fusion) · Google Gemini Flash (`google-genai`, e.g., `gemini-3.5-flash-lite` or `gemini-3.8-flash`) · No Docker (Vercel + Render Free Web Service 512 MB RAM + Supabase Free Tier)
 
@@ -145,7 +145,7 @@ Build an authoritative, responsive Next.js frontend with an institutional palett
 ### Tasks
 1. Configure Tailwind CSS theme tokens (`#FAF8F5` ivory canvas, `#FFFFFF` cards, `#102A43` navy text, `#B48A3E` antique-gold borders/accents) and install `shadcn/ui` primitives (`Card`, `Badge`, `Select`, `Input`, `Button`, `Alert`, `Accordion`).
 2. Build core components in `frontend/src/components/`:
-   - **Welcome & Disclaimer Header:** ReasonCheck branding, scope summary, and non-legal-advice notice.
+   - **Welcome & Disclaimer Header:** VerdictReason branding, scope summary, and non-legal-advice notice.
    - **Starter Prompt Chips:** Four clickable benchmark questions (narcotics bail rejection, anticipatory bail in cheating cases, prolonged custody, bail cancellation).
    - **Query & Filter Form (`React Hook Form` + `Zod`):** Natural-language search bar + filter dropdowns for Crime Type, Bail Outcome, Bail Type, and Court.
    - **Thematic Summary & Statutory Transition Banner:** Displays `"Based on the cases retrieved..."` synthesis alongside a highlighted IPC/CrPC → BNS/BNSS transition alert.
