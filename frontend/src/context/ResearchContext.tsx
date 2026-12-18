@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { getCaseKey } from "@/lib/caseKey";
 import {
@@ -38,6 +38,10 @@ interface ResearchContextValue {
   reportCaseKeys: string[];
   sidebarCollapsed: boolean;
   storageWarning: string | null;
+  highlightedCaseKey: string | null;
+  expandRequest: { key: string; nonce: number } | null;
+  selectCaseCitation: (caseKey: string, options?: { expand?: boolean; durationMs?: number }) => void;
+  clearHighlightedCase: () => void;
   setWorkspaceState: (query: string, filters: RetrievalFilters, response: AnalyzeResponse | null) => void;
   recordSearchResult: (query: string, filters: RetrievalFilters, response: AnalyzeResponse) => void;
   deleteHistoryEntry: (id: string) => void;
@@ -75,6 +79,53 @@ export function ResearchProvider({ children }: { children: React.ReactNode }) {
   const [reportCaseKeys, setReportCaseKeys] = useState<string[]>([]);
   const [sidebarCollapsed, setSidebarCollapsedState] = useState(false);
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
+  const [highlightedCaseKey, setHighlightedCaseKey] = useState<string | null>(null);
+  const [expandRequest, setExpandRequest] = useState<{
+    key: string;
+    nonce: number;
+  } | null>(null);
+  const highlightTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current !== null) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, []);
+
+  const clearHighlightedCase = useCallback(() => {
+    if (highlightTimerRef.current !== null) {
+      window.clearTimeout(highlightTimerRef.current);
+      highlightTimerRef.current = null;
+    }
+    setHighlightedCaseKey(null);
+  }, []);
+
+  const selectCaseCitation = useCallback(
+    (caseKey: string, options?: { expand?: boolean; durationMs?: number }) => {
+      if (!caseKey) return;
+      const shouldExpand = options?.expand ?? true;
+      const durationMs = options?.durationMs ?? 2000;
+
+      if (shouldExpand) {
+        setExpandRequest((prev) => ({
+          key: caseKey,
+          nonce: (prev?.nonce ?? 0) + 1,
+        }));
+      }
+
+      if (highlightTimerRef.current !== null) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+      setHighlightedCaseKey(caseKey);
+      highlightTimerRef.current = window.setTimeout(() => {
+        setHighlightedCaseKey(null);
+        highlightTimerRef.current = null;
+      }, durationMs);
+    },
+    []
+  );
 
   useEffect(() => {
     const sess = safeReadStorage(
@@ -111,12 +162,14 @@ export function ResearchProvider({ children }: { children: React.ReactNode }) {
 
   const setWorkspaceState = useCallback(
     (q: string, f: RetrievalFilters, r: AnalyzeResponse | null) => {
+      clearHighlightedCase();
+      setExpandRequest(null);
       setQuery(q);
       setFilters(f);
       setResponse(r);
       safeWriteStorage(KEYS.session, { query: q, filters: f, response: r }, "session");
     },
-    []
+    [clearHighlightedCase]
   );
 
   const recordSearchResult = useCallback(
@@ -292,6 +345,10 @@ export function ResearchProvider({ children }: { children: React.ReactNode }) {
         reportCaseKeys,
         sidebarCollapsed,
         storageWarning,
+        highlightedCaseKey,
+        expandRequest,
+        selectCaseCitation,
+        clearHighlightedCase,
         setWorkspaceState,
         recordSearchResult,
         deleteHistoryEntry,

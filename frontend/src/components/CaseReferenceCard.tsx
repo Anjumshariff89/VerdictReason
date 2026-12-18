@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Bookmark, BookmarkCheck, Check, ChevronDown, ChevronUp, Copy, ExternalLink, FilePlus2, GitCompare } from "lucide-react";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { OutcomeBadge } from "@/components/ui/outcome-badge";
@@ -13,13 +13,24 @@ import { getCaseKey } from "@/lib/caseKey";
 import { EASE_JUDICIAL, floatingCardVariant } from "@/lib/motion";
 import type { RetrievedCase } from "@/types/bail";
 
+export function toCaseDomId(caseKey: string): string {
+  return `case-${caseKey.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+}
+
 export function CaseReferenceCard({
   item,
   index,
+  isHighlighted = false,
+  expandNonce,
+  surface = "light",
 }: {
   item: RetrievedCase;
   index: number;
+  isHighlighted?: boolean;
+  expandNonce?: number;
+  surface?: "light" | "navy";
 }) {
+  const isNavy = surface === "navy";
   const {
     savedCases,
     comparisonKeys,
@@ -28,13 +39,28 @@ export function CaseReferenceCard({
     removeSavedCase,
     toggleCompareCase,
     toggleReportCase,
+    highlightedCaseKey,
+    expandRequest,
+    selectCaseCitation,
   } = useResearch();
 
   const [open, setOpen] = useState(index === 0);
+  const [mappingsExpanded, setMappingsExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [compareNotice, setCompareNotice] = useState<string | null>(null);
 
   const key = getCaseKey(item);
+  const domId = toCaseDomId(key);
+  const isHighlightedActive = isHighlighted || highlightedCaseKey === key;
+
+  useEffect(() => {
+    if (
+      (expandNonce !== undefined && expandNonce > 0) ||
+      (expandRequest?.key === key && expandRequest.nonce > 0)
+    ) {
+      setOpen(true);
+    }
+  }, [expandNonce, expandRequest, key]);
   const isSaved = savedCases.some((c) => c.caseKey === key);
   const isCompared = comparisonKeys.includes(key);
   const isInReport = reportCaseKeys.includes(key);
@@ -58,48 +84,204 @@ export function CaseReferenceCard({
     }
   };
 
-  const ipcLabel =
-    item.ipc_sections && item.ipc_sections !== "Unknown"
-      ? `IPC ${item.ipc_sections} → ${item.bns_mapped_sections || "Unknown"}`
-      : "IPC Unknown";
+  const cleanMeta = (raw?: string | null): string | null => {
+    const val = (raw ?? "").trim();
+    const lower = val.toLowerCase();
+    if (
+      !val ||
+      lower === "unknown" ||
+      lower === "unknown special laws" ||
+      lower === "null" ||
+      lower === "undefined" ||
+      lower === "n/a" ||
+      lower === "none"
+    ) {
+      return null;
+    }
+    return val;
+  };
+
+  const metadataParts = [
+    cleanMeta(item.court),
+    cleanMeta(item.date),
+    cleanMeta(item.region),
+  ].filter((v): v is string => Boolean(v));
+
+  const crimeType = cleanMeta(item.crime_type);
+  const bailType = cleanMeta(item.bail_type);
+  const specialLaws = cleanMeta(item.special_laws);
+
+  const statutoryEntries = (() => {
+    const splitItems = (raw?: string | null) =>
+      (raw ?? "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter((s) => cleanMeta(s) !== null);
+
+    const ipcList = splitItems(item.ipc_sections);
+    const bnsList = splitItems(item.bns_mapped_sections);
+
+    if (ipcList.length === 0 && bnsList.length === 0) {
+      return [];
+    }
+    if (ipcList.length > 0 && ipcList.length === bnsList.length) {
+      return ipcList.map((sec, idx) => `IPC ${sec} → ${bnsList[idx]}`);
+    }
+    return [...ipcList.map((sec) => `IPC ${sec}`), ...bnsList];
+  })();
+
+  const remainingMappingsCount = Math.max(0, statutoryEntries.length - 3);
+  const visibleMappings = mappingsExpanded
+    ? statutoryEntries
+    : statutoryEntries.slice(0, 3);
 
   return (
     <motion.div
+      id={domId}
       custom={index}
       variants={floatingCardVariant}
       initial="hidden"
       animate="visible"
       whileHover={{ y: -2 }}
+      className="scroll-mt-24"
     >
-    <Card className="overflow-hidden transition-colors duration-200 hover:border-[#A8792A]/50">
+    <Card
+      className={`overflow-hidden transition-all duration-300 ease-out ${
+        isNavy
+          ? isHighlightedActive
+            ? "border-[#F59E0B] border-l-4 border-l-[#F59E0B] bg-[#0F172A] text-[#F8FAFC] ring-1 ring-[#FBBF24]"
+            : "border-[#334155] bg-[#0F172A] text-[#F8FAFC] shadow-sm hover:border-[#B45309]/80"
+          : isHighlightedActive
+          ? "border-[#B45309] border-l-4 border-l-[#B45309] bg-[#FEF3C7]/25 ring-1 ring-[#B45309]/70"
+          : "hover:border-[#A8792A]/50"
+      }`}
+    >
       <div className="p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <h3 className="font-serif-display text-base font-semibold text-[#0F172A] md:text-lg">
-              {index + 1}. {item.case_title || "Unknown"}
+          <div className="min-w-0 space-y-1">
+            <h3
+              className={`font-serif-display text-base font-semibold md:text-lg ${
+                isNavy ? "text-[#F8FAFC]" : "text-[#0F172A]"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => selectCaseCitation(key, { expand: false })}
+                aria-label={`Highlight references for ${cleanMeta(item.case_title) || "Untitled Judgment"}`}
+                className={`text-left transition-colors focus-visible:outline-none focus-visible:ring-2 rounded ${
+                  isNavy
+                    ? "hover:text-[#FBBF24] focus-visible:ring-[#FBBF24]"
+                    : "hover:text-[#B45309] focus-visible:ring-[#B45309]"
+                }`}
+              >
+                {index + 1}. {cleanMeta(item.case_title) || "Untitled Judgment"}
+              </button>
             </h3>
-            <p className="text-xs text-[#475569]">
-              {item.court || "Unknown"} • {item.date || "Unknown"} • {item.region || "Unknown"}
-            </p>
+            {metadataParts.length > 0 && (
+              <p
+                className={
+                  isNavy
+                    ? "text-[12.5px] leading-snug tracking-[0.01em] text-[#E2E8F0]/90"
+                    : "text-xs text-[#475569]"
+                }
+              >
+                {metadataParts.join(" • ")}
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            <OutcomeBadge outcome={item.bail_outcome || "Unknown"} />
-            <Badge variant="gold">{item.crime_type || "Unknown"}</Badge>
-            <Badge>{item.bail_type || "Unknown"} Bail</Badge>
+            {isNavy && isHighlightedActive && (
+              <Badge className="border-[#F59E0B]/70 bg-[#F59E0B]/20 text-[#FDE68A]">
+                Selected
+              </Badge>
+            )}
+            {cleanMeta(item.bail_outcome) && (
+              <OutcomeBadge outcome={item.bail_outcome} />
+            )}
+            {crimeType && (
+              <Badge
+                variant="gold"
+                className={
+                  isNavy
+                    ? "border-[#B45309]/60 bg-[#334155] text-[#FBBF24]"
+                    : undefined
+                }
+              >
+                {crimeType}
+              </Badge>
+            )}
+            {bailType && (
+              <Badge
+                className={
+                  isNavy
+                    ? "border-[#334155] bg-[#334155] text-[#E2E8F0]"
+                    : undefined
+                }
+              >
+                {bailType} Bail
+              </Badge>
+            )}
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
-          <SectionChip label={ipcLabel} />
-          <SectionChip label={`Special Laws: ${item.special_laws || "Unknown"}`} />
-        </div>
+        {(visibleMappings.length > 0 || specialLaws) && (
+          <div
+            className={`mt-3 flex flex-wrap items-center gap-1.5 ${
+              isNavy ? "border-t border-[#334155]/60 pt-3" : ""
+            }`}
+          >
+            {visibleMappings.map((entry, idx) => (
+              <SectionChip
+                key={`${key}-map-${idx}`}
+                label={entry}
+                className={
+                  isNavy
+                    ? "border-[#334155] bg-[#334155] text-[#E2E8F0]"
+                    : undefined
+                }
+              />
+            ))}
+            {remainingMappingsCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setMappingsExpanded((prev) => !prev)}
+                aria-expanded={mappingsExpanded}
+                className={
+                  isNavy
+                    ? "font-mono-code inline-flex items-center rounded-md border border-[#B45309]/60 bg-[#334155] px-2 py-0.5 text-[11px] font-medium text-[#FBBF24] transition-colors hover:border-[#F59E0B] hover:bg-[#334155]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                    : "font-mono-code inline-flex items-center rounded-md border border-[#B45309]/40 bg-[#FEF3E2] px-2 py-0.5 text-[11px] font-medium text-[#B45309] transition-colors hover:border-[#B45309] hover:bg-[#FDE68A]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
+                }
+              >
+                {mappingsExpanded ? "Show less" : `+${remainingMappingsCount} more`}
+              </button>
+            )}
+            {specialLaws && (
+              <SectionChip
+                label={`Special Laws: ${specialLaws}`}
+                className={
+                  isNavy
+                    ? "border-[#334155] bg-[#334155] text-[#E2E8F0]"
+                    : undefined
+                }
+              />
+            )}
+          </div>
+        )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E2DA] pt-3">
+        <div
+          className={`mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 ${
+            isNavy ? "border-[#334155]" : "border-[#E5E2DA]"
+          }`}
+        >
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
+            className={
+              isNavy
+                ? "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#334155] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                : "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
+            }
           >
             {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             <span>{open ? "Hide Excerpt" : "Show Excerpt"}</span>
@@ -109,63 +291,104 @@ export function CaseReferenceCard({
             <button
               type="button"
               onClick={handleCopyCitation}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#E5E2DA] bg-white px-2.5 text-xs font-medium text-[#0F172A] hover:bg-[#FAF9F6]"
+              aria-label={copied ? "Citation copied" : "Copy citation"}
+              title={copied ? "Copied" : "Copy Citation"}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                isNavy ? "focus-visible:ring-[#FBBF24]" : "focus-visible:ring-[#B45309]"
+              } ${
+                copied
+                  ? isNavy
+                    ? "border-[#4ADE80]/40 bg-[#166534]/30 text-[#4ADE80]"
+                    : "border-[#166534]/35 bg-[#ECFDF3] text-[#166534]"
+                  : isNavy
+                  ? "border-[#334155] bg-[#334155]/70 text-[#E2E8F0] hover:border-[#F59E0B]/60 hover:text-[#F8FAFC]"
+                  : "border-[#E5E2DA] bg-white text-[#475569] hover:border-[#B45309]/50 hover:bg-[#FAF9F6] hover:text-[#0F172A]"
+              }`}
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#166534]" /> : <Copy className="h-3.5 w-3.5" />}
-              <span>{copied ? "Copied" : "Copy Citation"}</span>
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             </button>
-
-            <Link
-              href={`/case?ref=${encodeURIComponent(key)}`}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#E5E2DA] bg-white px-2.5 text-xs font-medium text-[#0F172A] hover:border-[#B45309]"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span>View Details</span>
-            </Link>
 
             <button
               type="button"
               onClick={handleToggleCompare}
-              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
+              aria-label={isCompared ? "Remove from comparison" : "Add to comparison"}
+              aria-pressed={isCompared}
+              title={isCompared ? "In Compare" : "Compare"}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                isNavy ? "focus-visible:ring-[#FBBF24]" : "focus-visible:ring-[#B45309]"
+              } ${
                 isCompared
-                  ? "border-[#0F172A] bg-[#0F172A] text-white"
-                  : "border-[#E5E2DA] bg-white text-[#0F172A] hover:bg-[#FAF9F6]"
+                  ? isNavy
+                    ? "border-[#F59E0B] bg-[#F59E0B] text-[#0F172A]"
+                    : "border-[#0F172A] bg-[#0F172A] text-white"
+                  : isNavy
+                  ? "border-[#334155] bg-[#334155]/70 text-[#E2E8F0] hover:border-[#F59E0B]/60 hover:text-[#F8FAFC]"
+                  : "border-[#E5E2DA] bg-white text-[#475569] hover:border-[#B45309]/50 hover:bg-[#FAF9F6] hover:text-[#0F172A]"
               }`}
             >
-              <GitCompare className="h-3.5 w-3.5" />
-              <span>{isCompared ? "In Compare" : "Compare"}</span>
+              <GitCompare className="h-4 w-4" />
             </button>
 
             <button
               type="button"
               onClick={() => (isSaved ? removeSavedCase(key) : saveCase(item))}
-              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
+              aria-label={isSaved ? "Remove from saved cases" : "Save case"}
+              aria-pressed={isSaved}
+              title={isSaved ? "Saved" : "Save"}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                isNavy ? "focus-visible:ring-[#FBBF24]" : "focus-visible:ring-[#B45309]"
+              } ${
                 isSaved
-                  ? "border-[#166534]/30 bg-[#ECFDF3] text-[#166534]"
-                  : "border-[#E5E2DA] bg-white text-[#0F172A] hover:bg-[#FAF9F6]"
+                  ? isNavy
+                    ? "border-[#4ADE80]/40 bg-[#166534]/30 text-[#4ADE80]"
+                    : "border-[#166534]/35 bg-[#ECFDF3] text-[#166534]"
+                  : isNavy
+                  ? "border-[#334155] bg-[#334155]/70 text-[#E2E8F0] hover:border-[#F59E0B]/60 hover:text-[#F8FAFC]"
+                  : "border-[#E5E2DA] bg-white text-[#475569] hover:border-[#B45309]/50 hover:bg-[#FAF9F6] hover:text-[#0F172A]"
               }`}
             >
-              {isSaved ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
-              <span>{isSaved ? "Saved" : "Save"}</span>
+              {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
             </button>
 
             <button
               type="button"
               onClick={() => toggleReportCase(item)}
-              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
+              aria-label={isInReport ? "Remove from report" : "Add to report"}
+              aria-pressed={isInReport}
+              title={isInReport ? "In Report" : "Add to Report"}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                isNavy ? "focus-visible:ring-[#FBBF24]" : "focus-visible:ring-[#B45309]"
+              } ${
                 isInReport
-                  ? "border-[#B45309]/40 bg-[#FEF3E2] text-[#B45309]"
-                  : "border-[#E5E2DA] bg-white text-[#0F172A] hover:bg-[#FAF9F6]"
+                  ? isNavy
+                    ? "border-[#F59E0B]/60 bg-[#334155] text-[#FBBF24]"
+                    : "border-[#B45309]/40 bg-[#FEF3E2] text-[#B45309]"
+                  : isNavy
+                  ? "border-[#334155] bg-[#334155]/70 text-[#E2E8F0] hover:border-[#F59E0B]/60 hover:text-[#F8FAFC]"
+                  : "border-[#E5E2DA] bg-white text-[#475569] hover:border-[#B45309]/50 hover:bg-[#FAF9F6] hover:text-[#0F172A]"
               }`}
             >
-              <FilePlus2 className="h-3.5 w-3.5" />
-              <span>{isInReport ? "In Report" : "Add to Report"}</span>
+              <FilePlus2 className="h-4 w-4" />
             </button>
+
+            <Link
+              href={`/case?ref=${encodeURIComponent(key)}`}
+              className={
+                isNavy
+                  ? "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#334155] px-3 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#FBBF24] hover:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                  : "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#0F233A]/25 bg-[#FAF8F3] px-3 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#B45309] hover:text-[#B45309] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
+              }
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span>View Details</span>
+            </Link>
           </div>
         </div>
 
         {compareNotice && (
-          <p className="mt-2 text-xs font-medium text-[#B45309]">{compareNotice}</p>
+          <p className={`mt-2 text-xs font-medium ${isNavy ? "text-[#FBBF24]" : "text-[#B45309]"}`}>
+            {compareNotice}
+          </p>
         )}
       </div>
 
@@ -176,15 +399,46 @@ export function CaseReferenceCard({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: EASE_JUDICIAL }}
-            className="overflow-hidden border-t border-[#E5E2DA] bg-[#FAF9F6]"
+            className={`overflow-hidden border-t transition-colors duration-300 ${
+              isNavy
+                ? isHighlightedActive
+                  ? "border-[#F59E0B]/50 border-l-2 border-l-[#F59E0B] bg-[#F59E0B]/10"
+                  : "border-[#334155] bg-[#334155]/45"
+                : isHighlightedActive
+                ? "border-[#B45309]/40 border-l-2 border-l-[#B45309] bg-[#FEF3C7]/45"
+                : "border-[#E5E2DA] bg-[#FAF9F6]"
+            }`}
           >
-            <div className="px-5 py-4">
-              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-                Original Judgment Excerpt
-              </p>
-              <p className="whitespace-pre-line text-xs leading-relaxed text-[#0F172A]">
-                {item.chunk_text || "Unknown"}
-              </p>
+            <div className={isNavy ? "px-5 py-4 sm:px-6" : "px-5 py-4"}>
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <p
+                  className={`text-[11px] font-semibold uppercase tracking-wider ${
+                    isNavy ? "text-[#FBBF24]" : "text-[#475569]"
+                  }`}
+                >
+                  Original Judgment Excerpt
+                </p>
+                {isNavy && (
+                  <span className="font-mono-code rounded border border-[#334155] bg-[#0F172A] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#E2E8F0]">
+                    Verbatim Court Record
+                  </span>
+                )}
+              </div>
+              {isNavy ? (
+                <div className="max-w-[65ch] space-y-2.5 text-[13.5px] leading-[1.7] text-[#E2E8F0]">
+                  {(item.chunk_text || "Excerpt unavailable")
+                    .split(/\n{2,}/)
+                    .map((para, pIdx) => (
+                      <p key={pIdx} className="whitespace-pre-line">
+                        {para}
+                      </p>
+                    ))}
+                </div>
+              ) : (
+                <p className="whitespace-pre-line text-xs leading-relaxed text-[#0F172A]">
+                  {item.chunk_text || "Excerpt unavailable"}
+                </p>
+              )}
             </div>
           </motion.div>
         )}

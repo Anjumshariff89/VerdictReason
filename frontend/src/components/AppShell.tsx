@@ -144,7 +144,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
   const renderNav = (collapsed: boolean) => (
     <div className="flex h-full flex-col justify-between bg-[#0B111E]/95 text-[#F8F4EC] backdrop-blur-md">
-      <div>
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <div
           className={cn(
             "flex h-16 items-center border-b border-[#C59B43]/25 px-4",
@@ -239,7 +239,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      <div className="space-y-3 border-t border-[#C59B43]/20 p-4">
+      <div className="shrink-0 space-y-2.5 border-t border-[#C59B43]/20 px-3 py-2.5">
         {!collapsed && (
           <div className="lg:hidden">
             {session ? (
@@ -286,7 +286,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           </div>
         )}
         {!collapsed ? (
-          <p className="text-[11px] leading-relaxed text-[#C8BEB0]">
+          <p className="whitespace-nowrap text-[10.5px] leading-snug tracking-tight text-[#C8BEB0]/90">
             For research purposes only — Not legal advice.
           </p>
         ) : (

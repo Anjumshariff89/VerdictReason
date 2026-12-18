@@ -1,8 +1,8 @@
-PROBLEM STATEMENT: VerdictReason – An AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence
+PROBLEM STATEMENT: ReasonCheck – An AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence
 
 OVERVIEW
 
-VerdictReason is an AI-powered Retrieval-Augmented Generation (RAG) legal research assistant that helps users analyse how Indian courts reason when granting or rejecting bail across different crime categories.
+ReasonCheck is an AI-powered Retrieval-Augmented Generation (RAG) legal research assistant that helps users analyse how Indian courts reason when granting or rejecting bail across different crime categories.
 Instead of manually reading through lengthy court orders or relying on keyword-heavy legal portals, users can ask natural-language questions about judicial reasoning—such as why courts deny bail in narcotics cases or what factors support anticipatory bail in fraud cases. The system retrieves relevant bail orders from a fixed corpus of Indian court judgments, synthesises the recurring judicial themes, and anchors every point to a verifiable case reference.
 It also provides statutory transition context, explicitly noting where retrieved judgments cite provisions under the Indian Penal Code (IPC) or Code of Criminal Procedure (CrPC) that have since been replaced by the Bharatiya Nyaya Sanhita (BNS) and Bharatiya Nagarik Suraksha Sanhita (BNSS).
 
@@ -10,7 +10,7 @@ PROBLEM
 
 Indian bail orders are dense, fact-specific judicial narratives that weigh multiple factors—such as offence gravity, custody duration, parity with co-accused, flight risk, and statutory bars under special legislation.
 Traditional legal search tools return long lists of raw documents based on keyword matches, forcing students, researchers, and litigants to read dozens of orders manually to spot patterns in reasoning. Meanwhile, general-purpose AI chatbots often fabricate citations, present probabilistic statistics as legal rules, speculate on judicial bias, or confuse repealed IPC/CrPC sections with current BNS/BNSS provisions.
-VerdictReason addresses this gap through natural-language query understanding, hybrid semantic, keyword, and metadata search, strict corpus grounding, and automated statutory transition notices.
+ReasonCheck addresses this gap through natural-language query understanding, hybrid semantic, keyword, and metadata search, strict corpus grounding, and automated statutory transition notices.
 
 USERS
 
@@ -98,7 +98,7 @@ UI REQUIREMENTS
 
 The application must provide a clean, readable, and authoritative interface built for structured legal research using React + Vite + TypeScript, Tailwind CSS + shadcn/ui, and Lucide React, communicating with the FastAPI backend over REST APIs.
  * Welcome Screen
- * VerdictReason branding and subtitle (Court Reasoning Analyser for Indian Bail Jurisprudence).
+ * ReasonCheck branding and subtitle (Court Reasoning Analyser for Indian Bail Jurisprudence).
  * Short overview explaining how it synthesises judicial reasoning from retrieved judgments.
  * Clear disclaimer stating that outputs reflect retrieved historical judgments only and do not constitute legal advice.
  * Example Prompts
@@ -122,22 +122,25 @@ TECHNOLOGY STACK AND CONSTRAINTS
 
 Programming Language:
  * Python 3.11
+
 Backend & Web Framework:
  * FastAPI + Uvicorn for backend API development.
  * React + Vite + TypeScript for the frontend.
  * Tailwind CSS + shadcn/ui for responsive UI design.
  * Lucide React for icons.
- * No Docker required.
+
 Embeddings & LLM Inference:
  * Google Gemini API using the google-genai Python SDK.
  * Gemini Embedding 2 (gemini-embedding-2 / gemini-embedding-2-preview) for generating document and query embeddings.
  * A currently supported Gemini Flash model (gemini-3.5-flash-lite or gemini-3.8-flash) for thematic synthesis and answer generation.
  * Model inference is handled through the Gemini API, reducing server RAM and hardware requirements.
+
 Vector & Metadata Storage:
  * Supabase PostgreSQL with the pgvector extension for persistent cloud vector storage.
  * PostgreSQL Full-Text Search for keyword-based retrieval.
  * SQL metadata filtering for crime type, bail outcome, bail type, court, date, and statutory provisions.
  * Hybrid retrieval combining semantic similarity, keyword matching, and metadata filters.
+
 Data Processing & Guardrails:
  * Pandas, OpenPyXL, and PyArrow for dataset processing and validation.
  * PyMuPDF (fitz) for extracting text from original PDF judgments, if available.
@@ -145,17 +148,19 @@ Data Processing & Guardrails:
  * Deterministic Python module for IPC/CrPC-to-BNS/BNSS statutory mapping.
  * Python-based guardrails for evidence validation, citation verification, query filtering, and hallucination prevention.
  * No unsupported legal conclusions or invented case references.
+
 Secrets Management:
  * API keys (GEMINI_API_KEY, SUPABASE_URL, SUPABASE_KEY) stored in environment variables.
  * .env excluded from Git using .gitignore.
  * .env.example maintained as a configuration template.
  * Sensitive API keys remain on the backend and are never exposed in frontend code.
+
 Hosting & Deployment:
  * Frontend: Vercel (React + Vite).
  * Backend: Render (FastAPI + Python 3.11).
  * Database: Supabase (PostgreSQL + pgvector).
  * Version Control: Git + GitHub.
- * Native Python deployment without Docker.
+ 
 Overall Architecture:
  * React + Vite Frontend — Hosted on Vercel
  * FastAPI Backend — Hosted on Render
@@ -163,35 +168,55 @@ Overall Architecture:
  * Google Gemini API — Embeddings and answer generation
  * Supabase — Vector database and metadata
  * Evidence Validation & Legal Guardrails — Citation verification, statutory mapping, and grounded response generation
+
 Important implementation note:
  * Do not use text-embedding-004; it has been retired. Use the currently supported Gemini embedding model (gemini-embedding-2) and keep the embedding model and dimensions consistent during document indexing and query processing. Verify the exact Gemini Flash model ID before implementation (gemini-2.5-flash is deprecated; use a current Gemini Flash model such as gemini-3.5-flash-lite or gemini-3.8-flash).
+
 Final deployment decision:
- * Vercel + Render + Supabase. This gives VerdictReason a separate frontend, backend, and cloud database without requiring Docker.
+ * Vercel + Render + Supabase. This gives ReasonCheck a separate frontend, backend, and cloud database without requiring Docker.
 
 RAG ARCHITECTURE
 
  * Dataset Ingestion & Optional PDF Extraction: Load the bail judgments dataset via Pandas/OpenPyXL/PyArrow, validate columns, normalise missing values to "Unknown", and extract text from PDF judgments with PyMuPDF (using Tesseract OCR only for scanned PDFs).
+
  * Data Cleaning & Statutory Tagging: Normalise crime categories, bail outcomes, and map legacy IPC/CrPC sections to BNS/BNSS equivalents using the deterministic Python mapper.
+
  * Document Construction: Combine case_title, facts, legal_issues, judgment_reason, and legal_principles_discussed into structured documents with filterable metadata (crime_type, bail_outcome, bail_type, court, date, statutory provisions).
+
  * Cloud Embedding Generation: Generate embeddings via the Gemini Embedding 2 model (gemini-embedding-2) with a consistent output dimensionality (such as 768 or 1536) without loading local ML models into RAM.
+
  * Vector, Full-Text & Metadata Indexing: Upsert embeddings into Supabase pgvector, configure PostgreSQL Full-Text Search, and index metadata columns (crime_type, bail_outcome, bail_type, court, date, ipc_sections, special_laws) in Supabase PostgreSQL.
+
  * Query Understanding: Extract target offence category, bail outcome, bail type, and legal concepts from the user's natural-language question and merge with explicit UI filters.
+
  * Three-Way Hybrid Retrieval: Combine exact SQL metadata predicates, pgvector cosine similarity, and PostgreSQL Full-Text Search ranking to retrieve up to 5–8 judgments.
+
  * Grounded Thematic Synthesis: Pass retrieved judgment contexts to a current Gemini Flash model (gemini-3.5-flash-lite or gemini-3.8-flash) with strict instructions to group themes, attach case citations, and use "Based on the cases retrieved..." framing.
+
  * Post-Generation Guardrail Validation: Programmatically verify every cited case_title against the retrieved set, block judge-bias commentary or statistical claims, and attach the IPC/CrPC-to-BNS/BNSS transition notice.
+
  * UI & API Rendering: Return structured JSON from FastAPI to the React + Vite frontend to display the thematic summary, statutory banner, and verifiable case reference cards.
 
 PROJECT PHASES
 
 Phase 0: Set up project structure for the FastAPI backend (Python 3.11) and React + Vite + TypeScript frontend, configure .env and .env.example, and install lightweight backend dependencies (fastapi, uvicorn, google-genai, supabase, pandas, openpyxl, pyarrow, pymupdf) without Docker.
+
 Phase 1: Dataset inspection, cleaning, handling Unknown fields, optional PDF extraction via PyMuPDF/Tesseract OCR, and building the IPC/CrPC-to-BNS/BNSS mapping dictionary.
+
 Phase 2: Structuring judgment text chunks and configuring Supabase PostgreSQL (pgvector, Full-Text Search, and metadata indexes).
+
 Phase 3: Generating embeddings via gemini-embedding-2 (keeping model and dimensions consistent) and populating the Supabase index.
+
 Phase 4: Implementing three-way hybrid retrieval combining SQL metadata filters, pgvector cosine similarity, and PostgreSQL Full-Text Search across crime types, bail outcomes, bail types, courts, dates, and statutory provisions.
+
 Phase 5: Integrating a current Gemini Flash model (gemini-3.5-flash-lite or gemini-3.8-flash) for citation-backed thematic reasoning synthesis.
+
 Phase 6: Implementing pre- and post-generation guardrails (corpus grounding, judge/bias neutrality, non-statistical framing, prompt-injection defence, and IPC-to-BNS/BNSS notice).
+
 Phase 7: Building the React + Vite + TypeScript UI (Tailwind CSS, shadcn/ui, Lucide React) with welcome screen, four starter prompts, filter controls, statutory banner, case reference cards, and footer connected to FastAPI.
+
 Phase 8: Running functional, retrieval, no-match, and adversarial prompt-injection tests across 20+ queries.
+
 Phase 9: Deploying the FastAPI backend natively on Render (no Docker), deploying the React + Vite frontend on Vercel, connecting both to Supabase, and verifying response latency.
 
 SUCCESS CRITERIA

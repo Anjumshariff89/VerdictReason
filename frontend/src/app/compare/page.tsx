@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { OutcomeBadge } from "@/components/ui/outcome-badge";
 import { PageHeader } from "@/components/ui/page-header";
 import { useResearch } from "@/context/ResearchContext";
+import { getCaseKey } from "@/lib/caseKey";
 import type { RetrievedCase } from "@/types/bail";
 
 const ROWS: { label: string; getValue: (c: RetrievedCase) => string }[] = [
@@ -26,7 +27,14 @@ const ROWS: { label: string; getValue: (c: RetrievedCase) => string }[] = [
 ];
 
 export default function ComparePage() {
-  const { comparisonKeys, findCaseByKey, toggleCompareCase, clearCompare } = useResearch();
+  const {
+    comparisonKeys,
+    findCaseByKey,
+    toggleCompareCase,
+    clearCompare,
+    highlightedCaseKey,
+    selectCaseCitation,
+  } = useResearch();
 
   const cases = comparisonKeys
     .map((k) => findCaseByKey(k))
@@ -64,12 +72,26 @@ export default function ComparePage() {
             <thead>
               <tr className="border-b border-[#E5E2DA] bg-[#FAF9F6]">
                 <th className="w-40 p-4 font-semibold text-[#475569]">Field</th>
-                {cases.map((c) => (
-                  <th key={c.case_id} className="p-4 align-top">
+                {cases.map((c) => {
+                  const key = getCaseKey(c);
+                  const isHighlighted = highlightedCaseKey === key;
+                  return (
+                  <th
+                    key={key}
+                    className={`p-4 align-top transition-colors duration-300 ${
+                      isHighlighted
+                        ? "border-b-2 border-b-[#B45309] bg-[#FEF3C7]/45"
+                        : ""
+                    }`}
+                  >
                     <div className="space-y-2">
-                      <p className="font-serif-display text-sm font-semibold text-[#0F172A]">
+                      <button
+                        type="button"
+                        onClick={() => selectCaseCitation(key, { expand: false })}
+                        className="font-serif-display text-left text-sm font-semibold text-[#0F172A] transition-colors hover:text-[#B45309] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] rounded"
+                      >
                         {c.case_title}
-                      </p>
+                      </button>
                       <div className="flex items-center justify-between gap-2">
                         <OutcomeBadge outcome={c.bail_outcome} />
                         <button
@@ -82,7 +104,8 @@ export default function ComparePage() {
                       </div>
                     </div>
                   </th>
-                ))}
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
@@ -91,11 +114,16 @@ export default function ComparePage() {
                   <td className="p-4 align-top font-semibold text-[#475569]">
                     {row.label}
                   </td>
-                  {cases.map((c) => (
+                  {cases.map((c) => {
+                    const key = getCaseKey(c);
+                    const isHighlighted = highlightedCaseKey === key;
+                    return (
                     <td
-                      key={`${c.case_id}-${row.label}`}
-                      className={`p-4 align-top leading-relaxed ${
-                        c.bail_outcome === "Granted"
+                      key={`${key}-${row.label}`}
+                      className={`p-4 align-top leading-relaxed transition-colors duration-300 ${
+                        isHighlighted
+                          ? "border-l-2 border-l-[#B45309] bg-[#FEF3C7]/45"
+                          : c.bail_outcome === "Granted"
                           ? "bg-[#ECFDF3]/35"
                           : c.bail_outcome === "Rejected"
                           ? "bg-[#FEF2F2]/35"
@@ -104,7 +132,8 @@ export default function ComparePage() {
                     >
                       {row.getValue(c)}
                     </td>
-                  ))}
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>

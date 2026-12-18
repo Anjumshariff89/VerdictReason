@@ -15,7 +15,7 @@ if str(BACKEND_DIR) not in sys.path:
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from postgrest.exceptions import APIError as PostgrestAPIError
 
@@ -233,6 +233,31 @@ def auth_forgot_password_endpoint(payload: ForgotPasswordRequest) -> JSONRespons
 
 # Mount static Next.js export (frontend/out) AFTER all /api/* and /health routes
 FRONTEND_OUT_DIR = REPO_ROOT / "frontend" / "out"
+FRONTEND_OUT_RESOLVED = FRONTEND_OUT_DIR.resolve()
+
+
+@app.middleware("http")
+async def resolve_extensionless_frontend_routes(request: Request, call_next):
+    """Serve exported static HTML for extensionless frontend routes without redirecting."""
+    if request.method in ("GET", "HEAD") and FRONTEND_OUT_DIR.is_dir():
+        raw_path = request.url.path
+        if (
+            raw_path != "/"
+            and not raw_path.startswith("/api/")
+            and raw_path not in ("/api", "/health", "/docs", "/redoc", "/openapi.json")
+        ):
+            rel = raw_path.strip("/")
+            if rel and "." not in Path(rel).name:
+                for candidate in (
+                    FRONTEND_OUT_DIR / f"{rel}.html",
+                    FRONTEND_OUT_DIR / rel / "index.html",
+                ):
+                    resolved = candidate.resolve()
+                    if resolved.is_relative_to(FRONTEND_OUT_RESOLVED) and resolved.is_file():
+                        return FileResponse(resolved)
+    return await call_next(request)
+
+
 if FRONTEND_OUT_DIR.is_dir():
     app.mount("/", StaticFiles(directory=str(FRONTEND_OUT_DIR), html=True), name="frontend")
 else:

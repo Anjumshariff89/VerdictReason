@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -21,6 +21,7 @@ import Link from "next/link";
 import { DashboardBackdrop } from "@/components/DashboardBackdrop";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { useResearch } from "@/context/ResearchContext";
+import { getApiBaseUrl } from "@/lib/api";
 import { fadeUpVariant, floatingCardVariant, VIEWPORT_ONCE } from "@/lib/motion";
 
 const INDICATIVE_MAPPINGS = [
@@ -42,6 +43,15 @@ export default function DashboardPage() {
 
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const prefersReduced = useReducedMotion();
+  const wakePingSentRef = useRef(false);
+
+  useEffect(() => {
+    if (wakePingSentRef.current) return;
+    wakePingSentRef.current = true;
+    fetch(`${getApiBaseUrl().replace(/\/$/, "")}/health`, {
+      method: "GET",
+    }).catch(() => {});
+  }, []);
 
   const handlePreviewMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReduced) return;

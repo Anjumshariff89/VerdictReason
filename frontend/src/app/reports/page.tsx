@@ -1,7 +1,8 @@
 "use client";
 
-import { FileText, Printer, Trash2 } from "lucide-react";
+import { Check, Copy, FileText, Printer, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -14,8 +15,59 @@ import { useResearch } from "@/context/ResearchContext";
 import { formatSummary } from "@/lib/formatSummary";
 import type { RetrievedCase } from "@/types/bail";
 
+const REPORT_NOTICE =
+  "Thematic synthesis is AI-generated strictly from the retrieved cases listed above. This report is for legal research and educational purposes only and does not constitute legal advice.";
+
+const REPORT_DISCLAIMER =
+  "For legal research and educational purposes only. Analysis reflects retrieved cases from the indexed dataset and does not constitute legal advice. Judgments prior to 1 July 2024 cite IPC/CrPC provisions, now replaced by BNS/BNSS.";
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall back to hidden textarea copy below
+    }
+  }
+
+  if (typeof document === "undefined") return false;
+  let textarea: HTMLTextAreaElement | null = null;
+  try {
+    textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    textarea.style.left = "-9999px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    if (textarea && textarea.parentNode) {
+      textarea.parentNode.removeChild(textarea);
+    }
+  }
+}
+
 export default function ReportsPage() {
   const { response, reportCaseKeys, findCaseByKey, clearReportCases } = useResearch();
+  const [mdStatus, setMdStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [txtStatus, setTxtStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const mdTimerRef = useRef<number | null>(null);
+  const txtTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (mdTimerRef.current !== null) window.clearTimeout(mdTimerRef.current);
+      if (txtTimerRef.current !== null) window.clearTimeout(txtTimerRef.current);
+    };
+  }, []);
 
   const queuedCases = reportCaseKeys
     .map((k) => findCaseByKey(k))
@@ -29,6 +81,110 @@ export default function ReportsPage() {
     ? formatSummary(response.thematic_summary)
     : null;
 
+  const briefTitle = response?.query || "Selected Bail Jurisprudence Precedents";
+
+  const buildMarkdownBrief = (): string => {
+    const lines: string[] = [
+      "# VerdictReason Research Brief",
+      "",
+      `## ${briefTitle}`,
+      "",
+    ];
+
+    if (response?.statutory_notice) {
+      lines.push(`> ${response.statutory_notice}`, "");
+    }
+
+    if (parsed) {
+      lines.push("## Thematic Reasoning Summary", "");
+      if (parsed.intro) {
+        lines.push(parsed.intro, "");
+      }
+      for (const theme of parsed.themes) {
+        lines.push(`### ${theme.heading}`, "");
+        for (const bullet of theme.bullets) {
+          lines.push(`- ${bullet}`);
+        }
+        lines.push("");
+      }
+    }
+
+    lines.push(`## Traceable Case References (${reportCases.length})`, "");
+    reportCases.forEach((c, idx) => {
+      const ipc = c.ipc_sections || "Unknown";
+      const bns = c.bns_mapped_sections || "Unknown";
+      lines.push(`### ${idx + 1}. ${c.case_title} (${c.bail_outcome})`);
+      lines.push(`${c.court} | ${c.date} | ${c.crime_type} | ${c.bail_type} Bail`);
+      lines.push(`IPC: ${ipc} | BNS: ${bns}`);
+      if (c.chunk_text) {
+        lines.push("", c.chunk_text);
+      }
+      lines.push("");
+    });
+
+    lines.push(`**Notice:** ${REPORT_NOTICE}`, "", REPORT_DISCLAIMER);
+    return lines.join("\n").trim();
+  };
+
+  const buildPlainTextBrief = (): string => {
+    const lines: string[] = [
+      "VERDICTREASON RESEARCH BRIEF",
+      briefTitle,
+      "",
+    ];
+
+    if (response?.statutory_notice) {
+      lines.push(response.statutory_notice, "");
+    }
+
+    if (parsed) {
+      lines.push("THEMATIC REASONING SUMMARY", "");
+      if (parsed.intro) {
+        lines.push(parsed.intro, "");
+      }
+      for (const theme of parsed.themes) {
+        lines.push(theme.heading);
+        for (const bullet of theme.bullets) {
+          lines.push(`  • ${bullet}`);
+        }
+        lines.push("");
+      }
+    }
+
+    lines.push(`TRACEABLE CASE REFERENCES (${reportCases.length})`, "");
+    reportCases.forEach((c, idx) => {
+      const ipc = c.ipc_sections || "Unknown";
+      const bns = c.bns_mapped_sections || "Unknown";
+      lines.push(`${idx + 1}. ${c.case_title} (${c.bail_outcome})`);
+      lines.push(`${c.court} | ${c.date} | ${c.crime_type} | ${c.bail_type} Bail`);
+      lines.push(`IPC: ${ipc} | BNS: ${bns}`);
+      if (c.chunk_text) {
+        lines.push(c.chunk_text);
+      }
+      lines.push("");
+    });
+
+    lines.push(`Notice: ${REPORT_NOTICE}`, "", REPORT_DISCLAIMER);
+    return lines.join("\n").trim();
+  };
+
+  const handleCopy = async (format: "markdown" | "text") => {
+    const content =
+      format === "markdown" ? buildMarkdownBrief() : buildPlainTextBrief();
+    const ok = await copyTextToClipboard(content);
+    const timerRef = format === "markdown" ? mdTimerRef : txtTimerRef;
+    const setStatus = format === "markdown" ? setMdStatus : setTxtStatus;
+
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    setStatus(ok ? "copied" : "failed");
+    timerRef.current = window.setTimeout(() => {
+      setStatus("idle");
+      timerRef.current = null;
+    }, 2000);
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -36,13 +192,51 @@ export default function ReportsPage() {
         subtitle="Print-ready summary of retrieved bail judgments and statutory context."
         action={
           hasReportContent ? (
-            <div className="no-print flex flex-wrap gap-2">
+            <div className="no-print flex flex-wrap items-center gap-2">
               {queuedCases.length > 0 && (
                 <Button type="button" variant="outline" onClick={clearReportCases}>
                   <Trash2 className="h-4 w-4" />
                   <span>Clear Selected ({queuedCases.length})</span>
                 </Button>
               )}
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => void handleCopy("markdown")}
+                aria-label="Copy research brief as Markdown"
+              >
+                {mdStatus === "copied" ? (
+                  <Check className="h-4 w-4 text-[#166534]" />
+                ) : (
+                  <Copy className="h-4 w-4 text-[#B45309]" />
+                )}
+                <span>
+                  {mdStatus === "copied"
+                    ? "Copied"
+                    : mdStatus === "failed"
+                    ? "Copy failed"
+                    : "Copy as Markdown"}
+                </span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => void handleCopy("text")}
+                aria-label="Copy research brief as Plain Text"
+              >
+                {txtStatus === "copied" ? (
+                  <Check className="h-4 w-4 text-[#166534]" />
+                ) : (
+                  <Copy className="h-4 w-4 text-[#B45309]" />
+                )}
+                <span>
+                  {txtStatus === "copied"
+                    ? "Copied"
+                    : txtStatus === "failed"
+                    ? "Copy failed"
+                    : "Copy as Plain Text"}
+                </span>
+              </Button>
               <Button type="button" onClick={() => window.print()}>
                 <Printer className="h-4 w-4" />
                 <span>Print / Save as PDF</span>

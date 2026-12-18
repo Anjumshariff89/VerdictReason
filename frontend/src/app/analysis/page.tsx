@@ -2,7 +2,7 @@
 
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
-import { CaseReferenceCard } from "@/components/CaseReferenceCard";
+import { CaseReferenceCard, toCaseDomId } from "@/components/CaseReferenceCard";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
 import { RetrievedDistributionChart } from "@/components/RetrievedDistributionChart";
 import { ThematicSummary } from "@/components/ThematicSummary";
@@ -54,7 +54,29 @@ export default function AnalysisPage() {
         subtitle={response.query ? `Active Query: "${response.query}"` : undefined}
       />
 
-      <ThematicSummary data={response} query={query || response.query} filters={filters} />
+      <ThematicSummary
+        data={response}
+        query={query || response.query}
+        filters={filters}
+        onCitationSelect={(caseKey) => {
+          window.requestAnimationFrame(() => {
+            const targetEl = document.getElementById(toCaseDomId(caseKey));
+            if (!targetEl) return;
+            const rect = targetEl.getBoundingClientRect();
+            const alreadyVisible =
+              rect.top >= 80 && rect.bottom <= window.innerHeight - 24;
+            if (!alreadyVisible) {
+              const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+              ).matches;
+              targetEl.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "center",
+              });
+            }
+          });
+        }}
+      />
 
       {cases.length > 0 && (
         <>

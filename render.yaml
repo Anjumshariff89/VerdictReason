@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: reasoncheck-backend
+    name: VerdictReason
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt && python -c "from fastembed import TextEmbedding; TextEmbedding(model_name='BAAI/bge-small-en-v1.5', cache_dir='./fastembed_cache', threads=1)" && npm --prefix frontend install && npm --prefix frontend run build

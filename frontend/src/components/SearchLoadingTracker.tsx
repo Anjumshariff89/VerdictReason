@@ -8,9 +8,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EASE_JUDICIAL } from "@/lib/motion";
 
 const STAGES = [
-  "Embedding query & searching indexed bail judgments",
-  "Synthesising grounded judicial reasoning themes",
-  "Verifying citations & IPC/CrPC → BNS/BNSS notices",
+  "Waking server…",
+  "Finding relevant bail orders…",
+  "Synthesising judicial themes…",
+  "Verifying citations & guardrails…",
 ];
 
 export function SearchLoadingTracker() {
@@ -40,22 +41,22 @@ export function SearchLoadingTracker() {
       transition={{ duration: 0.3, ease: EASE_JUDICIAL }}
       className="space-y-4"
     >
-      <Card className="overflow-hidden border-l-4 border-l-[#A8792A] p-5">
+      <Card className="overflow-hidden border border-[#334155] border-l-4 border-l-[#B45309] bg-[#0F172A] p-5 text-[#F8FAFC]">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#E2E8F0]">
             Research Pipeline Active
           </p>
-          <span className="font-mono-code text-[11px] text-[#A8792A]">
+          <span className="font-mono-code text-[11px] text-[#FBBF24]">
             Step {stageIdx + 1} / {STAGES.length}
           </span>
         </div>
 
-        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E2DA]">
+        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-[#334155]">
           <motion.div
             initial={{ width: "15%" }}
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.5, ease: EASE_JUDICIAL }}
-            className="h-full rounded-full bg-gradient-to-r from-[#0F233A] via-[#A8792A] to-[#C59B43]"
+            className="h-full rounded-full bg-[#F59E0B]"
           />
         </div>
 
@@ -72,13 +73,13 @@ export function SearchLoadingTracker() {
                 className="flex items-center gap-2.5 text-sm"
               >
                 {done ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#166534]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADE80]" />
                 ) : active ? (
-                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#A8792A]" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#FBBF24]" />
                 ) : (
-                  <span className="h-4 w-4 shrink-0 rounded-full border border-[#E5E2DA]" />
+                  <span className="h-4 w-4 shrink-0 rounded-full border border-[#334155]" />
                 )}
-                <span className={active ? "font-medium text-[#0F233A]" : "text-[#475569]"}>
+                <span className={active ? "font-medium text-[#F8FAFC]" : "text-[#E2E8F0]/75"}>
                   {label}
                 </span>
               </motion.li>
@@ -89,16 +90,23 @@ export function SearchLoadingTracker() {
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-3 rounded-xl bg-[#FEF3E2] px-3 py-2 text-xs text-[#9A6B21]"
+            className="mt-3 rounded-xl border border-[#B45309]/50 bg-[#334155] px-3 py-2 text-xs text-[#FBBF24]"
           >
             Render free-tier cold start in progress ({elapsedSec}s) — initial model warm-up may take up to 20 seconds.
           </motion.p>
         )}
       </Card>
 
-      <div className="space-y-3">
-        <Skeleton className="h-28 w-full" />
-        <Skeleton className="h-24 w-full" />
+      <div className="grid grid-cols-1 gap-6 rounded-3xl border border-[#B45309]/30 bg-[#0F172A] p-5 lg:grid-cols-12 md:p-6">
+        <div className="space-y-3 lg:col-span-7">
+          <Skeleton className="h-16 w-full bg-[#334155]/70" />
+          <Skeleton className="h-56 w-full bg-[#334155]/60" />
+        </div>
+        <div className="space-y-3 lg:col-span-5">
+          <Skeleton className="h-28 w-full bg-[#334155]/70" />
+          <Skeleton className="h-28 w-full bg-[#334155]/60" />
+          <Skeleton className="h-24 w-full bg-[#334155]/50" />
+        </div>
       </div>
     </motion.div>
   );
