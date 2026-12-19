@@ -241,12 +241,13 @@ def test_reformulate_query_never_mutates_input() -> None:
 
 def test_retry_wall_clock_guard_skips_retry_after_8s(monkeypatch: Any) -> None:
     retrieve_calls: list[str] = []
-    ticks = iter([0.0, 9.0, 9.1, 9.2])
+    clock = [0.0]
 
-    monkeypatch.setattr("app.time.perf_counter", lambda: next(ticks, 9.5))
+    monkeypatch.setattr("app.time.perf_counter", lambda: clock[0])
 
     def _fake_retrieve(query: str, filters: Any = None, k: int = 6) -> dict[str, Any]:
         retrieve_calls.append(query)
+        clock[0] += 9.0
         return {
             "status": "low_evidence",
             "query": query,

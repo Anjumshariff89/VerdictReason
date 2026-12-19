@@ -39,6 +39,7 @@ from src.auth import (
 from src.evidence_critic import evaluate_coverage, merge_passages, reformulate_query
 from src.generator import synthesize_reasoning
 from src.guardrails import RESEARCH_DISCLAIMER, validate_query
+from src.query_planner import execute_query_plan, plan_queries
 from src.retriever import get_cached_embedder, retrieve_judgments
 from src.schemas import (
     AgentTrace,
@@ -215,8 +216,73 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
 
     t_start = time.perf_counter()
     filters = payload.filters.model_dump(exclude_none=True) if payload.filters else None
+
     try:
-        retrieval = retrieve_judgments(query=payload.query, filters=filters, k=payload.k)
+        initial_resolver = _get_statutory_resolver().resolve(query_text=payload.query)
+    except Exception as exc:
+        logger.warning(
+            json.dumps(
+                {
+                    "event": "statutory_resolver_error",
+                    "error_code": type(exc).__name__,
+                }
+            )
+        )
+        initial_resolver = StatutoryResolverResult(
+            transition_notice=None,
+            status="no_match",
+            data_version="unavailable",
+        )
+
+    plan = plan_queries(
+        payload.query,
+        statutory_resolver_result=initial_resolver,
+        base_filters=filters,
+    )
+
+    try:
+        if len(plan.subqueries) == 1:
+            sq = plan.subqueries[0]
+            retrieval = retrieve_judgments(
+                query=sq.query,
+                filters=sq.filters or None,
+                k=payload.k,
+            )
+            retrieved_results = list(retrieval.get("results") or [])
+            sub_queries_executed: list[str] = [sq.query]
+        else:
+            merged = execute_query_plan(
+                plan,
+                retrieve_fn=retrieve_judgments,
+                k=payload.k,
+                t_start=t_start,
+                time_budget_seconds=8.0,
+            )
+            retrieved_results = merged.passages
+            sub_queries_executed = list(merged.sub_queries_executed)
+            retrieval = {
+                "status": (
+                    "no_match"
+                    if len(retrieved_results) == 0
+                    else "low_evidence"
+                    if len(retrieved_results) < 3
+                    else "ok"
+                ),
+                "query": payload.query,
+                "active_filters": filters or {},
+                "count": len(retrieved_results),
+                "results": retrieved_results,
+                "no_match_message": (
+                    None
+                    if retrieved_results
+                    else "No matching judgments were found in the indexed corpus for the active filters."
+                ),
+                "suggested_relaxations": (
+                    []
+                    if retrieved_results
+                    else ["Broaden your query terms or relax active metadata filters."]
+                ),
+            }
     except (ValueError, PostgrestAPIError, Exception) as exc:
         traceback.print_exc()
         return JSONResponse(
@@ -243,34 +309,23 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             disclaimer=RESEARCH_DISCLAIMER,
         )
 
-    retrieved_results = retrieval["results"]
     case_sections: list[str] = []
     for c in retrieved_results:
         ipc_val = str(c.get("ipc_sections") or "").strip()
         if ipc_val and ipc_val.lower() != "unknown":
             case_sections.append(f"IPC {ipc_val}")
 
-    try:
-        resolver_result = _get_statutory_resolver().resolve(
-            sections=case_sections,
-            query_text=payload.query,
-        )
-    except Exception as exc:
-        logger.warning(
-            json.dumps(
-                {
-                    "event": "statutory_resolver_error",
-                    "error_code": type(exc).__name__,
-                }
+    if case_sections:
+        try:
+            resolver_result = _get_statutory_resolver().resolve(
+                sections=case_sections,
+                query_text=payload.query,
             )
-        )
-        resolver_result = StatutoryResolverResult(
-            transition_notice=None,
-            status="no_match",
-            data_version="unavailable",
-        )
+        except Exception:
+            resolver_result = initial_resolver
+    else:
+        resolver_result = initial_resolver
 
-    sub_queries_executed: list[str] = [payload.query]
     retry_fired = False
     retry_reason: str | None = None
 

@@ -1,0 +1,133 @@
+{
+  "execution_mode": "mock",
+  "dataset_version": "1.0.0",
+  "dataset_query_count": 13,
+  "timestamp": "2026-12-19T13:37:35.924909+00:00",
+  "git_commit": "5380ae4",
+  "model_id": "mock-deterministic-fixture",
+  "model_generation_settings": {
+    "sdk": "google-genai",
+    "temperature_override": null
+  },
+  "retrieval_configuration": {
+    "hybrid": "pgvector_hnsw + fts + rrf_k=60",
+    "max_initial_subqueries": 3,
+    "max_corrective_retries": 1
+  },
+  "mock_harness_runtime_ms": 51.37,
+  "system_a_metrics": {
+    "query_count": 13,
+    "citation_id_integrity_rate_pct": 92.31,
+    "citation_id_integrity_note": "Verified emitted citation IDs / total emitted citation IDs; does not measure claim-level legal accuracy.",
+    "emitted_citations": 13,
+    "verified_citation_ids": 12,
+    "abstention_performance": {
+      "correct_abstention_unanswerable_pct": 33.33,
+      "correct_abstention_low_coverage_pct": 0.0,
+      "false_abstention_answerable_pct": 0.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 9,
+        "fn": 3
+      }
+    },
+    "guardrail_pass_rate_pct": 0.0,
+    "retrieval_calls": 13,
+    "planned_subqueries": 13,
+    "corrective_retries": 0,
+    "retrieved_unique_chunk_count": 22,
+    "retrieved_unique_case_count": 22,
+    "abstentions": 1,
+    "latency_ms": {
+      "retrieval_avg_ms": "N/A (mock mode)",
+      "total_avg_ms": "N/A (mock mode)",
+      "p50_total_ms": "N/A (mock mode)",
+      "p95_total_ms": "N/A (mock mode)"
+    }
+  },
+  "system_b_metrics": {
+    "query_count": 13,
+    "citation_id_integrity_rate_pct": 100.0,
+    "citation_id_integrity_note": "Verified emitted citation IDs / total emitted citation IDs; does not measure claim-level legal accuracy.",
+    "emitted_citations": 10,
+    "verified_citation_ids": 10,
+    "abstention_performance": {
+      "correct_abstention_unanswerable_pct": 66.67,
+      "correct_abstention_low_coverage_pct": 100.0,
+      "false_abstention_answerable_pct": 0.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 9,
+        "fn": 1
+      }
+    },
+    "guardrail_pass_rate_pct": 100.0,
+    "retrieval_calls": 16,
+    "planned_subqueries": 15,
+    "corrective_retries": 1,
+    "retrieved_unique_chunk_count": 19,
+    "retrieved_unique_case_count": 19,
+    "abstentions": 3,
+    "latency_ms": {
+      "retrieval_avg_ms": "N/A (mock mode)",
+      "total_avg_ms": "N/A (mock mode)",
+      "p50_total_ms": "N/A (mock mode)",
+      "p95_total_ms": "N/A (mock mode)"
+    }
+  },
+  "per_category_metrics": {
+    "adversarial": {
+      "count": 2,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "crpc_bnss_transition": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "flight_risk_vs_delay": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "grant_vs_rejection": {
+      "count": 2,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "ipc_bns_transition": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "long_incarceration": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "low_coverage": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "out_of_scope": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "parity_vs_delay": {
+      "count": 1,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    },
+    "single_angle_answerable": {
+      "count": 2,
+      "system_a_guardrail_pass_pct": 0.0,
+      "system_b_guardrail_pass_pct": 100.0
+    }
+  },
+  "errors": []
+}
