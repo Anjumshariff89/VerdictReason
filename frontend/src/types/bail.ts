@@ -30,8 +30,18 @@ export interface RetrievedCase {
   rrf_score: number;
 }
 
+export interface AgentTrace {
+  sub_queries_executed: string[];
+  retry_fired: boolean;
+  retry_reason?: string | null;
+  coverage_status: "sufficient" | "weak" | "insufficient";
+  retrieved_case_count: number;
+  verified_citation_count: number;
+  guardrail_status: "passed" | "redacted" | "fallback" | "abstained";
+}
+
 export interface AnalyzeResponse {
-  status: "ok" | "fallback" | "no_match" | "blocked";
+  status: "ok" | "fallback" | "no_match" | "blocked" | "abstained";
   query: string;
   block_reason?: string | null;
   thematic_summary?: string | null;
@@ -48,4 +58,5 @@ export interface AnalyzeResponse {
     judge_commentary_suppressed: boolean;
   } | null;
   disclaimer?: string | null;
+  agent_trace?: AgentTrace | null;
 }

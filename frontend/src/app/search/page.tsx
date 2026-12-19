@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { AgentTracePanel } from "@/components/AgentTracePanel";
 import { CaseReferenceCard, toCaseDomId } from "@/components/CaseReferenceCard";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
 import { QueryFilterForm } from "@/components/QueryFilterForm";
@@ -148,6 +149,9 @@ function SearchWorkspaceInner() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_top_right,rgba(180,83,9,0.12),transparent_60%)]"
           />
+          <div className="relative z-10">
+            <AgentTracePanel trace={activeData.agent_trace} />
+          </div>
           <div className="relative z-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             <div
               className={

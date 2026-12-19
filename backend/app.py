@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
+import json
+import logging
+import os
 import sys
+import time
 import traceback
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -19,6 +25,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from postgrest.exceptions import APIError as PostgrestAPIError
 
+from src.auditor_gate import audit, build_safe_fallback
 from src.auth import (
     AuthError,
     ForgotPasswordRequest,
@@ -29,15 +36,95 @@ from src.auth import (
     sign_out_token,
     verify_access_token,
 )
+from src.evidence_critic import evaluate_coverage, merge_passages, reformulate_query
 from src.generator import synthesize_reasoning
-from src.guardrails import RESEARCH_DISCLAIMER, validate_query, validate_response
+from src.guardrails import RESEARCH_DISCLAIMER, validate_query
 from src.retriever import get_cached_embedder, retrieve_judgments
 from src.schemas import (
+    AgentTrace,
     AnalyzeRequest,
     AnalyzeResponse,
     RetrieveRequest,
     RetrieveResponse,
 )
+from src.statutory_resolver import StatutoryResolver, StatutoryResolverResult
+
+logger = logging.getLogger("verdictreason.api")
+_STATUTORY_RESOLVER: StatutoryResolver | None = None
+
+
+def _get_statutory_resolver() -> StatutoryResolver:
+    global _STATUTORY_RESOLVER
+    if _STATUTORY_RESOLVER is None:
+        _STATUTORY_RESOLVER = StatutoryResolver()
+    return _STATUTORY_RESOLVER
+
+
+def _hmac_query(query: str) -> str | None:
+    secret = os.getenv("AUDIT_HMAC_SECRET", "").strip()
+    if not secret:
+        return None
+    return hmac.new(secret.encode("utf-8"), query.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def finalize_response(
+    raw_llm_payload: dict[str, object] | str | AnalyzeResponse,
+    *,
+    query: str,
+    retrieved_case_ids: set[str],
+    resolver_result: StatutoryResolverResult,
+    sub_queries_executed: list[str] | None = None,
+    retry_fired: bool = False,
+    retry_reason: str | None = None,
+    coverage_status: str = "sufficient",
+) -> AnalyzeResponse:
+    """Single non-bypassable choke point for all LLM-derived /api/analyze responses."""
+    try:
+        audited_response, audit_log = audit(
+            raw_llm_payload,
+            retrieved_case_ids,
+            resolver_result,
+        )
+    except Exception:
+        audited_response, audit_log = build_safe_fallback(
+            query=query,
+            statutory_resolver_result=resolver_result,
+            fallback_reason="AUDITOR_INTERNAL_ERROR",
+        )
+
+    if audited_response.status == "abstained":
+        guardrail_status = "abstained"
+    elif audit_log.fallback_used or audited_response.status == "fallback":
+        guardrail_status = "fallback"
+    elif (
+        audit_log.dropped_case_ids
+        or audit_log.stripped_sentences
+        or audit_log.removed_groups
+    ):
+        guardrail_status = "redacted"
+    else:
+        guardrail_status = "passed"
+
+    audited_response.agent_trace = AgentTrace(
+        sub_queries_executed=sub_queries_executed if sub_queries_executed is not None else [query],
+        retry_fired=retry_fired,
+        retry_reason=retry_reason,
+        coverage_status=coverage_status,  # type: ignore[arg-type]
+        retrieved_case_count=len(audited_response.retrieved_cases),
+        verified_citation_count=len(audited_response.cited_cases),
+        guardrail_status=guardrail_status,  # type: ignore[arg-type]
+    )
+
+    logger.info(
+        json.dumps(
+            {
+                "event": "auditor_gate",
+                "query_hmac": _hmac_query(query),
+                "audit_log": audit_log.model_dump(),
+            }
+        )
+    )
+    return audited_response
 
 load_dotenv(BACKEND_DIR / ".env")
 load_dotenv(REPO_ROOT / ".env")
@@ -126,6 +213,7 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             disclaimer=RESEARCH_DISCLAIMER,
         )
 
+    t_start = time.perf_counter()
     filters = payload.filters.model_dump(exclude_none=True) if payload.filters else None
     try:
         retrieval = retrieve_judgments(query=payload.query, filters=filters, k=payload.k)
@@ -155,27 +243,128 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             disclaimer=RESEARCH_DISCLAIMER,
         )
 
-    synthesis = synthesize_reasoning(payload.query, retrieval)
-    post = validate_response(synthesis.get("thematic_summary"), retrieval["results"])
+    retrieved_results = retrieval["results"]
+    case_sections: list[str] = []
+    for c in retrieved_results:
+        ipc_val = str(c.get("ipc_sections") or "").strip()
+        if ipc_val and ipc_val.lower() != "unknown":
+            case_sections.append(f"IPC {ipc_val}")
 
-    return AnalyzeResponse(
-        status=synthesis["status"],
-        query=retrieval["query"],
-        thematic_summary=post["thematic_summary"],
-        cited_cases=[
-            c for c in synthesis.get("cited_cases", [])
-            if c not in post["removed_citations"]
-        ],
-        statutory_notice=post["statutory_notice"],
-        retrieved_cases=retrieval["results"],
-        active_filters=retrieval["active_filters"],
-        fallback_reason=synthesis.get("fallback_reason"),
-        guardrail_audit={
-            "removed_citations": post["removed_citations"],
-            "statistical_sanitized": post["statistical_sanitized"],
-            "judge_commentary_suppressed": post["judge_commentary_suppressed"],
-        },
-        disclaimer=post["disclaimer"],
+    try:
+        resolver_result = _get_statutory_resolver().resolve(
+            sections=case_sections,
+            query_text=payload.query,
+        )
+    except Exception as exc:
+        logger.warning(
+            json.dumps(
+                {
+                    "event": "statutory_resolver_error",
+                    "error_code": type(exc).__name__,
+                }
+            )
+        )
+        resolver_result = StatutoryResolverResult(
+            transition_notice=None,
+            status="no_match",
+            data_version="unavailable",
+        )
+
+    sub_queries_executed: list[str] = [payload.query]
+    retry_fired = False
+    retry_reason: str | None = None
+
+    coverage = evaluate_coverage(payload.query, retrieved_results, resolver_result)
+    if coverage.coverage_status == "weak" and (time.perf_counter() - t_start) < 8.0:
+        retry_fired = True
+        retry_reason = coverage.reason or "weak_rrf_coverage"
+        secondary_query = reformulate_query(payload.query, resolver_result)
+        sub_queries_executed.append(secondary_query)
+        try:
+            retry_retrieval = retrieve_judgments(
+                query=secondary_query,
+                filters=filters,
+                k=payload.k,
+            )
+            if retry_retrieval.get("results"):
+                retrieved_results = merge_passages(
+                    retrieved_results,
+                    retry_retrieval["results"],
+                    limit=payload.k,
+                )
+                retrieval = {
+                    **retrieval,
+                    "results": retrieved_results,
+                    "count": len(retrieved_results),
+                    "status": "low_evidence" if len(retrieved_results) < 3 else "ok",
+                }
+        except Exception:
+            pass
+        coverage = evaluate_coverage(payload.query, retrieved_results, resolver_result)
+
+    retrieved_case_ids = {
+        str(c.get("case_id", "")) for c in retrieved_results if c.get("case_id")
+    }
+
+    if coverage.coverage_status == "insufficient":
+        abstain_payload = {
+            "status": "abstained",
+            "query": payload.query,
+            "thematic_summary": None,
+            "cited_cases": [],
+            "statutory_notice": None,
+            "retrieved_cases": retrieved_results,
+            "active_filters": retrieval["active_filters"],
+            "no_match_message": (
+                "Insufficient retrieved cases to synthesise grounded judicial reasoning. "
+                "Please broaden your query or relax active metadata filters."
+            ),
+            "suggested_relaxations": [
+                "Broaden your query terms or remove overly specific filters",
+                "Try including the relevant IPC/CrPC or BNS/BNSS section number",
+            ],
+        }
+        return finalize_response(
+            abstain_payload,
+            query=payload.query,
+            retrieved_case_ids=retrieved_case_ids,
+            resolver_result=resolver_result,
+            sub_queries_executed=sub_queries_executed,
+            retry_fired=retry_fired,
+            retry_reason=retry_reason,
+            coverage_status=coverage.coverage_status,
+        )
+
+    try:
+        synthesis = synthesize_reasoning(payload.query, retrieval)
+    except Exception as exc:
+        synthesis = {
+            "status": "fallback",
+            "thematic_summary": None,
+            "cited_cases": [],
+            "statutory_notice": None,
+            "fallback_reason": f"GEMINI_UNAVAILABLE:{type(exc).__name__}",
+        }
+
+    raw_payload = {
+        "status": synthesis.get("status", "fallback"),
+        "query": retrieval["query"],
+        "thematic_summary": synthesis.get("thematic_summary"),
+        "cited_cases": synthesis.get("cited_cases", []),
+        "statutory_notice": synthesis.get("statutory_notice"),
+        "retrieved_cases": retrieved_results,
+        "active_filters": retrieval["active_filters"],
+        "fallback_reason": synthesis.get("fallback_reason"),
+    }
+    return finalize_response(
+        raw_payload,
+        query=payload.query,
+        retrieved_case_ids=retrieved_case_ids,
+        resolver_result=resolver_result,
+        sub_queries_executed=sub_queries_executed,
+        retry_fired=retry_fired,
+        retry_reason=retry_reason,
+        coverage_status=coverage.coverage_status,
     )
 
 

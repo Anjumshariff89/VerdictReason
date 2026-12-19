@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { AnalyzeResponse, RetrievalFilters, RetrievedCase } from "@/types/bail";
+import type { AgentTrace, AnalyzeResponse, RetrievalFilters, RetrievedCase } from "@/types/bail";
 
 export const RetrievedCaseSchema: z.ZodType<RetrievedCase> = z.object({
   case_id: z.string(),
@@ -27,8 +27,18 @@ export const RetrievalFiltersSchema: z.ZodType<RetrievalFilters> = z.object({
   court: z.string().optional(),
 });
 
+export const AgentTraceSchema: z.ZodType<AgentTrace> = z.object({
+  sub_queries_executed: z.array(z.string()),
+  retry_fired: z.boolean(),
+  retry_reason: z.string().nullable().optional(),
+  coverage_status: z.enum(["sufficient", "weak", "insufficient"]),
+  retrieved_case_count: z.number(),
+  verified_citation_count: z.number(),
+  guardrail_status: z.enum(["passed", "redacted", "fallback", "abstained"]),
+});
+
 export const AnalyzeResponseSchema: z.ZodType<AnalyzeResponse> = z.object({
-  status: z.enum(["ok", "fallback", "no_match", "blocked"]),
+  status: z.enum(["ok", "fallback", "no_match", "blocked", "abstained"]),
   query: z.string(),
   block_reason: z.string().nullable().optional(),
   thematic_summary: z.string().nullable().optional(),
@@ -48,6 +58,7 @@ export const AnalyzeResponseSchema: z.ZodType<AnalyzeResponse> = z.object({
     .nullable()
     .optional(),
   disclaimer: z.string().nullable().optional(),
+  agent_trace: AgentTraceSchema.nullable().optional(),
 });
 
 export const HistoryEntrySchema: z.ZodType<HistoryEntry> = z.object({

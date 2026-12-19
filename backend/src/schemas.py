@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -56,6 +56,18 @@ class AnalyzeRequest(BaseModel):
     k: int = Field(default=6, ge=1, le=8)
 
 
+class AgentTrace(BaseModel):
+    """Lightweight reviewer-friendly execution summary for /search."""
+
+    sub_queries_executed: list[str] = Field(default_factory=list)
+    retry_fired: bool = False
+    retry_reason: str | None = None
+    coverage_status: Literal["sufficient", "weak", "insufficient"] = "sufficient"
+    retrieved_case_count: int = 0
+    verified_citation_count: int = 0
+    guardrail_status: Literal["passed", "redacted", "fallback", "abstained"] = "passed"
+
+
 class AnalyzeResponse(BaseModel):
     status: str
     query: str
@@ -70,3 +82,4 @@ class AnalyzeResponse(BaseModel):
     fallback_reason: str | None = None
     guardrail_audit: dict[str, Any] | None = None
     disclaimer: str | None = None
+    agent_trace: AgentTrace | None = None

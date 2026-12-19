@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "data_version": "0.0.0-synthetic-test",
+  "last_updated": "2026-12-18",
+  "entries": {
+    "IPC_420": {
+      "old_provision_id": "IPC_420",
+      "new_provision_ids": ["BNS_318"],
+      "mapping_type": "modified",
+      "delta_notes": "Synthetic fixture: cheating and dishonestly inducing delivery of property.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_IPC_420",
+      "verification_date": "2026-12-18",
+      "verification_status": "human_verified"
+    },
+    "IPC_302": {
+      "old_provision_id": "IPC_302",
+      "new_provision_ids": ["BNS_103"],
+      "mapping_type": "exact_match",
+      "delta_notes": "Synthetic fixture: punishment for murder.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_IPC_302",
+      "verification_date": "2026-12-18",
+      "verification_status": "human_verified"
+    },
+    "IPC_376": {
+      "old_provision_id": "IPC_376",
+      "new_provision_ids": ["BNS_64", "BNS_65"],
+      "mapping_type": "split",
+      "delta_notes": "Synthetic fixture: split across multiple BNS provisions.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_IPC_376",
+      "verification_date": "2026-12-18",
+      "verification_status": "human_verified"
+    },
+    "IPC_406": {
+      "old_provision_id": "IPC_406",
+      "new_provision_ids": ["BNS_316"],
+      "mapping_type": "merged",
+      "delta_notes": "Synthetic fixture: merged provision.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_IPC_406",
+      "verification_date": "2026-12-18",
+      "verification_status": "human_verified"
+    },
+    "IPC_409": {
+      "old_provision_id": "IPC_409",
+      "new_provision_ids": ["BNS_316"],
+      "mapping_type": "merged",
+      "delta_notes": "Synthetic fixture: second old provision merged into BNS_316.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_IPC_409",
+      "verification_date": "2026-12-18",
+      "verification_status": "human_verified"
+    },
+    "CrPC_438": {
+      "old_provision_id": "CrPC_438",
+      "new_provision_ids": ["BNSS_482"],
+      "mapping_type": "exact_match",
+      "delta_notes": "Synthetic fixture: anticipatory bail.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_CrPC_438",
+      "verification_date": "2026-12-18",
+      "verification_status": "human_verified"
+    },
+    "CrPC_439": {
+      "old_provision_id": "CrPC_439",
+      "new_provision_ids": ["BNSS_483"],
+      "mapping_type": "exact_match",
+      "delta_notes": "Synthetic fixture: pending human review, must be ignored.",
+      "source_reference": "SYNTHETIC_FIXTURE_ONLY_CrPC_439",
+      "verification_date": "2026-12-18",
+      "verification_status": "pending_review"
+    }
+  }
+}

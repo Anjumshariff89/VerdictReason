@@ -86,53 +86,68 @@ export function ThematicSummary({
     );
   }
 
-  if (data.status === "no_match") {
+  if (data.status === "no_match" || data.status === "abstained") {
+    const isAbstained = data.status === "abstained";
     return (
-      <Alert
-        variant="warning"
-        className={
-          isNavy
-            ? "space-y-3 border-[#B45309]/50 bg-[#334155]/85 text-[#F8FAFC]"
-            : "space-y-3"
-        }
-      >
-        <div className={`flex items-center gap-2 font-semibold ${isNavy ? "text-[#F8FAFC]" : "text-[#0F172A]"}`}>
-          <AlertTriangle className={`h-4 w-4 ${isNavy ? "text-[#FBBF24]" : "text-[#B45309]"}`} />
-          <span>No Matching Judgments Found</span>
-        </div>
-        <p className={`text-sm ${isNavy ? "text-[#E2E8F0]" : "text-[#475569]"}`}>
-          {data.no_match_message}
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          {data.suggested_relaxations.map((tip) => (
-            <button
-              key={tip}
-              type="button"
-              onClick={onRelaxFilter}
-              className={
-                isNavy
-                  ? "rounded-full border border-[#F59E0B]/50 bg-[#0F172A] px-3 py-1 text-xs font-medium text-[#FBBF24] transition-colors hover:border-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
-                  : "rounded-full border border-[#B45309]/40 bg-white px-3 py-1 text-xs font-medium text-[#0F172A] hover:bg-[#FEF3E2]"
-              }
-            >
-              {tip}
-            </button>
-          ))}
-          {onRefineSearch && (
-            <button
-              type="button"
-              onClick={onRefineSearch}
-              className={
-                isNavy
-                  ? "rounded-full border border-[#334155] bg-[#0F172A] px-3 py-1 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
-                  : "rounded-full border border-[#0F233A]/20 bg-white px-3 py-1 text-xs font-semibold text-[#0F172A] hover:border-[#B45309]"
-              }
-            >
-              Refine Search
-            </button>
-          )}
-        </div>
-      </Alert>
+      <div className="space-y-4">
+        <Alert
+          variant="warning"
+          className={
+            isNavy
+              ? "space-y-3 border-[#B45309]/50 bg-[#334155]/85 text-[#F8FAFC]"
+              : "space-y-3"
+          }
+        >
+          <div className={`flex items-center gap-2 font-semibold ${isNavy ? "text-[#F8FAFC]" : "text-[#0F172A]"}`}>
+            <AlertTriangle className={`h-4 w-4 ${isNavy ? "text-[#FBBF24]" : "text-[#B45309]"}`} />
+            <span>{isAbstained ? "Insufficient Retrieved Cases" : "No Matching Judgments Found"}</span>
+          </div>
+          <p className={`text-sm ${isNavy ? "text-[#E2E8F0]" : "text-[#475569]"}`}>
+            {data.no_match_message ||
+              "Insufficient retrieved cases to synthesise grounded judicial reasoning."}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {data.suggested_relaxations.map((tip) => (
+              <button
+                key={tip}
+                type="button"
+                onClick={onRelaxFilter}
+                className={
+                  isNavy
+                    ? "rounded-full border border-[#F59E0B]/50 bg-[#0F172A] px-3 py-1 text-xs font-medium text-[#FBBF24] transition-colors hover:border-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                    : "rounded-full border border-[#B45309]/40 bg-white px-3 py-1 text-xs font-medium text-[#0F172A] hover:bg-[#FEF3E2]"
+                }
+              >
+                {tip}
+              </button>
+            ))}
+            {onRefineSearch && (
+              <button
+                type="button"
+                onClick={onRefineSearch}
+                className={
+                  isNavy
+                    ? "rounded-full border border-[#334155] bg-[#0F172A] px-3 py-1 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                    : "rounded-full border border-[#0F233A]/20 bg-white px-3 py-1 text-xs font-semibold text-[#0F172A] hover:border-[#B45309]"
+                }
+              >
+                Refine Search
+              </button>
+            )}
+          </div>
+        </Alert>
+        {data.statutory_notice && (
+          <div
+            className={
+              isNavy
+                ? "rounded-2xl border border-[#B45309]/50 bg-[#334155]/75 px-4 py-3 text-xs text-[#E2E8F0]"
+                : "rounded-2xl border border-[#C59B43]/40 bg-[#141D2F]/95 px-4 py-3 text-xs text-[#F8F4EC]"
+            }
+          >
+            {data.statutory_notice}
+          </div>
+        )}
+      </div>
     );
   }
 
