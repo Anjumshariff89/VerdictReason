@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -37,6 +38,12 @@ import app as app_module  # noqa: E402
 
 DATASET_PATH = Path(__file__).resolve().parent / "eval_queries.v1.jsonl"
 DATASET_VERSION = "1.0.0"
+CHECKPOINT_FORMAT_VERSION = "1.0.0"
+DEFAULT_LIVE_DELAY_SECONDS = float(os.getenv("ABLATION_LIVE_DELAY_SECONDS", "2.5"))
+
+
+class CheckpointCompatibilityError(ValueError):
+    """Raised when a checkpoint is missing metadata or does not match current run config."""
 
 
 def _git_commit_hash() -> str | None:
@@ -259,6 +266,7 @@ def _run_system_a(
             "statutory_notice": synth.get("statutory_notice"),
             "retrieved_cases": results,
             "active_filters": retrieval.get("active_filters") or {},
+            "fallback_reason": synth.get("fallback_reason"),
             "disclaimer": None,
         }
 
@@ -277,6 +285,8 @@ def _run_system_a(
         "answerability": row["answerability"],
         "expected_abstention": row["expected_abstention"],
         "abstained": payload["status"] in ("no_match", "abstained"),
+        "is_fallback": payload["status"] == "fallback",
+        "api_error": payload.get("fallback_reason") if payload["status"] == "fallback" else None,
         "emitted_citations": len(emitted),
         "verified_citation_ids": len(verified),
         "guardrail_passed": guardrail_ok,
@@ -408,6 +418,8 @@ def _run_system_b(
         "answerability": row["answerability"],
         "expected_abstention": row["expected_abstention"],
         "abstained": audited.status in ("abstained", "blocked", "no_match"),
+        "is_fallback": audited.status == "fallback",
+        "api_error": audited.fallback_reason if audited.status == "fallback" else None,
         "emitted_citations": len(audited.cited_cases),
         "verified_citation_ids": len(audited.cited_cases),
         "guardrail_passed": guardrail_ok,
@@ -465,6 +477,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
         f"| False Abstention (Answerable %) | {sys_a['abstention_performance']['false_abstention_answerable_pct']} | {sys_b['abstention_performance']['false_abstention_answerable_pct']} |",
         f"| Retrieval Calls (Total) | {sys_a['retrieval_calls']} | {sys_b['retrieval_calls']} |",
         f"| Corrective Retries | {sys_a['corrective_retries']} | {sys_b['corrective_retries']} |",
+        f"| Fallbacks / API Errors | {sys_a['fallback_count']} / {sys_a['api_error_count']} | {sys_b['fallback_count']} / {sys_b['api_error_count']} |",
         f"| p50 Total Latency (ms) | {sys_a['latency_ms']['p50_total_ms']} | {sys_b['latency_ms']['p50_total_ms']} |",
         f"| p95 Total Latency (ms) | {sys_a['latency_ms']['p95_total_ms']} | {sys_b['latency_ms']['p95_total_ms']} |",
         "",
@@ -492,38 +505,75 @@ def _render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def run_ablation(
+def _dataset_fingerprint(dataset_path: Path) -> str:
+    return hashlib.sha256(dataset_path.read_bytes()).hexdigest()
+
+
+def _expected_checkpoint_metadata(
+    *,
     mode: str,
-    output_dir: Path | None = None,
-    dataset_path: Path = DATASET_PATH,
+    rows: list[dict[str, Any]],
+    dataset_path: Path,
+    model_id: str,
+    k: int = 6,
+    rrf_k: int = 60,
 ) -> dict[str, Any]:
-    t_harness0 = time.perf_counter()
-    rows = _load_dataset(dataset_path)
-    resolver = StatutoryResolver()
+    return {
+        "record_type": "checkpoint_metadata",
+        "checkpoint_format_version": CHECKPOINT_FORMAT_VERSION,
+        "mode": mode,
+        "dataset_version": DATASET_VERSION,
+        "dataset_fingerprint": _dataset_fingerprint(dataset_path),
+        "dataset_query_count": len(rows),
+        "model_id": model_id,
+        "retrieval_config": {"k": k, "rrf_k": rrf_k},
+    }
 
-    if mode == "mock":
-        retrieve_fn = _mock_retrieve
-        synth_fn = _mock_synthesize
-        model_id = "mock-deterministic-fixture"
-    else:
-        retrieve_fn = retrieve_judgments
-        synth_fn = synthesize_reasoning
-        model_id = os.getenv("GEMINI_MODEL_ID", DEFAULT_GEMINI_MODEL_ID).strip()
 
-    sys_a_records: list[dict[str, Any]] = []
-    sys_b_records: list[dict[str, Any]] = []
-    errors: list[dict[str, str]] = []
+def _validate_checkpoint_metadata(
+    header: dict[str, Any],
+    expected: dict[str, Any],
+) -> None:
+    if header.get("record_type") != "checkpoint_metadata":
+        raise CheckpointCompatibilityError(
+            "Checkpoint has no metadata header. Start a fresh run or archive the old checkpoint."
+        )
+    for field in (
+        "checkpoint_format_version",
+        "mode",
+        "dataset_version",
+        "dataset_fingerprint",
+        "dataset_query_count",
+        "model_id",
+        "retrieval_config",
+    ):
+        if header.get(field) != expected.get(field):
+            raise CheckpointCompatibilityError(
+                f"Incompatible checkpoint {field}: expected {expected.get(field)!r}, "
+                f"found {header.get(field)!r}. Start a fresh run or archive the old checkpoint."
+            )
 
-    for row in rows:
-        try:
-            sys_a_records.append(_run_system_a(row, retrieve_fn, synth_fn, resolver))
-        except Exception as exc:
-            errors.append({"query_id": row["query_id"], "system": "A", "error": type(exc).__name__})
-        try:
-            sys_b_records.append(_run_system_b(row, retrieve_fn, synth_fn, resolver))
-        except Exception as exc:
-            errors.append({"query_id": row["query_id"], "system": "B", "error": type(exc).__name__})
 
+def _atomic_write_text(path: Path, content: str) -> None:
+    tmp_path = path.with_suffix(f"{path.suffix}.tmp")
+    tmp_path.write_text(content, encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def _build_report(
+    *,
+    mode: str,
+    rows: list[dict[str, Any]],
+    sys_a_records: list[dict[str, Any]],
+    sys_b_records: list[dict[str, Any]],
+    errors: list[dict[str, str]],
+    model_id: str,
+    t_harness0: float,
+    completion_status: str,
+    completed_queries: int,
+    live_delay_seconds: float,
+    checkpoint_recovery: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     sys_a_metrics = aggregate_system_metrics(sys_a_records, mode=mode)
     sys_b_metrics = aggregate_system_metrics(sys_b_records, mode=mode)
 
@@ -546,14 +596,18 @@ def run_ablation(
             else "N/A",
         }
 
-    report: dict[str, Any] = {
+    return {
         "execution_mode": mode,
+        "completion_status": completion_status,
+        "completed_queries": completed_queries,
+        "total_queries": len(rows),
         "dataset_version": DATASET_VERSION,
         "dataset_query_count": len(rows),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "git_commit": _git_commit_hash(),
         "model_id": model_id,
         "model_generation_settings": {"sdk": "google-genai", "temperature_override": None},
+        "live_delay_seconds": live_delay_seconds if mode == "live" else 0.0,
         "retrieval_configuration": {
             "hybrid": "pgvector_hnsw + fts + rrf_k=60",
             "max_initial_subqueries": 3,
@@ -565,15 +619,213 @@ def run_ablation(
         "system_a_metrics": sys_a_metrics,
         "system_b_metrics": sys_b_metrics,
         "per_category_metrics": per_category,
+        "checkpoint_recovery": checkpoint_recovery or {"malformed_found": False, "warnings": []},
         "errors": errors,
     }
+
+
+def run_ablation(
+    mode: str,
+    output_dir: Path | None = None,
+    dataset_path: Path = DATASET_PATH,
+    live_delay_seconds: float | None = None,
+    resume: bool = False,
+) -> dict[str, Any]:
+    t_harness0 = time.perf_counter()
+    rows = _load_dataset(dataset_path)
+    resolver = StatutoryResolver()
+
+    effective_delay = (
+        (DEFAULT_LIVE_DELAY_SECONDS if live_delay_seconds is None else max(0.0, live_delay_seconds))
+        if mode == "live"
+        else 0.0
+    )
+
+    if mode == "mock":
+        retrieve_fn = _mock_retrieve
+        synth_fn = _mock_synthesize
+        model_id = "mock-deterministic-fixture"
+    else:
+        retrieve_fn = retrieve_judgments
+        synth_fn = synthesize_reasoning
+        model_id = os.getenv("GEMINI_MODEL_ID", DEFAULT_GEMINI_MODEL_ID).strip()
 
     target_dir = output_dir or Path(__file__).resolve().parent
     target_dir.mkdir(parents=True, exist_ok=True)
     json_path = target_dir / f"results.{mode}.json"
     md_path = target_dir / f"results.{mode}.md"
-    json_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    md_path.write_text(_render_markdown(report), encoding="utf-8")
+    ckpt_path = target_dir / f"results.{mode}.checkpoint.jsonl"
+
+    sys_a_records: list[dict[str, Any]] = []
+    sys_b_records: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+    completed_ids: set[str] = set()
+    recovery_warnings: list[str] = []
+
+    expected_meta = _expected_checkpoint_metadata(
+        mode=mode,
+        rows=rows,
+        dataset_path=dataset_path,
+        model_id=model_id,
+    )
+    valid_dataset_ids = {r["query_id"] for r in rows}
+
+    if resume and ckpt_path.is_file():
+        raw_ckpt_text = ckpt_path.read_text(encoding="utf-8")
+        non_empty_lines = [ln for ln in raw_ckpt_text.splitlines() if ln.strip()]
+        if not non_empty_lines:
+            raise CheckpointCompatibilityError(
+                "Checkpoint is empty and has no metadata header. Start a fresh run or archive it."
+            )
+        try:
+            header_obj = json.loads(non_empty_lines[0])
+        except json.JSONDecodeError as exc:
+            raise CheckpointCompatibilityError(
+                "Checkpoint metadata header is malformed. Start a fresh run or archive the old checkpoint."
+            ) from exc
+        if not isinstance(header_obj, dict):
+            raise CheckpointCompatibilityError(
+                "Checkpoint has no metadata header. Start a fresh run or archive the old checkpoint."
+            )
+        _validate_checkpoint_metadata(header_obj, expected_meta)
+
+        valid_entry_lines: list[str] = []
+        needs_repair = False
+        body_lines = non_empty_lines[1:]
+        for offset, line in enumerate(body_lines):
+            line_no = offset + 2
+            is_last_line = offset == len(body_lines) - 1
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                needs_repair = True
+                tag = "truncated_final_line" if is_last_line else "malformed_intermediate_line"
+                recovery_warnings.append(f"{tag}:{line_no}")
+                continue
+
+            if not isinstance(entry, dict):
+                needs_repair = True
+                recovery_warnings.append(f"malformed_record:{line_no}")
+                continue
+
+            qid = entry.get("query_id")
+            if (
+                not isinstance(qid, str)
+                or not qid
+                or qid not in valid_dataset_ids
+                or (entry.get("sys_a") is not None and not isinstance(entry.get("sys_a"), dict))
+                or (entry.get("sys_b") is not None and not isinstance(entry.get("sys_b"), dict))
+                or (entry.get("errors") is not None and not isinstance(entry.get("errors"), list))
+            ):
+                needs_repair = True
+                recovery_warnings.append(f"invalid_record_structure:{line_no}")
+                continue
+
+            if qid in completed_ids:
+                needs_repair = True
+                recovery_warnings.append(f"duplicate_query_id:{qid}:line_{line_no}")
+                continue
+
+            completed_ids.add(qid)
+            if entry.get("sys_a"):
+                sys_a_records.append(entry["sys_a"])
+            if entry.get("sys_b"):
+                sys_b_records.append(entry["sys_b"])
+            for err in entry.get("errors") or []:
+                errors.append(err)
+            valid_entry_lines.append(json.dumps(entry))
+
+        if needs_repair:
+            backup_path = ckpt_path.with_suffix(".jsonl.bak")
+            _atomic_write_text(backup_path, raw_ckpt_text)
+            repaired_lines = [json.dumps(expected_meta), *valid_entry_lines]
+            _atomic_write_text(ckpt_path, "\n".join(repaired_lines) + "\n")
+    else:
+        _atomic_write_text(ckpt_path, json.dumps(expected_meta) + "\n")
+
+    checkpoint_recovery_info = {
+        "malformed_found": bool(recovery_warnings),
+        "warnings": recovery_warnings,
+    }
+
+    for idx, row in enumerate(rows):
+        qid = row["query_id"]
+        if qid in completed_ids:
+            continue
+
+        rec_a: dict[str, Any] | None = None
+        rec_b: dict[str, Any] | None = None
+        row_errors: list[dict[str, str]] = []
+
+        try:
+            rec_a = _run_system_a(row, retrieve_fn, synth_fn, resolver)
+            sys_a_records.append(rec_a)
+        except Exception as exc:
+            err_a = {"query_id": qid, "system": "A", "error": type(exc).__name__}
+            errors.append(err_a)
+            row_errors.append(err_a)
+
+        if mode == "live" and effective_delay > 0:
+            time.sleep(effective_delay)
+
+        try:
+            rec_b = _run_system_b(row, retrieve_fn, synth_fn, resolver)
+            sys_b_records.append(rec_b)
+        except Exception as exc:
+            err_b = {"query_id": qid, "system": "B", "error": type(exc).__name__}
+            errors.append(err_b)
+            row_errors.append(err_b)
+
+        completed_ids.add(qid)
+        with ckpt_path.open("a", encoding="utf-8") as fh:
+            fh.write(
+                json.dumps(
+                    {
+                        "record_type": "query_result",
+                        "query_id": qid,
+                        "sys_a": rec_a,
+                        "sys_b": rec_b,
+                        "errors": row_errors,
+                    }
+                )
+                + "\n"
+            )
+            fh.flush()
+            os.fsync(fh.fileno())
+
+        partial_report = _build_report(
+            mode=mode,
+            rows=rows,
+            sys_a_records=sys_a_records,
+            sys_b_records=sys_b_records,
+            errors=errors,
+            model_id=model_id,
+            t_harness0=t_harness0,
+            completion_status="in_progress",
+            completed_queries=len(completed_ids),
+            live_delay_seconds=effective_delay,
+            checkpoint_recovery=checkpoint_recovery_info,
+        )
+        _atomic_write_text(json_path, json.dumps(partial_report, indent=2))
+
+        if mode == "live" and effective_delay > 0 and idx < len(rows) - 1:
+            time.sleep(effective_delay)
+
+    report = _build_report(
+        mode=mode,
+        rows=rows,
+        sys_a_records=sys_a_records,
+        sys_b_records=sys_b_records,
+        errors=errors,
+        model_id=model_id,
+        t_harness0=t_harness0,
+        completion_status="completed",
+        completed_queries=len(completed_ids),
+        live_delay_seconds=effective_delay,
+        checkpoint_recovery=checkpoint_recovery_info,
+    )
+    _atomic_write_text(json_path, json.dumps(report, indent=2))
+    _atomic_write_text(md_path, _render_markdown(report))
     return report
 
 
@@ -583,12 +835,28 @@ def main(argv: list[str] | None = None) -> int:
     mode_group.add_argument("--mock", action="store_true", help="Run offline deterministic mock evaluation")
     mode_group.add_argument("--live", action="store_true", help="Run against live Supabase and Gemini services")
     parser.add_argument("--output-dir", type=Path, default=None, help="Optional output directory for artifacts")
+    parser.add_argument(
+        "--live-delay-seconds",
+        type=float,
+        default=None,
+        help="Inter-query delay in seconds for --live mode (default: ABLATION_LIVE_DELAY_SECONDS or 2.5)",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume an interrupted benchmark run from its mode-tagged checkpoint file",
+    )
     args = parser.parse_args(argv)
 
     mode = "mock" if args.mock else "live"
-    report = run_ablation(mode=mode, output_dir=args.output_dir)
+    report = run_ablation(
+        mode=mode,
+        output_dir=args.output_dir,
+        live_delay_seconds=args.live_delay_seconds,
+        resume=args.resume,
+    )
     print(
-        f"[{mode.upper()}] Completed {report['dataset_query_count']} queries. "
+        f"[{mode.upper()}] Completed {report['completed_queries']}/{report['total_queries']} queries. "
         f"System A guardrail={report['system_a_metrics']['guardrail_pass_rate_pct']}%, "
         f"System B guardrail={report['system_b_metrics']['guardrail_pass_rate_pct']}%"
     )

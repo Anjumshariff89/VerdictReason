@@ -67,6 +67,8 @@ def aggregate_system_metrics(
     unique_chunks_total = 0
     unique_cases_total = 0
     abstentions_total = 0
+    fallback_count = 0
+    api_error_count = 0
 
     retrieval_latencies: list[float] = []
     total_latencies: list[float] = []
@@ -110,6 +112,10 @@ def aggregate_system_metrics(
         corrective_retries += rec["corrective_retries"]
         unique_chunks_total += rec["unique_chunk_count"]
         unique_cases_total += rec["unique_case_count"]
+        if rec.get("is_fallback"):
+            fallback_count += 1
+        if rec.get("api_error"):
+            api_error_count += 1
 
         if mode == "live":
             retrieval_latencies.append(rec["retrieval_latency_ms"])
@@ -144,6 +150,8 @@ def aggregate_system_metrics(
         "retrieved_unique_chunk_count": unique_chunks_total,
         "retrieved_unique_case_count": unique_cases_total,
         "abstentions": abstentions_total,
+        "fallback_count": fallback_count,
+        "api_error_count": api_error_count,
         "latency_ms": (
             {
                 "retrieval_avg_ms": round(sum(retrieval_latencies) / n, 2) if n else "N/A",

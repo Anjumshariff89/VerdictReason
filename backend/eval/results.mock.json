@@ -1,20 +1,24 @@
 {
   "execution_mode": "mock",
+  "completion_status": "completed",
+  "completed_queries": 13,
+  "total_queries": 13,
   "dataset_version": "1.0.0",
   "dataset_query_count": 13,
-  "timestamp": "2026-12-19T13:37:35.924909+00:00",
-  "git_commit": "5380ae4",
+  "timestamp": "2026-12-19T13:54:20.724395+00:00",
+  "git_commit": "c5a4789",
   "model_id": "mock-deterministic-fixture",
   "model_generation_settings": {
     "sdk": "google-genai",
     "temperature_override": null
   },
+  "live_delay_seconds": 0.0,
   "retrieval_configuration": {
     "hybrid": "pgvector_hnsw + fts + rrf_k=60",
     "max_initial_subqueries": 3,
     "max_corrective_retries": 1
   },
-  "mock_harness_runtime_ms": 51.37,
+  "mock_harness_runtime_ms": 922.47,
   "system_a_metrics": {
     "query_count": 13,
     "citation_id_integrity_rate_pct": 92.31,
@@ -39,6 +43,8 @@
     "retrieved_unique_chunk_count": 22,
     "retrieved_unique_case_count": 22,
     "abstentions": 1,
+    "fallback_count": 0,
+    "api_error_count": 0,
     "latency_ms": {
       "retrieval_avg_ms": "N/A (mock mode)",
       "total_avg_ms": "N/A (mock mode)",
@@ -70,6 +76,8 @@
     "retrieved_unique_chunk_count": 19,
     "retrieved_unique_case_count": 19,
     "abstentions": 3,
+    "fallback_count": 0,
+    "api_error_count": 0,
     "latency_ms": {
       "retrieval_avg_ms": "N/A (mock mode)",
       "total_avg_ms": "N/A (mock mode)",
@@ -128,6 +136,10 @@
       "system_a_guardrail_pass_pct": 0.0,
       "system_b_guardrail_pass_pct": 100.0
     }
+  },
+  "checkpoint_recovery": {
+    "malformed_found": false,
+    "warnings": []
   },
   "errors": []
 }

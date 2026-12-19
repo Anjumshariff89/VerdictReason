@@ -13,7 +13,7 @@ Measure whether VerdictReason's Bounded Agentic RAG (System B) improves citation
 - **Dataset Version:** `1.0.0` (`13` queries across 10 categories).
 
 ## 4. Evaluation Methodology
-- **Execution Mode:** `mock` | **Timestamp:** `2026-12-19T13:37:35.924909+00:00` | **Git Commit:** `5380ae4`
+- **Execution Mode:** `mock` | **Timestamp:** `2026-12-19T13:54:20.724395+00:00` | **Git Commit:** `c5a4789`
 - **Model Identifier:** `mock-deterministic-fixture`
 
 ## 5. Metric Definitions
@@ -31,6 +31,7 @@ Measure whether VerdictReason's Bounded Agentic RAG (System B) improves citation
 | False Abstention (Answerable %) | 0.0 | 0.0 |
 | Retrieval Calls (Total) | 13 | 16 |
 | Corrective Retries | 0 | 1 |
+| Fallbacks / API Errors | 0 / 0 | 0 / 0 |
 | p50 Total Latency (ms) | N/A (mock mode) | N/A (mock mode) |
 | p95 Total Latency (ms) | N/A (mock mode) | N/A (mock mode) |
 
