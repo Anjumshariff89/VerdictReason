@@ -195,32 +195,35 @@ def retrieve_judgments(
     rows = resp.data or []
 
     deduped: list[dict[str, Any]] = []
-    seen_case_ids: set[str] = set()
+    seen_keys: set[str] = set()
     for row in rows:
-        cid = str(row.get("case_id", ""))
-        if not cid or cid in seen_case_ids:
+        cid = str(row.get("case_id") or "").strip()
+        chunk_id = str(row.get("id") or "").strip()
+        dedup_key = f"chunk::{chunk_id}" if chunk_id else f"case::{cid}"
+        if not (chunk_id or cid) or dedup_key in seen_keys:
             continue
-        seen_case_ids.add(cid)
-        deduped.append(
-            {
-                "case_id": cid,
-                "case_title": row.get("case_title") or "Unknown",
-                "court": row.get("court") or "Unknown",
-                "region": row.get("region") or "Unknown",
-                "date": row.get("date") or "Unknown",
-                "crime_type": row.get("crime_type") or "Unknown",
-                "bail_type": row.get("bail_type") or "Unknown",
-                "bail_outcome": row.get("bail_outcome") or "Unknown",
-                "bail_cancellation_case": bool(row.get("bail_cancellation_case", False)),
-                "ipc_sections": row.get("ipc_sections") or "Unknown",
-                "bns_mapped_sections": row.get("bns_mapped_sections") or "Unknown",
-                "bnss_mapped_sections": row.get("bnss_mapped_sections") or "Unknown",
-                "special_laws": row.get("special_laws") or "Unknown",
-                "prior_cases": row.get("prior_cases") or "Unknown",
-                "chunk_text": row.get("chunk_text") or "",
-                "rrf_score": round(float(row.get("rrf_score") or 0.0), 6),
-            }
-        )
+        seen_keys.add(dedup_key)
+        item: dict[str, Any] = {
+            "case_id": cid,
+            "case_title": row.get("case_title") or "Unknown",
+            "court": row.get("court") or "Unknown",
+            "region": row.get("region") or "Unknown",
+            "date": row.get("date") or "Unknown",
+            "crime_type": row.get("crime_type") or "Unknown",
+            "bail_type": row.get("bail_type") or "Unknown",
+            "bail_outcome": row.get("bail_outcome") or "Unknown",
+            "bail_cancellation_case": bool(row.get("bail_cancellation_case", False)),
+            "ipc_sections": row.get("ipc_sections") or "Unknown",
+            "bns_mapped_sections": row.get("bns_mapped_sections") or "Unknown",
+            "bnss_mapped_sections": row.get("bnss_mapped_sections") or "Unknown",
+            "special_laws": row.get("special_laws") or "Unknown",
+            "prior_cases": row.get("prior_cases") or "Unknown",
+            "chunk_text": row.get("chunk_text") or "",
+            "rrf_score": round(float(row.get("rrf_score") or 0.0), 6),
+        }
+        if chunk_id:
+            item["chunk_id"] = chunk_id
+        deduped.append(item)
         if len(deduped) >= k:
             break
 

@@ -78,9 +78,35 @@ def test_retrieve_deduplicates_and_measures_warm_latency() -> None:
     assert captured["params"]["filter_crime_type"] == "Narcotics"
     assert captured["params"]["filter_bail_outcome"] == "Rejected"
     assert len(captured["params"]["query_embedding"]) == 384
-    assert res["count"] == 1  # Deduplicated across 2 chunks of case_id 0010
+    assert res["count"] == 2  # Distinct chunks from same case_id 0010 are preserved
+    assert [r["chunk_id"] for r in res["results"]] == ["0010__chunk_0", "0010__chunk_1"]
     assert res["status"] == "low_evidence"
     assert elapsed < 1.5
+
+
+def test_retrieve_deduplicates_duplicate_chunk_ids_and_falls_back_to_case_id() -> None:
+    rows = [
+        dict(SAMPLE_RPC_ROWS[0]),
+        dict(SAMPLE_RPC_ROWS[0], rrf_score=0.01),  # Duplicate chunk_id -> removed
+        {
+            "case_id": "0020",
+            "case_title": "Case 0020 vs State",
+            "chunk_text": "Missing chunk id first.",
+            "rrf_score": 0.025,
+        },
+        {
+            "case_id": "0020",
+            "case_title": "Case 0020 vs State",
+            "chunk_text": "Missing chunk id duplicate case_id -> removed via fallback.",
+            "rrf_score": 0.015,
+        },
+    ]
+    fake_sb, _ = _make_fake_supabase(rows)
+    res = retrieve_judgments("narcotics bail", k=5, supabase_client=fake_sb)
+    assert res["count"] == 2
+    assert res["results"][0]["chunk_id"] == "0010__chunk_0"
+    assert "chunk_id" not in res["results"][1]
+    assert res["results"][1]["case_id"] == "0020"
 
 
 def test_retrieve_zero_match_returns_relaxations() -> None:
@@ -116,5 +142,5 @@ def test_api_retrieve_endpoint(monkeypatch) -> None:
     )
     assert resp.status_code == 200
     data = resp.json()
-    assert data["count"] == 1
+    assert data["count"] == 2
     assert data["results"][0]["case_id"] == "0010"
