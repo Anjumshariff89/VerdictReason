@@ -10,11 +10,15 @@ from __future__ import annotations
 import functools
 import os
 import re
+import threading
 from typing import Any
 
 from dotenv import load_dotenv
 from fastembed import TextEmbedding
 from supabase import Client, create_client
+from supabase.lib.client_options import ClientOptions
+
+from src.constants import DB_QUERY_TIMEOUT_SECONDS
 
 load_dotenv()
 
@@ -49,14 +53,22 @@ _COURT_PATTERNS: list[tuple[re.Pattern[str], str]] = [
 ]
 
 
-@functools.lru_cache(maxsize=1)
+_EMBEDDER_LOCK = threading.Lock()
+_EMBEDDER_SINGLETON: TextEmbedding | None = None
+
+
 def get_cached_embedder(threads: int = 1) -> TextEmbedding:
-    """Load and cache FastEmbed ONNX model once (cache_dir=./fastembed_cache, threads=1)."""
-    return TextEmbedding(
-        model_name=EMBEDDING_MODEL,
-        cache_dir=FASTEMBED_CACHE_DIR,
-        threads=threads,
-    )
+    """Thread-safe singleton loader for FastEmbed ONNX (cache_dir=./fastembed_cache, threads=1)."""
+    global _EMBEDDER_SINGLETON
+    if _EMBEDDER_SINGLETON is None:
+        with _EMBEDDER_LOCK:
+            if _EMBEDDER_SINGLETON is None:
+                _EMBEDDER_SINGLETON = TextEmbedding(
+                    model_name=EMBEDDING_MODEL,
+                    cache_dir=FASTEMBED_CACHE_DIR,
+                    threads=threads,
+                )
+    return _EMBEDDER_SINGLETON
 
 
 @functools.lru_cache(maxsize=1)
@@ -71,7 +83,14 @@ def get_cached_supabase() -> Client:
         raise ValueError(
             "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_KEY) must be set."
         )
-    return create_client(url, key)
+    return create_client(
+        url,
+        key,
+        options=ClientOptions(
+            postgrest_client_timeout=DB_QUERY_TIMEOUT_SECONDS,
+            postgrest_client_retry=False,
+        ),
+    )
 
 
 def parse_query_intent(query: str) -> dict[str, Any]:

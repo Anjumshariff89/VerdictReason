@@ -40,15 +40,12 @@ def test_system_prompt_and_judge_exclusion() -> None:
     assert "bias_flag:" not in ctx.lower()
 
 
-def test_synthesize_with_mock_gemini_and_retry(monkeypatch) -> None:
-    monkeypatch.setattr("src.generator.RETRY_BACKOFF_SECONDS", 0.0)
+def test_synthesize_with_mock_gemini_single_pass_no_retry(monkeypatch) -> None:
     calls = {"n": 0}
 
-    def _generate_content(**kwargs):
+    def _generate_content_ok(**kwargs):
         calls["n"] += 1
         assert kwargs["model"] == DEFAULT_GEMINI_MODEL_ID
-        if calls["n"] == 1:
-            raise RuntimeError("429 RESOURCE_EXHAUSTED")
         return SimpleNamespace(
             text=(
                 "Based on the cases retrieved, courts reject bail when serious "
@@ -57,17 +54,33 @@ def test_synthesize_with_mock_gemini_and_retry(monkeypatch) -> None:
             )
         )
 
-    fake_client = SimpleNamespace(models=SimpleNamespace(generate_content=_generate_content))
+    fake_client_ok = SimpleNamespace(models=SimpleNamespace(generate_content=_generate_content_ok))
     res = synthesize_reasoning(
         "Why reject bail in narcotics cases?",
         {"status": "low_evidence", "results": [SAMPLE_CASE]},
-        client=fake_client,
+        client=fake_client_ok,
     )
-    assert calls["n"] == 2
+    assert calls["n"] == 1
     assert res["status"] == "ok"
     assert res["thematic_summary"].startswith("Based on the cases retrieved,")
     assert "Jibangshu Paul vs National Investigation Agency" in res["cited_cases"]
     assert res["statutory_notice"] and "1 July 2024" in res["statutory_notice"]
+
+    # 429 error must fail cleanly on single pass without automatic regeneration
+    calls_429 = {"n": 0}
+
+    def _generate_content_429(**kwargs):
+        calls_429["n"] += 1
+        raise RuntimeError("429 RESOURCE_EXHAUSTED")
+
+    fake_client_429 = SimpleNamespace(models=SimpleNamespace(generate_content=_generate_content_429))
+    res_429 = synthesize_reasoning(
+        "Why reject bail in narcotics cases?",
+        {"status": "low_evidence", "results": [SAMPLE_CASE]},
+        client=fake_client_429,
+    )
+    assert calls_429["n"] == 1
+    assert res_429["status"] == "fallback"
 
 
 def test_synthesize_missing_key_falls_back(monkeypatch) -> None:

@@ -26,6 +26,12 @@ from fastapi.staticfiles import StaticFiles
 from postgrest.exceptions import APIError as PostgrestAPIError
 
 from src.auditor_gate import audit, build_safe_fallback
+from src.constants import (
+    MAX_RETRIEVAL_RETRIES,
+    MAX_TOTAL_RETRIEVAL_CALLS,
+    REQUEST_TIMEOUT_SECONDS,
+    RETRY_WALL_CLOCK_BUDGET_SECONDS,
+)
 from src.auth import (
     AuthError,
     ForgotPasswordRequest,
@@ -136,8 +142,15 @@ async def lifespan(app: FastAPI):
     """Initialize the FastEmbed singleton once at startup."""
     try:
         get_cached_embedder(threads=1)
-    except Exception:
-        traceback.print_exc()
+    except Exception as exc:
+        logger.error(
+            json.dumps(
+                {
+                    "event": "startup_embedder_error",
+                    "error_type": type(exc).__name__,
+                }
+            )
+        )
     yield
 
 
@@ -159,13 +172,21 @@ app.add_middleware(
 
 @app.exception_handler(Exception)
 def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
-    """Return structured JSON on unexpected errors so CORSMiddleware headers stay intact."""
-    traceback.print_exc()
+    """Return sanitized structured JSON on unexpected errors so CORSMiddleware headers stay intact."""
+    logger.error(
+        json.dumps(
+            {
+                "event": "unhandled_exception",
+                "error_type": type(exc).__name__,
+                "path": request.url.path,
+            }
+        )
+    )
     return JSONResponse(
         status_code=500,
         content={
             "status": "error",
-            "detail": f"{type(exc).__name__}: {exc}",
+            "detail": "An internal server error occurred. Please try again later.",
         },
     )
 
@@ -184,7 +205,15 @@ def retrieve_endpoint(payload: RetrieveRequest) -> RetrieveResponse | JSONRespon
         result = retrieve_judgments(query=payload.query, filters=filters, k=payload.k)
         return RetrieveResponse(**result)
     except (ValueError, PostgrestAPIError, Exception) as exc:
-        traceback.print_exc()
+        logger.error(
+            json.dumps(
+                {
+                    "event": "retrieval_error",
+                    "endpoint": "/api/retrieve",
+                    "error_type": type(exc).__name__,
+                }
+            )
+        )
         return JSONResponse(
             status_code=503,
             content={
@@ -193,9 +222,9 @@ def retrieve_endpoint(payload: RetrieveRequest) -> RetrieveResponse | JSONRespon
                 "active_filters": filters or {},
                 "count": 0,
                 "results": [],
-                "no_match_message": f"Retrieval error ({type(exc).__name__}): {exc}",
+                "no_match_message": "Retrieval service is temporarily unavailable. Please try again shortly.",
                 "suggested_relaxations": [
-                    "Check Render logs for traceback and verify SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY."
+                    "Retry the search in a moment or simplify active filters."
                 ],
             },
         )
@@ -256,7 +285,7 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
                 retrieve_fn=retrieve_judgments,
                 k=payload.k,
                 t_start=t_start,
-                time_budget_seconds=8.0,
+                time_budget_seconds=RETRY_WALL_CLOCK_BUDGET_SECONDS,
             )
             retrieved_results = merged.passages
             sub_queries_executed = list(merged.sub_queries_executed)
@@ -284,16 +313,24 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
                 ),
             }
     except (ValueError, PostgrestAPIError, Exception) as exc:
-        traceback.print_exc()
+        logger.error(
+            json.dumps(
+                {
+                    "event": "retrieval_error",
+                    "endpoint": "/api/analyze",
+                    "error_type": type(exc).__name__,
+                }
+            )
+        )
         return JSONResponse(
             status_code=503,
             content=AnalyzeResponse(
                 status="error",
                 query=payload.query,
                 active_filters=filters or {},
-                no_match_message=f"Supabase/retrieval error ({type(exc).__name__}): {exc}",
+                no_match_message="Retrieval service is temporarily unavailable. Please try again shortly.",
                 suggested_relaxations=[
-                    "Verify SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and FastEmbed cache_dir."
+                    "Retry the search in a moment or simplify active filters."
                 ],
                 disclaimer=RESEARCH_DISCLAIMER,
             ).model_dump(),
@@ -328,10 +365,20 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
 
     retry_fired = False
     retry_reason: str | None = None
+    retry_count = 0
+    retrieval_calls_made = len(sub_queries_executed)
 
     coverage = evaluate_coverage(payload.query, retrieved_results, resolver_result)
-    if coverage.coverage_status == "weak" and (time.perf_counter() - t_start) < 8.0:
+    elapsed_before_retry = time.perf_counter() - t_start
+    if (
+        coverage.coverage_status == "weak"
+        and retry_count < MAX_RETRIEVAL_RETRIES
+        and retrieval_calls_made < MAX_TOTAL_RETRIEVAL_CALLS
+        and elapsed_before_retry < min(RETRY_WALL_CLOCK_BUDGET_SECONDS, REQUEST_TIMEOUT_SECONDS)
+    ):
         retry_fired = True
+        retry_count += 1
+        retrieval_calls_made += 1
         retry_reason = coverage.reason or "weak_rrf_coverage"
         secondary_query = reformulate_query(payload.query, resolver_result)
         sub_queries_executed.append(secondary_query)
@@ -390,16 +437,25 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             coverage_status=coverage.coverage_status,
         )
 
-    try:
-        synthesis = synthesize_reasoning(payload.query, retrieval)
-    except Exception as exc:
+    if (time.perf_counter() - t_start) >= REQUEST_TIMEOUT_SECONDS:
         synthesis = {
             "status": "fallback",
             "thematic_summary": None,
             "cited_cases": [],
             "statutory_notice": None,
-            "fallback_reason": f"GEMINI_UNAVAILABLE:{type(exc).__name__}",
+            "fallback_reason": "REQUEST_BUDGET_EXCEEDED",
         }
+    else:
+        try:
+            synthesis = synthesize_reasoning(payload.query, retrieval)
+        except Exception as exc:
+            synthesis = {
+                "status": "fallback",
+                "thematic_summary": None,
+                "cited_cases": [],
+                "statutory_notice": None,
+                "fallback_reason": f"GEMINI_UNAVAILABLE:{type(exc).__name__}",
+            }
 
     raw_payload = {
         "status": synthesis.get("status", "fallback"),

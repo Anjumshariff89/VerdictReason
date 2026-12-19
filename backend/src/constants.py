@@ -13,3 +13,12 @@ RESEARCH_AID_NOTICE = (
     "This output is a research aid based solely on the retrieved cases "
     "and does not constitute legal advice."
 )
+
+# Centralized runtime & retry budgets (lean 512 MB hosting)
+MAX_INITIAL_SUBQUERIES = 3
+MAX_RETRIEVAL_RETRIES = 1
+MAX_TOTAL_RETRIEVAL_CALLS = MAX_INITIAL_SUBQUERIES + MAX_RETRIEVAL_RETRIES  # 4
+LLM_TIMEOUT_SECONDS = 15
+DB_QUERY_TIMEOUT_SECONDS = 5
+REQUEST_TIMEOUT_SECONDS = 25
+RETRY_WALL_CLOCK_BUDGET_SECONDS = 8.0

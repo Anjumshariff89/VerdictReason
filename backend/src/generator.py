@@ -18,6 +18,7 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
 
+from src.constants import LLM_TIMEOUT_SECONDS
 from src.statutory_mapper import build_transition_banner
 
 load_dotenv()
@@ -50,7 +51,10 @@ def get_gemini_client(api_key: str | None = None) -> genai.Client:
     resolved = api_key or get_gemini_api_key()
     if not resolved:
         raise ValueError("GEMINI_API_KEY is missing or unset in backend/.env.")
-    return genai.Client(api_key=resolved)
+    return genai.Client(
+        api_key=resolved,
+        http_options=types.HttpOptions(timeout=int(LLM_TIMEOUT_SECONDS * 1000)),
+    )
 
 
 def format_retrieved_context(retrieved_cases: list[dict[str, Any]]) -> str:
@@ -144,42 +148,32 @@ def synthesize_reasoning(
     config = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT)
     last_error: Exception | None = None
 
-    for attempt in range(2):
-        try:
-            response = genai_client.models.generate_content(
-                model=resolved_model,
-                contents=user_prompt,
-                config=config,
-            )
-            text = (getattr(response, "text", None) or "").strip()
-            if not text:
-                return {
-                    "status": "fallback",
-                    "thematic_summary": None,
-                    "cited_cases": [],
-                    "statutory_notice": statutory_notice,
-                    "model_id": resolved_model,
-                    "fallback_reason": "Gemini returned an empty response.",
-                }
+    try:
+        response = genai_client.models.generate_content(
+            model=resolved_model,
+            contents=user_prompt,
+            config=config,
+        )
+        text = (getattr(response, "text", None) or "").strip()
+        if not text:
             return {
-                "status": "ok",
-                "thematic_summary": text,
-                "cited_cases": _extract_cited_cases(text, retrieved_cases),
+                "status": "fallback",
+                "thematic_summary": None,
+                "cited_cases": [],
                 "statutory_notice": statutory_notice,
                 "model_id": resolved_model,
-                "fallback_reason": None,
+                "fallback_reason": "Gemini returned an empty response.",
             }
-        except genai_errors.APIError as exc:
-            last_error = exc
-            if attempt == 0:
-                time.sleep(RETRY_BACKOFF_SECONDS)
-                continue
-        except Exception as exc:
-            last_error = exc
-            if attempt == 0 and re.search(r"429|503|rate|timeout", str(exc), re.I):
-                time.sleep(RETRY_BACKOFF_SECONDS)
-                continue
-            break
+        return {
+            "status": "ok",
+            "thematic_summary": text,
+            "cited_cases": _extract_cited_cases(text, retrieved_cases),
+            "statutory_notice": statutory_notice,
+            "model_id": resolved_model,
+            "fallback_reason": None,
+        }
+    except (TimeoutError, genai_errors.APIError, Exception) as exc:
+        last_error = exc
 
     return {
         "status": "fallback",
