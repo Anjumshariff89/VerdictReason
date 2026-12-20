@@ -47,11 +47,11 @@ def test_analyze_returns_json_with_cors_on_supabase_api_error(monkeypatch, caplo
     with caplog.at_level("ERROR", logger="verdictreason.api"):
         resp = client.post(
             "/api/analyze",
-            headers={"Origin": "https://reasoncheck.vercel.app"},
+            headers={"Origin": "http://localhost:3000"},
             json={"query": "What reasons do courts give when rejecting bail in narcotics cases?"},
         )
     assert resp.status_code == 503
-    assert resp.headers.get("access-control-allow-origin") == "*"
+    assert resp.headers.get("access-control-allow-origin") == "http://localhost:3000"
     body = resp.json()
     assert body["status"] == "error"
     assert body["no_match_message"] == "Retrieval service is temporarily unavailable. Please try again shortly."

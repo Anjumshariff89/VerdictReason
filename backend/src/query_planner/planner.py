@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 from typing import Any, Callable
 
+from src.evidence_classifier import classify_evidence_query
 from src.query_planner.rules import (
     ANGLE_PATTERNS,
     COMPARE_RE,
@@ -130,6 +131,47 @@ def plan_queries(
                 plan_reason="verified_statutory_transition",
                 subqueries=subqueries[:MAX_INITIAL_SUBQUERIES],
             )
+
+    # Rule G: Evidence-law multi-issue / IEA-BSA decomposition (bounded to MAX_INITIAL_SUBQUERIES)
+    ev_class = classify_evidence_query(raw_query, statutory_resolver_result)
+    if ev_class.is_evidence_query and (
+        len(ev_class.evidence_topics) >= 2
+        or (ev_class.has_historical_iea and ev_class.has_bsa_reference)
+    ):
+        ev_subqueries: list[PlannedSubquery] = []
+        if len(ev_class.evidence_topics) >= 2:
+            for topic_name, focus_phrase in zip(
+                ev_class.evidence_topics[:MAX_INITIAL_SUBQUERIES],
+                ev_class.retrieval_focus_terms[:MAX_INITIAL_SUBQUERIES],
+            ):
+                ev_subqueries.append(
+                    PlannedSubquery(
+                        query=f"{focus_phrase} {context}".strip(),
+                        angle=topic_name,
+                        filters=dict(sanitized_base),
+                    )
+                )
+        else:
+            ev_subqueries.append(
+                PlannedSubquery(
+                    query=f"Indian Evidence Act IEA {context}".strip(),
+                    angle="historical_iea",
+                    filters=dict(sanitized_base),
+                )
+            )
+            ev_subqueries.append(
+                PlannedSubquery(
+                    query=f"Bharatiya Sakshya Adhiniyam BSA {context}".strip(),
+                    angle="bsa_evidence",
+                    filters=dict(sanitized_base),
+                )
+            )
+        return QueryPlan(
+            raw_query=raw_query,
+            is_multi_angle=True,
+            plan_reason="evidence_multi_issue",
+            subqueries=ev_subqueries[:MAX_INITIAL_SUBQUERIES],
+        )
 
     # Rule A: Single-focus query (no unnecessary decomposition)
     return QueryPlan(

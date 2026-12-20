@@ -1,0 +1,9 @@
+# VerdictReason Phase 3C.14.1 — Additional Official Source Register
+
+> **Audit Timestamp:** `2026-12-20T14:55:00+05:30` | **Post-`2025-10-06` Currency:** **`currency_unconfirmed`**
+
+| Source ID | Official Title | Issuing Authority | Official URL | Pub / Gazette Date | Download Timestamp | SHA-256 Hash | Classification | Verification Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `BSA-ADD-001` | *The Bharatiya Sakshya Adhiniyam, 2023* (`NO. 47 OF 2023`, `CG-DL-E-25122023-250882`) | Parliament of India / Ministry of Law & Justice (hosted by Delhi Police, MHA) | `https://delhipolice.mha.gov.in/assets/img/250882_english_01042024_0.pdf` (listed on `https://delhipolice.mha.gov.in/NewCriminalLaws` with webpage date `17 Oct, 2026`) | `2023-12-25` | `2026-12-20T14:59:00+05:30` (in-memory) | `89c48ab353e81a66bada5cc1d57eb226223042d652d0d15ef2472a4e472bb3b9` | **Original Enacted Act** (`47` pages; *not* a 2026 consolidation) | Verified authentic original 2023 Gazette PDF; **earlier** than `2025-10-06` baseline |
+| `BSA-ADD-002` | `G.S.R. 1017(E)` — *Insurance (Procedure for Holding Inquiry by Adjudicating Officer) Amendment Rules, 2026* | Ministry of Finance (Dept. of Financial Services) via eGazette | `https://egazette.gov.in/WriteReadData/2026/278306.pdf` | `2026-11-30` (indexed) | `2026-12-20T14:54:00+05:30` (failed) | *(Unavailable)* | **Subordinate Rule Cross-Reference** (amends Insurance Rules, not BSA) | **Blocked** (`URLError: SSL: CERTIFICATE_VERIFY_FAILED`); TLS not bypassed |
+| `BSA-SRC-001` | *The Bharatiya Sakshya Adhiniyam, 2023* (Baseline) | India Code (NIC / Legislative Dept.) | `https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf` | `2023-12-25` (`as_on_2025-10-06`) | `2026-12-19` | `554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5` | Consolidated Text (`54` pages) | Latest verified local baseline (`handle/123456789/21494` live fetch returns SPA shell) |

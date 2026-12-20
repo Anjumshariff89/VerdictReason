@@ -15,8 +15,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 from fastembed import TextEmbedding
-from supabase import Client, create_client
-from supabase.lib.client_options import ClientOptions
+from supabase import Client, ClientOptions, create_client
 
 from src.constants import DB_QUERY_TIMEOUT_SECONDS
 

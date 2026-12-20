@@ -1,7 +1,8 @@
-"""Strictly rule-based, zero-LLM statutory resolver (IPC <-> BNS, CrPC <-> BNSS)."""
+"""Strictly rule-based, zero-LLM statutory resolver (IPC <-> BNS, CrPC <-> BNSS, IEA <-> BSA)."""
 
 from __future__ import annotations
 
+from datetime import date, datetime, timezone
 import json
 import re
 from pathlib import Path
@@ -20,6 +21,9 @@ from src.statutory_resolver.schemas import (
 
 DEFAULT_MAPPING_PATH = Path(__file__).resolve().parent / "data" / "mappings.v1.json"
 
+_LEGACY_ACTS = {"IPC", "CrPC", "IEA"}
+_CURRENT_ACTS = {"BNS", "BNSS", "BSA"}
+
 _ACT_ALIASES: list[tuple[str, str]] = [
     ("bharatiya nagarik suraksha sanhita", "BNSS"),
     ("b.n.s.s.", "BNSS"),
@@ -33,6 +37,13 @@ _ACT_ALIASES: list[tuple[str, str]] = [
     ("indian penal code", "IPC"),
     ("i.p.c.", "IPC"),
     ("ipc", "IPC"),
+    ("bharatiya sakshya adhiniyam", "BSA"),
+    ("b.s.a.", "BSA"),
+    ("bsa", "BSA"),
+    ("indian evidence act", "IEA"),
+    ("i.e.a.", "IEA"),
+    ("evidence act", "IEA"),
+    ("iea", "IEA"),
 ]
 
 _ACT_PATTERN = "|".join(re.escape(alias) for alias, _ in _ACT_ALIASES)
@@ -54,13 +65,14 @@ _ACT_LEADING_SEC_RE = re.compile(
 
 _BARE_SECTION_RE = re.compile(
     rf"\b(sections?|secs?\.?|u/s|s\.)\s*({_SEC_SINGLE})(?![0-9A-Za-z(])"
-    rf"(?!\s*(?:of\s+(?:the\s+)?[A-Z]|(?:[A-Z][A-Za-z.]*\s+)*(?:Act|Code|Rules|Sanhita)\b|[A-Z]{{2,}}\b))",
+    rf"(?!\s*(?:of\s+(?:the\s+)?[A-Z]|(?:[A-Z][A-Za-z.]*\s+)*(?:Act|Code|Rules|Sanhita|Adhiniyam)\b|[A-Z]{{2,}}\b))",
     re.IGNORECASE,
 )
 
 _RANGE_SPLIT_RE = re.compile(r"\s*[-–—]\s*")
 _LIST_SPLIT_RE = re.compile(r"\s*(?:,|/|\band\b)\s*", re.IGNORECASE)
 _SUBCLAUSE_STRIP_RE = re.compile(r"(?:\([^)]*\))+$")
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 class StatutoryMappingError(RuntimeError):
@@ -93,6 +105,32 @@ def _parent_provision_id(canonical_id: str) -> str | None:
     return None
 
 
+def _parse_as_of_date(as_of_date: date | str | None) -> date:
+    if as_of_date is None:
+        return datetime.now(timezone.utc).date()
+    if isinstance(as_of_date, datetime):
+        return as_of_date.date()
+    if isinstance(as_of_date, date):
+        return as_of_date
+    raw = str(as_of_date).strip()
+    if not _ISO_DATE_RE.match(raw):
+        raise StatutoryMappingError(
+            f"Invalid as_of_date {as_of_date!r}; expected ISO 8601 YYYY-MM-DD."
+        )
+    try:
+        return date.fromisoformat(raw)
+    except ValueError as exc:
+        raise StatutoryMappingError(
+            f"Invalid as_of_date {as_of_date!r}; expected ISO 8601 YYYY-MM-DD."
+        ) from exc
+
+
+def _is_effective(entry: MappingEntry, as_of: date) -> bool:
+    if not entry.effective_date:
+        return True
+    return date.fromisoformat(entry.effective_date) <= as_of
+
+
 class StatutoryResolver:
     """Deterministic forward and reverse statutory resolver backed by versioned JSON."""
 
@@ -101,6 +139,7 @@ class StatutoryResolver:
         self._table: MappingTableFile = self._load_table(self.mapping_path)
         self._forward_index: dict[str, MappingEntry] = {}
         self._reverse_index: dict[str, list[MappingEntry]] = {}
+        self._new_index: dict[str, MappingEntry] = {}
         self._build_indices()
 
     @staticmethod
@@ -116,24 +155,55 @@ class StatutoryResolver:
         except ValidationError as exc:
             raise StatutoryMappingError(f"Invalid statutory mapping schema at {path}: {exc}") from exc
 
+    def _iter_entries(self) -> list[tuple[str, MappingEntry]]:
+        if isinstance(self._table.entries, dict):
+            return list(self._table.entries.items())
+        return [(e.mapping_id or f"idx_{i}", e) for i, e in enumerate(self._table.entries)]
+
     def _build_indices(self) -> None:
         self._forward_index.clear()
         self._reverse_index.clear()
-        for key, entry in self._table.entries.items():
+        self._new_index.clear()
+        for key, entry in self._iter_entries():
             if entry.verification_status != "human_verified":
                 continue
-            self._forward_index[key] = entry
-            for new_id in entry.new_provision_ids:
+            if entry.mapping_type == "new":
+                for new_id in entry.target_provision_ids:
+                    if new_id in self._new_index or new_id in self._reverse_index:
+                        raise StatutoryMappingError(
+                            f"Conflicting human_verified mappings for target provision {new_id!r}"
+                        )
+                    self._new_index[new_id] = entry
+                continue
+
+            source_key = entry.old_provision_id or key
+            self._forward_index[source_key] = entry
+            for new_id in entry.target_provision_ids:
+                if new_id in self._new_index:
+                    raise StatutoryMappingError(
+                        f"Conflicting human_verified mappings for target provision {new_id!r}"
+                    )
+                existing = self._reverse_index.get(new_id, [])
+                if entry.mapping_type == "exact_match" and any(
+                    e.mapping_type == "exact_match" for e in existing
+                ):
+                    raise StatutoryMappingError(
+                        f"Conflicting human_verified exact_match mappings for target provision {new_id!r}"
+                    )
                 self._reverse_index.setdefault(new_id, []).append(entry)
 
     @property
     def data_version(self) -> str:
         return self._table.data_version
 
-    def _lookup_id(self, canonical_id: str) -> tuple[list[ResolvedMapping], str]:
+    def _lookup_id(
+        self,
+        canonical_id: str,
+        as_of: date,
+    ) -> tuple[list[ResolvedMapping], str]:
         """Look up full canonical_id first, then parent section if sub-clauses exist."""
         act = canonical_id.split("_", 1)[0]
-        is_old_act = act in ("IPC", "CrPC")
+        is_old_act = act in _LEGACY_ACTS
 
         candidates: list[tuple[str, str]] = [(canonical_id, "exact")]
         parent = _parent_provision_id(canonical_id)
@@ -143,6 +213,8 @@ class StatutoryResolver:
         for cand_id, level in candidates:
             if is_old_act and cand_id in self._forward_index:
                 entry = self._forward_index[cand_id]
+                if not _is_effective(entry, as_of):
+                    return [], "not_yet_effective"
                 return (
                     [
                         ResolvedMapping(
@@ -151,18 +223,49 @@ class StatutoryResolver:
                             match_level=level,  # type: ignore[arg-type]
                             direction="forward",
                             old_provision_id=entry.old_provision_id,
-                            new_provision_ids=list(entry.new_provision_ids),
+                            new_provision_ids=list(entry.target_provision_ids),
                             status=entry.mapping_type,
                             delta_notes=entry.delta_notes,
                             source_reference=entry.source_reference,
                             verification_date=entry.verification_date,
+                            verified_by=entry.verified_by,
+                            effective_date=entry.effective_date,
                             verification_status="human_verified",
                         )
                     ],
                     entry.mapping_type,
                 )
+
+            if not is_old_act and cand_id in self._new_index:
+                entry = self._new_index[cand_id]
+                if not _is_effective(entry, as_of):
+                    return [], "not_yet_effective"
+                return (
+                    [
+                        ResolvedMapping(
+                            query_id=canonical_id,
+                            matched_id=cand_id,
+                            match_level=level,  # type: ignore[arg-type]
+                            direction="new",
+                            old_provision_id=None,
+                            new_provision_ids=list(entry.target_provision_ids),
+                            status="new",
+                            delta_notes=entry.delta_notes,
+                            source_reference=entry.source_reference,
+                            verification_date=entry.verification_date,
+                            verified_by=entry.verified_by,
+                            effective_date=entry.effective_date,
+                            verification_status="human_verified",
+                        )
+                    ],
+                    "new",
+                )
+
             if not is_old_act and cand_id in self._reverse_index:
                 entries = self._reverse_index[cand_id]
+                effective_entries = [e for e in entries if _is_effective(e, as_of)]
+                if not effective_entries:
+                    return [], "not_yet_effective"
                 resolved = [
                     ResolvedMapping(
                         query_id=canonical_id,
@@ -170,14 +273,16 @@ class StatutoryResolver:
                         match_level=level,  # type: ignore[arg-type]
                         direction="reverse",
                         old_provision_id=entry.old_provision_id,
-                        new_provision_ids=list(entry.new_provision_ids),
+                        new_provision_ids=list(entry.target_provision_ids),
                         status=_reverse_status(entry.mapping_type),  # type: ignore[arg-type]
                         delta_notes=entry.delta_notes,
                         source_reference=entry.source_reference,
                         verification_date=entry.verification_date,
+                        verified_by=entry.verified_by,
+                        effective_date=entry.effective_date,
                         verification_status="human_verified",
                     )
-                    for entry in entries
+                    for entry in effective_entries
                 ]
                 return resolved, resolved[0].status
 
@@ -187,8 +292,11 @@ class StatutoryResolver:
         self,
         sections: Iterable[str] | None = None,
         query_text: str | None = None,
+        as_of_date: date | str | None = None,
     ) -> StatutoryResolverResult:
         """Normalize and resolve statutory references without mutating inputs."""
+        effective_as_of = _parse_as_of_date(as_of_date)
+
         inputs: list[str] = []
         if sections:
             inputs.extend(str(s) for s in sections if s and str(s).strip())
@@ -197,6 +305,8 @@ class StatutoryResolver:
 
         detected_sections: list[str] = []
         normalized_ids: list[str] = []
+        historical_ids: list[str] = []
+        current_ids: list[str] = []
         ambiguous_references: list[str] = []
         unexpanded_ranges: list[UnexpandedRange] = []
 
@@ -205,7 +315,7 @@ class StatutoryResolver:
         seen_ambiguous: set[str] = set()
         seen_ranges: set[str] = set()
 
-        def add_section_token(act: str, raw_item: str, raw_context: str) -> None:
+        def add_section_token(act: str, raw_item: str) -> None:
             item = raw_item.strip()
             if not item:
                 return
@@ -227,6 +337,10 @@ class StatutoryResolver:
                         if cid not in seen_normalized:
                             seen_normalized.add(cid)
                             normalized_ids.append(cid)
+                            if act in _LEGACY_ACTS:
+                                historical_ids.append(cid)
+                            elif act in _CURRENT_ACTS:
+                                current_ids.append(cid)
                     return
 
             det = f"{act} {item}"
@@ -237,6 +351,10 @@ class StatutoryResolver:
             if cid not in seen_normalized:
                 seen_normalized.add(cid)
                 normalized_ids.append(cid)
+                if act in _LEGACY_ACTS:
+                    historical_ids.append(cid)
+                elif act in _CURRENT_ACTS:
+                    current_ids.append(cid)
 
         for text in inputs:
             matched_spans: list[tuple[int, int, str, str]] = []
@@ -255,7 +373,7 @@ class StatutoryResolver:
             for _, _, raw_act, raw_list in matched_spans:
                 act = _canonical_act(raw_act)
                 for item in _LIST_SPLIT_RE.split(raw_list):
-                    add_section_token(act, item, raw_list)
+                    add_section_token(act, item)
 
             # Mask matched spans before checking bare section references
             chars = list(text)
@@ -272,13 +390,16 @@ class StatutoryResolver:
 
         mappings: list[ResolvedMapping] = []
         unverified_ids: list[str] = []
+        not_yet_effective_ids: list[str] = []
         resolution_statuses: dict[str, str] = {}
 
         for cid in normalized_ids:
-            resolved, status = self._lookup_id(cid)
+            resolved, status = self._lookup_id(cid, effective_as_of)
             resolution_statuses[cid] = status
             if status == "not_in_table":
                 unverified_ids.append(cid)
+            elif status == "not_yet_effective":
+                not_yet_effective_ids.append(cid)
             else:
                 mappings.extend(resolved)
 
@@ -286,8 +407,11 @@ class StatutoryResolver:
         return StatutoryResolverResult(
             detected_sections=detected_sections,
             normalized_ids=normalized_ids,
+            historical_ids=historical_ids,
+            current_ids=current_ids,
             mappings=mappings,
             unverified_ids=unverified_ids,
+            not_yet_effective_ids=not_yet_effective_ids,
             resolution_statuses=resolution_statuses,
             ambiguous_references=ambiguous_references,
             unexpanded_ranges=unexpanded_ranges,
@@ -301,9 +425,11 @@ def resolve_statutes(
     sections: Iterable[str] | None = None,
     query_text: str | None = None,
     mapping_path: Path | str | None = None,
+    as_of_date: date | str | None = None,
 ) -> StatutoryResolverResult:
     """Convenience function to instantiate StatutoryResolver and resolve references."""
     return StatutoryResolver(mapping_path=mapping_path).resolve(
         sections=sections,
         query_text=query_text,
+        as_of_date=as_of_date,
     )

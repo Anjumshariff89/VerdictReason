@@ -1,0 +1,5 @@
+intake_id,required_document,official_url,retrieval_method,local_path,sha256_hash,retrieval_date,authenticity_status,operator_action_required
+BSA-INT-01,Consolidated BSA 2023 PDF (latest post-2025-10-06),https://www.indiacode.nic.in/handle/123456789/21494,Interactive browser download,backend/data/raw/bsa/incoming/,,,UNVERIFIED,Download PDF via browser & compute SHA-256
+BSA-INT-02,eGazette Amending Acts / Corrigenda (post-2025-10-06),https://egazette.gov.in/,Interactive browser search & download,backend/data/raw/bsa/incoming/,,,UNVERIFIED,Search eGazette & archive any matching PDFs
+BSA-INT-03,MHA Commencement Notification S.O. 849(E),https://www.mha.gov.in/,Interactive browser download,backend/data/raw/bsa/incoming/,,,UNVERIFIED,Download standalone S.O. 849(E) PDF & hash
+BSA-SRC-001,Baseline Consolidated BSA 2023 PDF (As on 2025-10-06),https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf,Verified local baseline,backend/data/raw/bsa/a2023-47.pdf,554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5,2026-12-19,VERIFIED_LOCAL_BASELINE,Preserve unchanged; diff incoming PDFs against this baseline

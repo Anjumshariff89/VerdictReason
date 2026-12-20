@@ -1,0 +1,30 @@
+{
+  "audit_metadata": {
+    "phase": "3C.3",
+    "audit_timestamp": "2026-12-20T12:00:00Z",
+    "source_portal_url": "https://www.indiacode.nic.in/handle/123456789/21494",
+    "commencement_reference": "MHA Notification S.O. 849(E) dated 2024-02-23 (effective 2024-07-01)",
+    "source_pdf_version": "as_on_2025-10-06",
+    "currency_status": "currency_unconfirmed",
+    "legal_verification_status": "NOT_LEGALLY_VERIFIED",
+    "production_readiness_status": "NOT_PRODUCTION_READY"
+  },
+  "discrepancy_count": 1,
+  "discrepancies": [
+    {
+      "discrepancy_id": "BSA-DISC-001",
+      "section_identifier": "143",
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_143__part_0",
+      "category": "incorrect_punctuation",
+      "description": "Section 143(2) raw PDF line-wrap 'examination -in-\\nchief' was normalized to 'examination-in-chief' during Phase 3C.2A.6 offline extraction.",
+      "status": "awaiting_legal_confirmation",
+      "amendment_or_corrigendum_reference": null,
+      "reported_by_role": "Automated Offline Comparison",
+      "reported_date": "2026-12-20",
+      "resolved": false,
+      "resolution_notes": null,
+      "resolved_by_role": null,
+      "resolved_date": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "comparison_metadata": {
+    "phase": "3C.4B",
+    "audit_timestamp": "2026-12-20T13:22:00Z",
+    "baseline_pdf": "backend/data/raw/bsa/a2023-47.pdf",
+    "baseline_sha256": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+    "baseline_version": "as_on_2025-10-06",
+    "live_post_2025_10_06_source": "unavailable_for_automated_fetch",
+    "sections_and_schedules_compared_offline": 172,
+    "chunks_compared_offline": 184,
+    "summary_counts": {
+      "no_difference": 171,
+      "formatting_difference": 1,
+      "extraction_artifact": 0,
+      "substantive_amendment": 0,
+      "corrigendum": 0,
+      "unresolved_difference": 0
+    }
+  },
+  "differences": [
+    {
+      "difference_id": "BSA-DIFF-001",
+      "discrepancy_id": "BSA-DISC-001",
+      "classification": "formatting_difference",
+      "affected_section_or_schedule": "143",
+      "baseline_wording_reference": "a2023-47.pdf Page 46 / a2023-47.operative.txt: '...testified on his examination -in-\\nchief.'",
+      "new_official_wording_reference": "Post-2025-10-06 live Gazette text not fetched; offline chunk sec_143__part_0 contains '...testified on his examination-in-chief.'",
+      "official_source_reference": "BSA-SRC-001 (https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf, Page 46)",
+      "effective_date": "2024-07-01",
+      "chunk_impact": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_143__part_0"
+      ],
+      "required_corpus_action": "No automatic corpus modification; retain awaiting_legal_confirmation until qualified reviewer confirms.",
+      "human_legal_review_requirement": "Qualified human reviewer must verify Section 143(2) against official Gazette text and resolve BSA-DISC-001 via bsa_review.resolve_discrepancy()."
+    }
+  ]
+}

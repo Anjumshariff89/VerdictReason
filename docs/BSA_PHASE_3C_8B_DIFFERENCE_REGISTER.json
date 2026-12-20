@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "phase": "3C.8B",
+    "audit_timestamp": "2026-12-20T13:50:00Z",
+    "incoming_path_checked": "backend/data/raw/bsa/incoming/",
+    "incoming_files_found": 0,
+    "baseline_pdf": "backend/data/raw/bsa/a2023-47.pdf",
+    "baseline_sha256": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+    "comparison_status": "N/A_NO_NEW_OFFICIAL_SOURCE_SUPPLIED",
+    "legal_verification_status": "NOT_LEGALLY_VERIFIED",
+    "production_readiness_status": "NOT_PRODUCTION_READY"
+  },
+  "summary_counts": {
+    "additions": 0,
+    "deletions": 0,
+    "amendments": 0,
+    "formatting": 0,
+    "uncertain_extraction": 0
+  },
+  "differences": []
+}

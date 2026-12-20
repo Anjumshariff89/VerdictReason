@@ -1,0 +1,137 @@
+{
+  "documents": {
+    "bsa_2023_act47::as_on_2025-10-06": {
+      "document_id": "bsa_2023_act47",
+      "source_version": "as_on_2025-10-06",
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "document_type": "bsa_statutory_text",
+      "source_verification_status": "verified_official_source",
+      "extraction_verification_status": "pending_review",
+      "verification_status": "pending_review",
+      "pages_extracted": 54,
+      "chunk_count": 184,
+      "chunks_file": "bsa_2023_act47__as_on_2025-10-06.chunks.jsonl",
+      "oversized_exceptions_count": 13,
+      "oversized_exceptions": [
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_2__part_0",
+          "char_count": 4607,
+          "section_identifier": "BSA_2",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_6__part_1",
+          "char_count": 4299,
+          "section_identifier": "BSA_6",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_7__part_0",
+          "char_count": 2436,
+          "section_identifier": "BSA_7",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_12__part_0",
+          "char_count": 5888,
+          "section_identifier": "BSA_12",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_19__part_1",
+          "char_count": 2015,
+          "section_identifier": "BSA_19",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_26__part_0",
+          "char_count": 6283,
+          "section_identifier": "BSA_26",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_60__part_0",
+          "char_count": 1951,
+          "section_identifier": "BSA_60",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_77__part_0",
+          "char_count": 1894,
+          "section_identifier": "BSA_77",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_94__part_0",
+          "char_count": 2154,
+          "section_identifier": "BSA_94",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_95__part_0",
+          "char_count": 4562,
+          "section_identifier": "BSA_95",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_119__part_1",
+          "char_count": 2368,
+          "section_identifier": "BSA_119",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_156__part_0",
+          "char_count": 1876,
+          "section_identifier": "BSA_156",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "multi_clause_or_illustration_provision"
+        },
+        {
+          "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_A__part_0",
+          "char_count": 1929,
+          "section_identifier": "BSA_63(4)(c)",
+          "reason": "Retained complete logical statutory unit without mid-clause or mid-form truncation.",
+          "exception_classification": "indivisible_certificate_form"
+        }
+      ],
+      "validation_summary": {
+        "sections_detected_count": 170,
+        "unique_sections_count": 170,
+        "missing_sections": [],
+        "duplicate_sections": [],
+        "sections_in_order": true,
+        "chapters_detected": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "IX",
+          "X",
+          "XI",
+          "XII"
+        ],
+        "has_schedule": true,
+        "has_schedule_part_a": true,
+        "has_schedule_part_b": true,
+        "anomalies": [
+          "indiacode_watermark_occurrences:44"
+        ]
+      }
+    }
+  }
+}

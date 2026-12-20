@@ -1,0 +1,73 @@
+{
+  "register_metadata": {
+    "phase": "3C.4A",
+    "audit_timestamp": "2026-12-20T13:22:00Z",
+    "acquisition_verdict": "Partial",
+    "currency_status": "currency_unconfirmed",
+    "legal_verification_status": "NOT_LEGALLY_VERIFIED",
+    "production_readiness_status": "NOT_PRODUCTION_READY"
+  },
+  "sources": [
+    {
+      "source_id": "BSA-SRC-001",
+      "official_title": "The Bharatiya Sakshya Adhiniyam, 2023 (Act No. 47 of 2023) — Consolidated PDF (As on 6th October, 2025)",
+      "issuing_authority": "Parliament of India / Ministry of Law and Justice (Legislative Department), hosted on India Code",
+      "publication_date": "2023-12-25",
+      "effective_date": "2024-07-01",
+      "official_url": "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf",
+      "acquisition_date": "2026-12-19",
+      "local_file_path": "backend/data/raw/bsa/a2023-47.pdf",
+      "sha256_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "document_format": "pdf",
+      "acquisition_method": "manual_user_supply_verified_sha256",
+      "verification_status": "verified_local_official_pdf",
+      "document_type": "consolidated_text",
+      "currency_note": "Marked 'As on the 6th October, 2025'; post-2025-10-06 currency unconfirmed."
+    },
+    {
+      "source_id": "BSA-SRC-002",
+      "official_title": "Commencement Notification S.O. 849(E) for The Bharatiya Sakshya Adhiniyam, 2023",
+      "issuing_authority": "Ministry of Home Affairs (Judicial Cell-I), Government of India",
+      "publication_date": "2024-02-23",
+      "effective_date": "2024-07-01",
+      "official_url": "https://www.mha.gov.in/",
+      "acquisition_date": null,
+      "local_file_path": null,
+      "sha256_hash": null,
+      "document_format": "gazette_notification_reference",
+      "acquisition_method": "official_index_reference",
+      "verification_status": "referenced_standalone_pdf_not_downloaded",
+      "document_type": "original_notification"
+    },
+    {
+      "source_id": "BSA-SRC-003",
+      "official_title": "India Code Live Record & Bitstream Endpoint (Act No. 47 of 2023)",
+      "issuing_authority": "India Code (NIC / Legislative Department)",
+      "publication_date": null,
+      "effective_date": null,
+      "official_url": "https://www.indiacode.nic.in/handle/123456789/21494",
+      "acquisition_date": "2026-12-20",
+      "local_file_path": null,
+      "sha256_hash": "ff3cc0f5714a9f409d7ca854d87e4878dcfada1ed3f05ffa7b21f64f74fa4a6c",
+      "document_format": "text/html (6818-byte Angular SPA shell)",
+      "acquisition_method": "automated_http_fetch_blocked_spa_shell",
+      "verification_status": "inaccessible_automated_fetch",
+      "document_type": "consolidated_text"
+    },
+    {
+      "source_id": "BSA-SRC-004",
+      "official_title": "Official Gazette of India (eGazette Portal)",
+      "issuing_authority": "Department of Publication / Directorate of Printing, Government of India",
+      "publication_date": null,
+      "effective_date": null,
+      "official_url": "https://egazette.gov.in/",
+      "acquisition_date": "2026-12-20",
+      "local_file_path": null,
+      "sha256_hash": null,
+      "document_format": "unavailable",
+      "acquisition_method": "automated_http_fetch_tls_failure",
+      "verification_status": "inaccessible_tls_certificate_verify_failed",
+      "document_type": "amendment_or_corrigendum_portal"
+    }
+  ]
+}

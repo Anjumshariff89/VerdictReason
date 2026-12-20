@@ -1,0 +1,10 @@
+# VerdictReason Phase 3C.13 — Authoritative BSA Source Register
+
+> **Distinction:** Enacted text, commencement notifications, subsequent amendments/corrigenda, and consolidated texts are tracked separately. Unofficial websites are excluded.
+
+| Source ID | Category | Official Document Title | Issuing Authority | Publication Date | Effective Date | Official URL | Retrieval Date | SHA-256 Hash | Document Version | Source Verification Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `BSA-SRC-001` | Consolidated Text | *The Bharatiya Sakshya Adhiniyam, 2023* (Act No. 47 of 2023) | Parliament of India / Ministry of Law & Justice (India Code) | `2023-12-25` | `2024-07-01` | `https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf` | `2026-12-19` | `554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5` | `as_on_2025-10-06` | Verified local official PDF (`backend/data/raw/bsa/a2023-47.pdf`) |
+| `BSA-SRC-002` | Commencement Notification | Notification **S.O. 849(E)** (appointing 1st July, 2024) | Ministry of Home Affairs (Judicial Cell-I) | `2024-02-23` | `2024-07-01` | `https://www.mha.gov.in/` | *(Not downloaded)* | *(Not downloaded)* | Gazette Notification | Referenced via official index; standalone PDF pending manual download |
+| `BSA-SRC-003` | Live Consolidated Portal | India Code Portal Entry (Act No. 47 of 2023) | India Code (NIC / Legislative Dept.) | *(Unverified)* | *(Unverified)* | `https://www.indiacode.nic.in/handle/123456789/21494` | `2026-12-20` (probe) | `ff3cc0f5714a9f409d7ca854d87e4878dcfada1ed3f05ffa7b21f64f74fa4a6c` (SPA shell) | Live Portal | Automated fetch returned Angular SPA HTML shell; interactive browser download required |
+| `BSA-SRC-004` | Amendments / Corrigenda | Official Gazette of India (`egazette.gov.in`) | Department of Publication, Govt. of India | *(Unverified)* | *(Unverified)* | `https://egazette.gov.in/` | `2026-12-20` (probe) | *(Unavailable)* | Live Gazette | Automated fetch failed TLS verification (`CERTIFICATE_VERIFY_FAILED`); interactive browser search required |

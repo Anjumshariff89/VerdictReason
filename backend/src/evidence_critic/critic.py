@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from src.evidence_classifier import EVIDENCE_TOPIC_PATTERNS, classify_evidence_query
 from src.evidence_critic.schemas import CoverageEvaluation
 from src.statutory_resolver.schemas import StatutoryResolverResult
 
@@ -73,6 +74,68 @@ _FILLER_WORDS = {
 }
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+_STATUTORY_SOURCE_TYPES = {"bsa_statutory_text", "historical_iea_statutory_text"}
+_UNVERIFIED_STATUSES = {
+    "pending_review",
+    "in_review",
+    "discrepancy_found",
+    "awaiting_legal_confirmation",
+    "rejected",
+}
+
+
+def classify_passage_source_type(passage: dict[str, Any]) -> str:
+    """Distinguish statutory text, historical IEA text, judicial decisions, and commentary."""
+    doc_type = str(passage.get("document_type") or "").strip()
+    if doc_type in {
+        "bsa_statutory_text",
+        "historical_iea_statutory_text",
+        "judicial_decision",
+        "secondary_legal_commentary",
+    }:
+        return doc_type
+    return "judicial_decision"
+
+
+def is_passage_verified(passage: dict[str, Any]) -> bool:
+    """Fail-closed verification gate: unverified statutory passages never count as authority."""
+    if not isinstance(passage, dict):
+        return False
+    source_type = classify_passage_source_type(passage)
+    status = str(passage.get("verification_status") or "").strip().lower()
+
+    if source_type in _STATUTORY_SOURCE_TYPES:
+        if status != "human_verified":
+            return False
+        if passage.get("reviewer_sign_off") is not True:
+            return False
+        if passage.get("unresolved_discrepancies"):
+            return False
+        disc_id = passage.get("discrepancy_id")
+        if disc_id is not None and str(disc_id).strip():
+            if passage.get("resolved") is not True:
+                return False
+            disc_status = passage.get("discrepancy_status")
+            if disc_status is not None and str(disc_status).strip().lower() != "resolved":
+                return False
+        for disc in passage.get("discrepancy_records") or []:
+            if not isinstance(disc, dict) or disc.get("resolved") is not True or disc.get("status") != "resolved":
+                return False
+        return True
+
+    if status in _UNVERIFIED_STATUSES:
+        return False
+    return True
+
+
+def filter_verified_statutory_results(passages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop unverified statutory passages while preserving non-statutory judicial retrieval."""
+    filtered: list[dict[str, Any]] = []
+    for p in passages:
+        if classify_passage_source_type(p) in _STATUTORY_SOURCE_TYPES and not is_passage_verified(p):
+            continue
+        filtered.append(p)
+    return filtered
 
 
 def _extract_meaningful_terms(
@@ -175,6 +238,86 @@ def evaluate_coverage(
             reason="zero_lexical_and_low_rrf_score",
         )
 
+    verified_passages = [p for p in rrf_passages if is_passage_verified(p)]
+    if not verified_passages:
+        return CoverageEvaluation(
+            passage_count=passage_count,
+            unique_case_count=unique_case_count,
+            top_rrf_score=top_rrf_score,
+            score_spread=score_spread,
+            query_term_overlap=query_term_overlap,
+            coverage_status="insufficient",
+            reason="unverified_passages_only",
+        )
+
+    source_types = [classify_passage_source_type(p) for p in verified_passages]
+    has_statutory_support = any(st in _STATUTORY_SOURCE_TYPES for st in source_types)
+    has_judicial_support = any(st == "judicial_decision" for st in source_types)
+
+    if statutory_resolver_result and any(
+        cid.startswith(("BSA_", "IEA_")) for cid in statutory_resolver_result.normalized_ids
+    ):
+        asks_case_law = bool(re.search(r"\b(courts?|judgments?|orders?|bail|cases?)\b", query, re.I))
+        if not asks_case_law and not has_statutory_support:
+            return CoverageEvaluation(
+                passage_count=passage_count,
+                unique_case_count=unique_case_count,
+                top_rrf_score=top_rrf_score,
+                score_spread=score_spread,
+                query_term_overlap=query_term_overlap,
+                coverage_status="insufficient" if top_rrf_score < 0.015 else "weak",
+                reason="missing_verified_statutory_support",
+            )
+        if asks_case_law and has_statutory_support and not has_judicial_support:
+            return CoverageEvaluation(
+                passage_count=passage_count,
+                unique_case_count=unique_case_count,
+                top_rrf_score=top_rrf_score,
+                score_spread=score_spread,
+                query_term_overlap=query_term_overlap,
+                coverage_status="weak",
+                reason="missing_judicial_case_support",
+            )
+
+    ev_class = classify_evidence_query(query, statutory_resolver_result)
+    if ev_class.is_evidence_query and ev_class.evidence_topics:
+        topic_pat_map = {name: pat for name, pat, _ in EVIDENCE_TOPIC_PATTERNS}
+        covered_topics = sum(
+            1
+            for topic_name in ev_class.evidence_topics
+            if topic_name in topic_pat_map and topic_pat_map[topic_name].search(corpus_blob)
+        )
+        if covered_topics == 0:
+            if top_rrf_score < 0.015:
+                return CoverageEvaluation(
+                    passage_count=passage_count,
+                    unique_case_count=unique_case_count,
+                    top_rrf_score=top_rrf_score,
+                    score_spread=score_spread,
+                    query_term_overlap=query_term_overlap,
+                    coverage_status="insufficient",
+                    reason="missing_evidence_topic_support",
+                )
+            return CoverageEvaluation(
+                passage_count=passage_count,
+                unique_case_count=unique_case_count,
+                top_rrf_score=top_rrf_score,
+                score_spread=score_spread,
+                query_term_overlap=query_term_overlap,
+                coverage_status="weak",
+                reason="weak_evidence_topic_coverage",
+            )
+        if len(ev_class.evidence_topics) >= 2 and covered_topics < 2 and top_rrf_score < 0.03:
+            return CoverageEvaluation(
+                passage_count=passage_count,
+                unique_case_count=unique_case_count,
+                top_rrf_score=top_rrf_score,
+                score_spread=score_spread,
+                query_term_overlap=query_term_overlap,
+                coverage_status="weak",
+                reason="partial_multi_issue_evidence_coverage",
+            )
+
     if unique_case_count >= 2 and (top_rrf_score >= 0.02 or query_term_overlap >= 0.35):
         return CoverageEvaluation(
             passage_count=passage_count,
@@ -227,7 +370,14 @@ def reformulate_query(
                     seen_lower.add(part.lower())
                     core_tokens.append(part)
 
-    if "bail" not in seen_lower:
+    ev_class = classify_evidence_query(query, statutory_resolver_result)
+    if ev_class.is_evidence_query:
+        for phrase in ev_class.retrieval_focus_terms[:2]:
+            for part in _TOKEN_RE.findall(phrase):
+                if part.lower() not in seen_lower:
+                    seen_lower.add(part.lower())
+                    core_tokens.append(part)
+    elif "bail" not in seen_lower:
         core_tokens.append("bail")
 
     reformulated = " ".join(core_tokens).strip()

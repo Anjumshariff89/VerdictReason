@@ -43,6 +43,7 @@ from src.auth import (
     verify_access_token,
 )
 from src.evidence_critic import evaluate_coverage, merge_passages, reformulate_query
+from src.evidence_critic.critic import filter_verified_statutory_results
 from src.generator import synthesize_reasoning
 from src.guardrails import RESEARCH_DISCLAIMER, validate_query
 from src.query_planner import execute_query_plan, plan_queries
@@ -58,6 +59,70 @@ from src.statutory_resolver import StatutoryResolver, StatutoryResolverResult
 
 logger = logging.getLogger("verdictreason.api")
 _STATUTORY_RESOLVER: StatutoryResolver | None = None
+
+DEFAULT_LOCAL_CORS_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+_STRICT_ENVIRONMENTS = {"staging", "stage", "production", "prod"}
+MIN_HMAC_SECRET_LENGTH = 32
+
+
+def get_environment() -> str:
+    """Return normalized deployment environment name (defaults to 'development')."""
+    return (os.getenv("ENVIRONMENT", "development") or "development").strip().lower()
+
+
+def is_strict_environment(env: str | None = None) -> bool:
+    """Return True for staging/production environments that must fail closed."""
+    resolved = (env if env is not None else get_environment()).strip().lower()
+    return resolved in _STRICT_ENVIRONMENTS
+
+
+def validate_hmac_config(env: str | None = None) -> None:
+    """Validate AUDIT_HMAC_SECRET in staging/production without exposing the secret."""
+    if not is_strict_environment(env):
+        return
+    secret = os.getenv("AUDIT_HMAC_SECRET", "").strip()
+    if not secret:
+        raise RuntimeError(
+            "AUDIT_HMAC_SECRET must be set to a non-empty value in staging/production."
+        )
+    if len(secret) < MIN_HMAC_SECRET_LENGTH:
+        raise RuntimeError(
+            f"AUDIT_HMAC_SECRET must be at least {MIN_HMAC_SECRET_LENGTH} characters in staging/production."
+        )
+
+
+def resolve_cors_config(*, strict: bool | None = None) -> tuple[list[str], bool]:
+    """Resolve CORS origins and allow_credentials from ALLOWED_ORIGINS."""
+    strict_mode = is_strict_environment() if strict is None else strict
+    raw = os.getenv("ALLOWED_ORIGINS", "")
+    origins = [item.strip() for item in raw.split(",") if item.strip()]
+
+    if strict_mode:
+        if not origins:
+            raise RuntimeError(
+                "ALLOWED_ORIGINS must be explicitly configured in staging/production."
+            )
+        if "*" in origins:
+            raise RuntimeError(
+                "ALLOWED_ORIGINS must not contain wildcard '*' in staging/production."
+            )
+    elif not origins:
+        origins = list(DEFAULT_LOCAL_CORS_ORIGINS)
+
+    allow_credentials = bool(origins) and "*" not in origins
+    return origins, allow_credentials
+
+
+def validate_security_config() -> None:
+    """Validate required security configuration during application startup."""
+    env = get_environment()
+    validate_hmac_config(env)
+    resolve_cors_config(strict=is_strict_environment(env))
 
 
 def _get_statutory_resolver() -> StatutoryResolver:
@@ -139,7 +204,8 @@ load_dotenv(REPO_ROOT / ".env")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize the FastEmbed singleton once at startup."""
+    """Validate security config and initialize FastEmbed singleton once at startup."""
+    validate_security_config()
     try:
         get_cached_embedder(threads=1)
     except Exception as exc:
@@ -161,10 +227,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_cors_origins, _cors_allow_credentials = resolve_cors_config(strict=False)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=_cors_origins,
+    allow_credentials=_cors_allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -203,6 +270,15 @@ def retrieve_endpoint(payload: RetrieveRequest) -> RetrieveResponse | JSONRespon
     filters = payload.filters.model_dump(exclude_none=True) if payload.filters else None
     try:
         result = retrieve_judgments(query=payload.query, filters=filters, k=payload.k)
+        raw_results = list(result.get("results") or [])
+        safe_results = filter_verified_statutory_results(raw_results)
+        if len(safe_results) != len(raw_results):
+            result = {
+                **result,
+                "results": safe_results,
+                "count": len(safe_results),
+                "status": "no_match" if not safe_results else result.get("status", "ok"),
+            }
         return RetrieveResponse(**result)
     except (ValueError, PostgrestAPIError, Exception) as exc:
         logger.error(
@@ -277,7 +353,9 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
                 filters=sq.filters or None,
                 k=payload.k,
             )
-            retrieved_results = list(retrieval.get("results") or [])
+            retrieved_results = filter_verified_statutory_results(
+                list(retrieval.get("results") or [])
+            )
             sub_queries_executed: list[str] = [sq.query]
         else:
             merged = execute_query_plan(
@@ -287,7 +365,7 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
                 t_start=t_start,
                 time_budget_seconds=RETRY_WALL_CLOCK_BUDGET_SECONDS,
             )
-            retrieved_results = merged.passages
+            retrieved_results = filter_verified_statutory_results(merged.passages)
             sub_queries_executed = list(merged.sub_queries_executed)
             retrieval = {
                 "status": (
@@ -388,10 +466,13 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
                 filters=filters,
                 k=payload.k,
             )
-            if retry_retrieval.get("results"):
+            safe_retry = filter_verified_statutory_results(
+                list(retry_retrieval.get("results") or [])
+            )
+            if safe_retry:
                 retrieved_results = merge_passages(
                     retrieved_results,
-                    retry_retrieval["results"],
+                    safe_retry,
                     limit=payload.k,
                 )
                 retrieval = {

@@ -1,0 +1,44 @@
+{
+  "template_version": "2.0",
+  "schema_compatibility": "Direct match for backend/src/bsa_review.py (DiscrepancyRecord & HumanReviewRecord)",
+  "target_corpus": "bsa_2023_act47__as_on_2025-10-06",
+  "baseline_pdf_sha256": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+  "upstream_source_status": "UNVERIFIED/MISSING",
+  "disposition_guidance": {
+    "confirm_normalization_and_resolve": "Call bsa_review.resolve_discrepancy() with resolution_notes, resolved_by_role, and resolved_date (YYYY-MM-DD).",
+    "revert_to_raw_pdf_spacing": "Set status='requires_source_correction' (resolved=false) and regenerate offline chunk after legal confirmation.",
+    "escalate_for_gazette_corrigendum": "Retain status='awaiting_legal_confirmation' (resolved=false) pending official Gazette corrigendum check."
+  },
+  "discrepancy_adjudication_template": {
+    "discrepancy_id": "BSA-DISC-001",
+    "section_identifier": "143",
+    "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_143__part_0",
+    "category": "incorrect_punctuation",
+    "description": "Section 143(2) raw PDF line-wrap 'examination -in-\\nchief' was normalized to 'examination-in-chief' during Phase 3C.2A.6 offline extraction.",
+    "status": "awaiting_legal_confirmation",
+    "amendment_or_corrigendum_reference": null,
+    "reported_by_role": "Automated Offline Comparison",
+    "reported_date": "2026-12-20",
+    "resolved": false,
+    "resolution_notes": null,
+    "resolved_by_role": null,
+    "resolved_date": null
+  },
+  "entry_review_packet_template": {
+    "section_identifier": "<section_or_schedule>",
+    "chunk_ids": [
+      "<chunk_id>"
+    ],
+    "source_page_references": "<page_or_range>",
+    "source_document_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+    "review_status": "pending_review",
+    "reviewer_identity_or_role": null,
+    "review_date": null,
+    "verification_notes": null,
+    "verification_evidence": null,
+    "discrepancy_records": [],
+    "amendment_or_corrigendum_reference": null,
+    "reopen_reason": null,
+    "reviewer_sign_off": false
+  }
+}

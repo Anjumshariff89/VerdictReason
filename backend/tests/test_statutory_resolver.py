@@ -159,3 +159,341 @@ def test_production_mapping_table_guard_and_empty_behavior() -> None:
 def test_missing_mapping_file_raises() -> None:
     with pytest.raises(StatutoryMappingError):
         StatutoryResolver(mapping_path=Path("does_not_exist.json"))
+
+
+def _write_temp_table(tmp_path: Path, entries: dict | list, **overrides) -> Path:
+    import json
+
+    payload = {
+        "schema_version": "1.0.0",
+        "data_version": "0.0.1-test",
+        "last_updated": "2026-12-19",
+        "entries": entries,
+        **overrides,
+    }
+    p = tmp_path / "mappings.json"
+    p.write_text(json.dumps(payload), encoding="utf-8")
+    return p
+
+
+def test_schema_all_mapping_types_and_new_repealed_bsa(tmp_path: Path) -> None:
+    path = _write_temp_table(
+        tmp_path,
+        {
+            "M_REPEALED": {
+                "mapping_id": "M_REPEALED",
+                "source_act": "IPC",
+                "source_provision": "124A",
+                "mapping_type": "repealed",
+                "source_reference": "TEST_SOURCE_REPEAL",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+                "verified_by": "legal-reviewer-1",
+                "effective_date": "2024-07-01",
+                "notes": "Synthetic repealed entry.",
+            },
+            "M_NEW_BSA": {
+                "mapping_id": "M_NEW_BSA",
+                "target_act": "BSA",
+                "target_provision_ids": ["BSA_63"],
+                "mapping_type": "new",
+                "source_reference": "TEST_SOURCE_BSA_NEW",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+                "verified_by": "legal-reviewer-1",
+                "effective_date": "2024-07-01",
+                "notes": "Synthetic new BSA provision.",
+            },
+            "M_IEA_BSA": {
+                "mapping_id": "M_IEA_BSA",
+                "source_act": "IEA",
+                "source_provision": "65B",
+                "target_act": "BSA",
+                "target_provision_ids": ["BSA_63"],
+                "mapping_type": "modified",
+                "source_reference": "TEST_SOURCE_IEA_65B",
+                "verification_status": "rejected",
+                "verification_date": "2026-12-19",
+                "verified_by": "legal-reviewer-1",
+                "effective_date": "2024-07-01",
+                "notes": "Rejected entry must never enter indices.",
+            },
+        },
+    )
+    resolver = StatutoryResolver(mapping_path=path)
+
+    rep = resolver.resolve(query_text="Section 124A IPC", as_of_date="2024-07-01")
+    assert rep.historical_ids == ["IPC_124A"]
+    assert rep.mappings[0].status == "repealed"
+    assert rep.mappings[0].new_provision_ids == []
+
+    new_bsa = resolver.resolve(
+        query_text="Electronic evidence under Section 63 BSA and Section 65B Indian Evidence Act",
+        as_of_date="2024-07-01",
+    )
+    assert new_bsa.current_ids == ["BSA_63"]
+    assert new_bsa.historical_ids == ["IEA_65B"]
+    assert len(new_bsa.mappings) == 1
+    assert new_bsa.mappings[0].direction == "new"
+    assert new_bsa.mappings[0].old_provision_id is None
+    assert "IEA_65B" in new_bsa.unverified_ids
+
+
+def test_verification_status_and_provenance_validation(tmp_path: Path) -> None:
+    # Missing source_reference
+    bad_source = _write_temp_table(
+        tmp_path,
+        {
+            "M1": {
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "source_reference": "   ",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            }
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=bad_source)
+
+    # Blank verified_by
+    bad_reviewer = _write_temp_table(
+        tmp_path,
+        {
+            "M1": {
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "source_reference": "REF",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+                "verified_by": "   ",
+            }
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=bad_reviewer)
+
+    # Invalid ISO calendar date (Feb 30)
+    bad_date = _write_temp_table(
+        tmp_path,
+        {
+            "M1": {
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "source_reference": "REF",
+                "verification_status": "human_verified",
+                "verification_date": "2026-02-30",
+            }
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=bad_date)
+
+
+def test_temporal_effective_date_and_as_of_date(tmp_path: Path) -> None:
+    path = _write_temp_table(
+        tmp_path,
+        {
+            "IPC_420": {
+                "mapping_id": "M_420",
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "source_reference": "SYNTHETIC_REF",
+                "verification_status": "human_verified",
+                "verification_date": "2024-06-01",
+                "verified_by": "reviewer",
+                "effective_date": "2024-07-01",
+            }
+        },
+    )
+    resolver = StatutoryResolver(mapping_path=path)
+
+    before = resolver.resolve(query_text="Section 420 IPC", as_of_date="2024-06-30")
+    assert before.mappings == []
+    assert before.not_yet_effective_ids == ["IPC_420"]
+    assert before.resolution_statuses["IPC_420"] == "not_yet_effective"
+    assert before.historical_ids == ["IPC_420"]
+
+    on_date = resolver.resolve(query_text="Section 420 IPC", as_of_date="2024-07-01")
+    assert len(on_date.mappings) == 1
+    assert on_date.not_yet_effective_ids == []
+
+    with pytest.raises(StatutoryMappingError):
+        resolver.resolve(query_text="Section 420 IPC", as_of_date="not-a-date")
+
+
+def test_conflict_detection_duplicate_ids_and_invalid_version(tmp_path: Path) -> None:
+    dup_id = _write_temp_table(
+        tmp_path,
+        {
+            "K1": {
+                "mapping_id": "SAME_ID",
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "source_reference": "REF1",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+            "K2": {
+                "mapping_id": "SAME_ID",
+                "old_provision_id": "IPC_302",
+                "new_provision_ids": ["BNS_103"],
+                "mapping_type": "exact_match",
+                "source_reference": "REF2",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=dup_id)
+
+    dup_source = _write_temp_table(
+        tmp_path,
+        {
+            "K1": {
+                "mapping_id": "M1",
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "source_reference": "REF1",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+            "K2": {
+                "mapping_id": "M2",
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_319"],
+                "mapping_type": "modified",
+                "source_reference": "REF2",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=dup_source)
+
+    bad_version = _write_temp_table(tmp_path, {}, data_version="invalid_version")
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=bad_version)
+
+
+def test_phase3a1_notes_sync_strict_dates_and_exact_reverse_conflict(tmp_path: Path) -> None:
+    # 1. Conflicting non-empty notes and delta_notes rejected
+    bad_notes = _write_temp_table(
+        tmp_path,
+        {
+            "M1": {
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "notes": "First note",
+                "delta_notes": "Different note",
+                "source_reference": "REF",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            }
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=bad_notes)
+
+    # 2. Compact date without hyphens rejected in schema and as_of_date
+    compact_date = _write_temp_table(
+        tmp_path,
+        {
+            "M1": {
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "notes": "Same note",
+                "delta_notes": "Same note",
+                "source_reference": "REF",
+                "verification_status": "human_verified",
+                "verification_date": "20261219",
+            }
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=compact_date)
+
+    valid_table = _write_temp_table(
+        tmp_path,
+        {
+            "M1": {
+                "old_provision_id": "IPC_420",
+                "new_provision_ids": ["BNS_318"],
+                "mapping_type": "modified",
+                "notes": "Same note",
+                "delta_notes": "Same note",
+                "source_reference": "REF",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+                "effective_date": "2024-07-01",
+            }
+        },
+    )
+    resolver = StatutoryResolver(mapping_path=valid_table)
+    with pytest.raises(StatutoryMappingError):
+        resolver.resolve(query_text="Section 420 IPC", as_of_date="20240701")
+
+    # 3. Duplicate human_verified exact_match reverse targets rejected
+    dup_exact_target = _write_temp_table(
+        tmp_path,
+        {
+            "K1": {
+                "mapping_id": "M1",
+                "old_provision_id": "IPC_302",
+                "new_provision_ids": ["BNS_103"],
+                "mapping_type": "exact_match",
+                "source_reference": "REF1",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+            "K2": {
+                "mapping_id": "M2",
+                "old_provision_id": "IPC_304",
+                "new_provision_ids": ["BNS_103"],
+                "mapping_type": "exact_match",
+                "source_reference": "REF2",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+        },
+    )
+    with pytest.raises(StatutoryMappingError):
+        StatutoryResolver(mapping_path=dup_exact_target)
+
+    # 4. Pending/rejected exact_match overlapping verified exact_match is ignored safely
+    non_verified_overlap = _write_temp_table(
+        tmp_path,
+        {
+            "K1": {
+                "mapping_id": "M1",
+                "old_provision_id": "IPC_302",
+                "new_provision_ids": ["BNS_103"],
+                "mapping_type": "exact_match",
+                "source_reference": "REF1",
+                "verification_status": "human_verified",
+                "verification_date": "2026-12-19",
+            },
+            "K2": {
+                "mapping_id": "M2",
+                "old_provision_id": "IPC_304",
+                "new_provision_ids": ["BNS_103"],
+                "mapping_type": "exact_match",
+                "source_reference": "REF2",
+                "verification_status": "pending_review",
+                "verification_date": "2026-12-19",
+            },
+        },
+    )
+    ok_res = StatutoryResolver(mapping_path=non_verified_overlap).resolve(query_text="Section 103 BNS")
+    assert len(ok_res.mappings) == 1
+    assert ok_res.mappings[0].old_provision_id == "IPC_302"

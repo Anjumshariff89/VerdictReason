@@ -30,19 +30,15 @@ class AuthError(Exception):
 
 
 def _create_ephemeral_supabase_client() -> Client:
-    """Create a fresh Supabase client so per-user auth never mutates shared retrieval client."""
+    """Create a fresh Supabase client using SUPABASE_ANON_KEY so user auth never uses service-role credentials."""
     url = os.getenv("SUPABASE_URL", "").strip()
-    key = (
-        os.getenv("SUPABASE_ANON_KEY", "").strip()
-        or os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-        or os.getenv("SUPABASE_KEY", "").strip()
-    )
-    if not url or "your-project" in url or not key or "your_supabase" in key:
+    anon_key = os.getenv("SUPABASE_ANON_KEY", "").strip()
+    if not url or "your-project" in url or not anon_key or "your_supabase" in anon_key:
         raise AuthError(
             503,
-            "Authentication service is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+            "Authentication service is not configured.",
         )
-    return create_client(url, key)
+    return create_client(url, anon_key)
 
 
 def sign_in_with_password(email: str, password: str) -> dict[str, Any]:
@@ -53,13 +49,12 @@ def sign_in_with_password(email: str, password: str) -> dict[str, Any]:
             {"email": email.strip(), "password": password}
         )
     except Exception as exc:
-        msg = str(exc)
-        lowered = msg.lower()
+        lowered = str(exc).lower()
         if "invalid login credentials" in lowered or "invalid_credentials" in lowered:
             raise AuthError(401, "Invalid email address or password.") from exc
         if "email not confirmed" in lowered:
             raise AuthError(403, "Please confirm your email address before signing in.") from exc
-        raise AuthError(401, f"Authentication failed: {msg}") from exc
+        raise AuthError(401, "Authentication failed. Please check your credentials and try again.") from exc
 
     if not res.session or not res.user:
         raise AuthError(401, "Invalid email address or password.")
@@ -84,11 +79,10 @@ def register_with_password(email: str, password: str) -> dict[str, Any]:
             {"email": email.strip(), "password": password}
         )
     except Exception as exc:
-        msg = str(exc)
-        lowered = msg.lower()
+        lowered = str(exc).lower()
         if "already registered" in lowered or "already exists" in lowered:
             raise AuthError(409, "An account with this email already exists.") from exc
-        raise AuthError(400, f"Registration failed: {msg}") from exc
+        raise AuthError(400, "Registration failed. Please verify your details and try again.") from exc
 
     if not res.user:
         raise AuthError(400, "Could not create account.")
@@ -159,7 +153,7 @@ def send_password_reset(email: str, redirect_to: str | None = None) -> dict[str,
         options = {"redirect_to": redirect_to} if redirect_to else {}
         client.auth.reset_password_for_email(email.strip(), options)
     except Exception as exc:
-        raise AuthError(400, f"Could not send password reset email: {exc}") from exc
+        raise AuthError(400, "Could not send password reset email. Please try again later.") from exc
 
     return {
         "status": "ok",

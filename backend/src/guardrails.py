@@ -44,10 +44,14 @@ _DOMAIN_KEYWORDS = re.compile(
     r"\b("
     r"bail|anticipatory|regular\s+bail|interim\s+bail|default\s+bail|cancellation|"
     r"custody|remand|pre-trial|undertrial|parity|tampering|abscond|flight\s+risk|"
-    r"ipc|bns|crpc|bnss|ndps|pocso|uapa|mcoca|arms\s+act|437|438|439|167\(2\)|"
+    r"ipc|bns|crpc|bnss|iea|bsa|ndps|pocso|uapa|mcoca|arms\s+act|437|438|439|167\(2\)|"
     r"302|304b|307|376|420|498a|120b|narcotics|dowry|murder|cheating|fraud|"
     r"cybercrime|cyber\s+crime|extortion|kidnapping|robbery|theft|domestic|sexual|"
-    r"high\s+court|supreme\s+court|sessions\s+court|judgment|reasoning|jurisprudence"
+    r"high\s+court|supreme\s+court|sessions\s+court|judgment|reasoning|jurisprudence|"
+    r"bharatiya\s+sakshya\s+adhiniyam|indian\s+evidence\s+act|electronic\s+evidence|"
+    r"digital\s+evidence|electronic\s+record|documentary\s+evidence|oral\s+evidence|"
+    r"primary\s+evidence|secondary\s+evidence|expert\s+opinion|admissibility|"
+    r"burden\s+of\s+proof|relevance\s+of\s+facts"
     r")\b",
     re.I,
 )

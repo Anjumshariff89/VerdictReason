@@ -1,0 +1,2 @@
+# Offline statutory PDF ingestion dependencies (kept separate from production runtime requirements.txt)
+pypdf==5.4.0
