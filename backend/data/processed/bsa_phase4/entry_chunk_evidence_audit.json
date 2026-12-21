@@ -1,0 +1,4268 @@
+{
+  "entry_count": 172,
+  "chunk_count": 184,
+  "entries": [
+    {
+      "entry_id": "BSA_CL_1",
+      "section_or_schedule": "1",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "10",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_1__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_2",
+      "section_or_schedule": "2",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "10-12",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_2__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_2__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_3",
+      "section_or_schedule": "3",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "12",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_3__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_4",
+      "section_or_schedule": "4",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "12",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_4__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_5",
+      "section_or_schedule": "5",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "12-13",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_5__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_6",
+      "section_or_schedule": "6",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "13-14",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_6__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_6__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_7",
+      "section_or_schedule": "7",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "14",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_7__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_8",
+      "section_or_schedule": "8",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "14-15",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_8__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_9",
+      "section_or_schedule": "9",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "15",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_9__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_10",
+      "section_or_schedule": "10",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "15",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_10__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_11",
+      "section_or_schedule": "11",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "15",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_11__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_12",
+      "section_or_schedule": "12",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "15-17",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_12__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_13",
+      "section_or_schedule": "13",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "17",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_13__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_14",
+      "section_or_schedule": "14",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "17",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_14__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_15",
+      "section_or_schedule": "15",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "17",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_15__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_16",
+      "section_or_schedule": "16",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "18",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_16__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_17",
+      "section_or_schedule": "17",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "18",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_17__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_18",
+      "section_or_schedule": "18",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "18",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_18__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_19",
+      "section_or_schedule": "19",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "18-19",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_19__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_19__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_20",
+      "section_or_schedule": "20",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "19",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_20__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_21",
+      "section_or_schedule": "21",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "19",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_21__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_22",
+      "section_or_schedule": "22",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "19",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_22__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_23",
+      "section_or_schedule": "23",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "19",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_23__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_24",
+      "section_or_schedule": "24",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "20",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_24__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_25",
+      "section_or_schedule": "25",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "20",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_25__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_26",
+      "section_or_schedule": "26",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "20-21",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_26__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_27",
+      "section_or_schedule": "27",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "21-22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_27__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_28",
+      "section_or_schedule": "28",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_28__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_29",
+      "section_or_schedule": "29",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_29__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_30",
+      "section_or_schedule": "30",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_30__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_31",
+      "section_or_schedule": "31",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_31__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_32",
+      "section_or_schedule": "32",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_32__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_33",
+      "section_or_schedule": "33",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "22-23",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_33__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_34",
+      "section_or_schedule": "34",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "23",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_34__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_35",
+      "section_or_schedule": "35",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "23",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_35__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_36",
+      "section_or_schedule": "36",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "23",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_36__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_37",
+      "section_or_schedule": "37",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "23-24",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_37__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_38",
+      "section_or_schedule": "38",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "24",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_38__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_39",
+      "section_or_schedule": "39",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "24",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_39__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_39__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_40",
+      "section_or_schedule": "40",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "24",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_40__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_41",
+      "section_or_schedule": "41",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "24-25",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_41__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_42",
+      "section_or_schedule": "42",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "25",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_42__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_43",
+      "section_or_schedule": "43",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "25",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_43__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_44",
+      "section_or_schedule": "44",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "25",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_44__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_45",
+      "section_or_schedule": "45",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "25-26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_45__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_46",
+      "section_or_schedule": "46",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_46__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_47",
+      "section_or_schedule": "47",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_47__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_48",
+      "section_or_schedule": "48",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_48__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_49",
+      "section_or_schedule": "49",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_49__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_50",
+      "section_or_schedule": "50",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_50__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_51",
+      "section_or_schedule": "51",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_51__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_52",
+      "section_or_schedule": "52",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "26-27",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_52__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_52__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_53",
+      "section_or_schedule": "53",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "27",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_53__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_54",
+      "section_or_schedule": "54",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "27",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_54__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_55",
+      "section_or_schedule": "55",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "27-28",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_55__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_56",
+      "section_or_schedule": "56",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "28",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_56__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_57",
+      "section_or_schedule": "57",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "28",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_57__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_58",
+      "section_or_schedule": "58",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "28-29",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_58__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_59",
+      "section_or_schedule": "59",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "29",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_59__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_60",
+      "section_or_schedule": "60",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "29",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_60__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_61",
+      "section_or_schedule": "61",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "29",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_61__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_62",
+      "section_or_schedule": "62",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "29",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_62__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_63",
+      "section_or_schedule": "63",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "30-31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_1",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_2",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_3",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_4"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_64",
+      "section_or_schedule": "64",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_64__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_65",
+      "section_or_schedule": "65",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_65__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_66",
+      "section_or_schedule": "66",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_66__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_67",
+      "section_or_schedule": "67",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_67__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_68",
+      "section_or_schedule": "68",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_68__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_69",
+      "section_or_schedule": "69",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_69__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_70",
+      "section_or_schedule": "70",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_70__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_71",
+      "section_or_schedule": "71",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_71__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_72",
+      "section_or_schedule": "72",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_72__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_73",
+      "section_or_schedule": "73",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_73__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_74",
+      "section_or_schedule": "74",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_74__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_75",
+      "section_or_schedule": "75",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_75__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_76",
+      "section_or_schedule": "76",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_76__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_77",
+      "section_or_schedule": "77",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "32-33",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_77__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_78",
+      "section_or_schedule": "78",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "33",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_78__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_79",
+      "section_or_schedule": "79",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "33",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_79__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_80",
+      "section_or_schedule": "80",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "33-34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_80__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_81",
+      "section_or_schedule": "81",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_81__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_82",
+      "section_or_schedule": "82",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_82__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_83",
+      "section_or_schedule": "83",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_83__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_84",
+      "section_or_schedule": "84",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_84__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_85",
+      "section_or_schedule": "85",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_85__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_86",
+      "section_or_schedule": "86",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_86__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_87",
+      "section_or_schedule": "87",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_87__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_88",
+      "section_or_schedule": "88",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "34-35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_88__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_89",
+      "section_or_schedule": "89",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_89__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_90",
+      "section_or_schedule": "90",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_90__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_91",
+      "section_or_schedule": "91",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_91__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_92",
+      "section_or_schedule": "92",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_92__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_93",
+      "section_or_schedule": "93",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_93__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_94",
+      "section_or_schedule": "94",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "35-36",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_94__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_95",
+      "section_or_schedule": "95",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "36-37",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_95__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_96",
+      "section_or_schedule": "96",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "37",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_96__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_97",
+      "section_or_schedule": "97",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "37",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_97__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_98",
+      "section_or_schedule": "98",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "37-38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_98__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_99",
+      "section_or_schedule": "99",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_99__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_100",
+      "section_or_schedule": "100",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_100__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_101",
+      "section_or_schedule": "101",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_101__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_102",
+      "section_or_schedule": "102",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_102__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_103",
+      "section_or_schedule": "103",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_103__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_104",
+      "section_or_schedule": "104",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "38-39",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_104__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_105",
+      "section_or_schedule": "105",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "39",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_105__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_106",
+      "section_or_schedule": "106",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "39",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_106__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_107",
+      "section_or_schedule": "107",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "39",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_107__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_108",
+      "section_or_schedule": "108",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "39",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_108__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_109",
+      "section_or_schedule": "109",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_109__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_110",
+      "section_or_schedule": "110",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_110__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_111",
+      "section_or_schedule": "111",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_111__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_112",
+      "section_or_schedule": "112",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_112__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_113",
+      "section_or_schedule": "113",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_113__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_114",
+      "section_or_schedule": "114",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_114__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_115",
+      "section_or_schedule": "115",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_115__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_116",
+      "section_or_schedule": "116",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "41",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_116__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_117",
+      "section_or_schedule": "117",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "41",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_117__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_118",
+      "section_or_schedule": "118",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "41",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_118__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_119",
+      "section_or_schedule": "119",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "41-42",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_119__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_119__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_120",
+      "section_or_schedule": "120",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "42",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_120__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_121",
+      "section_or_schedule": "121",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "42",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_121__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_122",
+      "section_or_schedule": "122",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "42",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_122__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_123",
+      "section_or_schedule": "123",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_123__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_124",
+      "section_or_schedule": "124",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_124__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_125",
+      "section_or_schedule": "125",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_125__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_126",
+      "section_or_schedule": "126",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_126__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_127",
+      "section_or_schedule": "127",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_127__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_128",
+      "section_or_schedule": "128",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_128__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_129",
+      "section_or_schedule": "129",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "44",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_129__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_130",
+      "section_or_schedule": "130",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "44",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_130__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_131",
+      "section_or_schedule": "131",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "44",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_131__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_132",
+      "section_or_schedule": "132",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "44",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_132__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_132__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_133",
+      "section_or_schedule": "133",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "44",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_133__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_134",
+      "section_or_schedule": "134",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "44-45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_134__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_135",
+      "section_or_schedule": "135",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_135__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_136",
+      "section_or_schedule": "136",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_136__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_137",
+      "section_or_schedule": "137",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_137__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_138",
+      "section_or_schedule": "138",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_138__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_139",
+      "section_or_schedule": "139",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_139__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_140",
+      "section_or_schedule": "140",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_140__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_141",
+      "section_or_schedule": "141",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "45-46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_141__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_141__part_1"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_142",
+      "section_or_schedule": "142",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_142__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_143",
+      "section_or_schedule": "143",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_143__part_0"
+      ],
+      "text_comparison_status": "TEXT_EXTRACTION_ISSUE",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_144",
+      "section_or_schedule": "144",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_144__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_145",
+      "section_or_schedule": "145",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_145__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_146",
+      "section_or_schedule": "146",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_146__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_147",
+      "section_or_schedule": "147",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_147__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_148",
+      "section_or_schedule": "148",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "46-47",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_148__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_149",
+      "section_or_schedule": "149",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "47",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_149__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_150",
+      "section_or_schedule": "150",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "47",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_150__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_151",
+      "section_or_schedule": "151",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "47",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_151__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_152",
+      "section_or_schedule": "152",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "47-48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_152__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_153",
+      "section_or_schedule": "153",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_153__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_154",
+      "section_or_schedule": "154",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_154__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_155",
+      "section_or_schedule": "155",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_155__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_156",
+      "section_or_schedule": "156",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_156__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_157",
+      "section_or_schedule": "157",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_157__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_158",
+      "section_or_schedule": "158",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "48-49",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_158__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_159",
+      "section_or_schedule": "159",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "49",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_159__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_160",
+      "section_or_schedule": "160",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "49",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_160__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_161",
+      "section_or_schedule": "161",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "49",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_161__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_162",
+      "section_or_schedule": "162",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "49",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_162__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_163",
+      "section_or_schedule": "163",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "50",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_163__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_164",
+      "section_or_schedule": "164",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "50",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_164__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_165",
+      "section_or_schedule": "165",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "50",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_165__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_166",
+      "section_or_schedule": "166",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "50",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_166__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_167",
+      "section_or_schedule": "167",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "50",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_167__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_168",
+      "section_or_schedule": "168",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "50-51",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_168__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_169",
+      "section_or_schedule": "169",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "51",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_169__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_170",
+      "section_or_schedule": "170",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "51",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_170__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_SCHEDULE_PART_A",
+      "section_or_schedule": "SCHEDULE_PART_A",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "52-53",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_A__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "entry_id": "BSA_CL_SCHEDULE_PART_B",
+      "section_or_schedule": "SCHEDULE_PART_B",
+      "verification_status": "pending_review",
+      "source_document_id": "BSA-SRC-001",
+      "source_doc_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "page_anchor": "53",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_B__part_0"
+      ],
+      "text_comparison_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "currency_status": "CURRENCY_UNVERIFIED",
+      "human_reviewer_decision": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_1__part_0",
+      "parent_entry_id": "BSA_1",
+      "section_reference": "1",
+      "page_start": 10,
+      "page_end": 10,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_2__part_0",
+      "parent_entry_id": "BSA_2",
+      "section_reference": "2",
+      "page_start": 10,
+      "page_end": 12,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_2__part_1",
+      "parent_entry_id": "BSA_2",
+      "section_reference": "2",
+      "page_start": 12,
+      "page_end": 12,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_3__part_0",
+      "parent_entry_id": "BSA_3",
+      "section_reference": "3",
+      "page_start": 12,
+      "page_end": 12,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_4__part_0",
+      "parent_entry_id": "BSA_4",
+      "section_reference": "4",
+      "page_start": 12,
+      "page_end": 12,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_5__part_0",
+      "parent_entry_id": "BSA_5",
+      "section_reference": "5",
+      "page_start": 12,
+      "page_end": 13,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_6__part_0",
+      "parent_entry_id": "BSA_6",
+      "section_reference": "6",
+      "page_start": 13,
+      "page_end": 13,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_6__part_1",
+      "parent_entry_id": "BSA_6",
+      "section_reference": "6",
+      "page_start": 13,
+      "page_end": 14,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_7__part_0",
+      "parent_entry_id": "BSA_7",
+      "section_reference": "7",
+      "page_start": 14,
+      "page_end": 14,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_8__part_0",
+      "parent_entry_id": "BSA_8",
+      "section_reference": "8",
+      "page_start": 14,
+      "page_end": 15,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_9__part_0",
+      "parent_entry_id": "BSA_9",
+      "section_reference": "9",
+      "page_start": 15,
+      "page_end": 15,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_10__part_0",
+      "parent_entry_id": "BSA_10",
+      "section_reference": "10",
+      "page_start": 15,
+      "page_end": 15,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_11__part_0",
+      "parent_entry_id": "BSA_11",
+      "section_reference": "11",
+      "page_start": 15,
+      "page_end": 15,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_12__part_0",
+      "parent_entry_id": "BSA_12",
+      "section_reference": "12",
+      "page_start": 15,
+      "page_end": 17,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_13__part_0",
+      "parent_entry_id": "BSA_13",
+      "section_reference": "13",
+      "page_start": 17,
+      "page_end": 17,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_14__part_0",
+      "parent_entry_id": "BSA_14",
+      "section_reference": "14",
+      "page_start": 17,
+      "page_end": 17,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_15__part_0",
+      "parent_entry_id": "BSA_15",
+      "section_reference": "15",
+      "page_start": 17,
+      "page_end": 17,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_16__part_0",
+      "parent_entry_id": "BSA_16",
+      "section_reference": "16",
+      "page_start": 18,
+      "page_end": 18,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_17__part_0",
+      "parent_entry_id": "BSA_17",
+      "section_reference": "17",
+      "page_start": 18,
+      "page_end": 18,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_18__part_0",
+      "parent_entry_id": "BSA_18",
+      "section_reference": "18",
+      "page_start": 18,
+      "page_end": 18,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_19__part_0",
+      "parent_entry_id": "BSA_19",
+      "section_reference": "19",
+      "page_start": 18,
+      "page_end": 18,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_19__part_1",
+      "parent_entry_id": "BSA_19",
+      "section_reference": "19",
+      "page_start": 18,
+      "page_end": 19,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_20__part_0",
+      "parent_entry_id": "BSA_20",
+      "section_reference": "20",
+      "page_start": 19,
+      "page_end": 19,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_21__part_0",
+      "parent_entry_id": "BSA_21",
+      "section_reference": "21",
+      "page_start": 19,
+      "page_end": 19,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_22__part_0",
+      "parent_entry_id": "BSA_22",
+      "section_reference": "22",
+      "page_start": 19,
+      "page_end": 19,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_23__part_0",
+      "parent_entry_id": "BSA_23",
+      "section_reference": "23",
+      "page_start": 19,
+      "page_end": 19,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_24__part_0",
+      "parent_entry_id": "BSA_24",
+      "section_reference": "24",
+      "page_start": 20,
+      "page_end": 20,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_25__part_0",
+      "parent_entry_id": "BSA_25",
+      "section_reference": "25",
+      "page_start": 20,
+      "page_end": 20,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_26__part_0",
+      "parent_entry_id": "BSA_26",
+      "section_reference": "26",
+      "page_start": 20,
+      "page_end": 21,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_27__part_0",
+      "parent_entry_id": "BSA_27",
+      "section_reference": "27",
+      "page_start": 21,
+      "page_end": 22,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_28__part_0",
+      "parent_entry_id": "BSA_28",
+      "section_reference": "28",
+      "page_start": 22,
+      "page_end": 22,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_29__part_0",
+      "parent_entry_id": "BSA_29",
+      "section_reference": "29",
+      "page_start": 22,
+      "page_end": 22,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_30__part_0",
+      "parent_entry_id": "BSA_30",
+      "section_reference": "30",
+      "page_start": 22,
+      "page_end": 22,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_31__part_0",
+      "parent_entry_id": "BSA_31",
+      "section_reference": "31",
+      "page_start": 22,
+      "page_end": 22,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_32__part_0",
+      "parent_entry_id": "BSA_32",
+      "section_reference": "32",
+      "page_start": 22,
+      "page_end": 22,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_33__part_0",
+      "parent_entry_id": "BSA_33",
+      "section_reference": "33",
+      "page_start": 22,
+      "page_end": 23,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_34__part_0",
+      "parent_entry_id": "BSA_34",
+      "section_reference": "34",
+      "page_start": 23,
+      "page_end": 23,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_35__part_0",
+      "parent_entry_id": "BSA_35",
+      "section_reference": "35",
+      "page_start": 23,
+      "page_end": 23,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_36__part_0",
+      "parent_entry_id": "BSA_36",
+      "section_reference": "36",
+      "page_start": 23,
+      "page_end": 23,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_37__part_0",
+      "parent_entry_id": "BSA_37",
+      "section_reference": "37",
+      "page_start": 23,
+      "page_end": 24,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_38__part_0",
+      "parent_entry_id": "BSA_38",
+      "section_reference": "38",
+      "page_start": 24,
+      "page_end": 24,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_39__part_0",
+      "parent_entry_id": "BSA_39",
+      "section_reference": "39",
+      "page_start": 24,
+      "page_end": 24,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_39__part_1",
+      "parent_entry_id": "BSA_39",
+      "section_reference": "39",
+      "page_start": 24,
+      "page_end": 24,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_40__part_0",
+      "parent_entry_id": "BSA_40",
+      "section_reference": "40",
+      "page_start": 24,
+      "page_end": 24,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_41__part_0",
+      "parent_entry_id": "BSA_41",
+      "section_reference": "41",
+      "page_start": 24,
+      "page_end": 25,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_42__part_0",
+      "parent_entry_id": "BSA_42",
+      "section_reference": "42",
+      "page_start": 25,
+      "page_end": 25,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_43__part_0",
+      "parent_entry_id": "BSA_43",
+      "section_reference": "43",
+      "page_start": 25,
+      "page_end": 25,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_44__part_0",
+      "parent_entry_id": "BSA_44",
+      "section_reference": "44",
+      "page_start": 25,
+      "page_end": 25,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_45__part_0",
+      "parent_entry_id": "BSA_45",
+      "section_reference": "45",
+      "page_start": 25,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_46__part_0",
+      "parent_entry_id": "BSA_46",
+      "section_reference": "46",
+      "page_start": 26,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_47__part_0",
+      "parent_entry_id": "BSA_47",
+      "section_reference": "47",
+      "page_start": 26,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_48__part_0",
+      "parent_entry_id": "BSA_48",
+      "section_reference": "48",
+      "page_start": 26,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_49__part_0",
+      "parent_entry_id": "BSA_49",
+      "section_reference": "49",
+      "page_start": 26,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_50__part_0",
+      "parent_entry_id": "BSA_50",
+      "section_reference": "50",
+      "page_start": 26,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_51__part_0",
+      "parent_entry_id": "BSA_51",
+      "section_reference": "51",
+      "page_start": 26,
+      "page_end": 26,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_52__part_0",
+      "parent_entry_id": "BSA_52",
+      "section_reference": "52",
+      "page_start": 26,
+      "page_end": 27,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_52__part_1",
+      "parent_entry_id": "BSA_52",
+      "section_reference": "52",
+      "page_start": 27,
+      "page_end": 27,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_53__part_0",
+      "parent_entry_id": "BSA_53",
+      "section_reference": "53",
+      "page_start": 27,
+      "page_end": 27,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_54__part_0",
+      "parent_entry_id": "BSA_54",
+      "section_reference": "54",
+      "page_start": 27,
+      "page_end": 27,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_55__part_0",
+      "parent_entry_id": "BSA_55",
+      "section_reference": "55",
+      "page_start": 27,
+      "page_end": 28,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_56__part_0",
+      "parent_entry_id": "BSA_56",
+      "section_reference": "56",
+      "page_start": 28,
+      "page_end": 28,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_57__part_0",
+      "parent_entry_id": "BSA_57",
+      "section_reference": "57",
+      "page_start": 28,
+      "page_end": 28,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_58__part_0",
+      "parent_entry_id": "BSA_58",
+      "section_reference": "58",
+      "page_start": 28,
+      "page_end": 29,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_59__part_0",
+      "parent_entry_id": "BSA_59",
+      "section_reference": "59",
+      "page_start": 29,
+      "page_end": 29,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_60__part_0",
+      "parent_entry_id": "BSA_60",
+      "section_reference": "60",
+      "page_start": 29,
+      "page_end": 29,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_61__part_0",
+      "parent_entry_id": "BSA_61",
+      "section_reference": "61",
+      "page_start": 29,
+      "page_end": 29,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_62__part_0",
+      "parent_entry_id": "BSA_62",
+      "section_reference": "62",
+      "page_start": 29,
+      "page_end": 29,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_63__part_0",
+      "parent_entry_id": "BSA_63",
+      "section_reference": "63",
+      "page_start": 30,
+      "page_end": 30,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_63__part_1",
+      "parent_entry_id": "BSA_63",
+      "section_reference": "63",
+      "page_start": 30,
+      "page_end": 30,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_63__part_2",
+      "parent_entry_id": "BSA_63",
+      "section_reference": "63",
+      "page_start": 30,
+      "page_end": 30,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_63__part_3",
+      "parent_entry_id": "BSA_63",
+      "section_reference": "63",
+      "page_start": 30,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_63__part_4",
+      "parent_entry_id": "BSA_63",
+      "section_reference": "63",
+      "page_start": 31,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_64__part_0",
+      "parent_entry_id": "BSA_64",
+      "section_reference": "64",
+      "page_start": 31,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_65__part_0",
+      "parent_entry_id": "BSA_65",
+      "section_reference": "65",
+      "page_start": 31,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_66__part_0",
+      "parent_entry_id": "BSA_66",
+      "section_reference": "66",
+      "page_start": 31,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_67__part_0",
+      "parent_entry_id": "BSA_67",
+      "section_reference": "67",
+      "page_start": 31,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_68__part_0",
+      "parent_entry_id": "BSA_68",
+      "section_reference": "68",
+      "page_start": 31,
+      "page_end": 31,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_69__part_0",
+      "parent_entry_id": "BSA_69",
+      "section_reference": "69",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_70__part_0",
+      "parent_entry_id": "BSA_70",
+      "section_reference": "70",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_71__part_0",
+      "parent_entry_id": "BSA_71",
+      "section_reference": "71",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_72__part_0",
+      "parent_entry_id": "BSA_72",
+      "section_reference": "72",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_73__part_0",
+      "parent_entry_id": "BSA_73",
+      "section_reference": "73",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_74__part_0",
+      "parent_entry_id": "BSA_74",
+      "section_reference": "74",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_75__part_0",
+      "parent_entry_id": "BSA_75",
+      "section_reference": "75",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_76__part_0",
+      "parent_entry_id": "BSA_76",
+      "section_reference": "76",
+      "page_start": 32,
+      "page_end": 32,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_77__part_0",
+      "parent_entry_id": "BSA_77",
+      "section_reference": "77",
+      "page_start": 32,
+      "page_end": 33,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_78__part_0",
+      "parent_entry_id": "BSA_78",
+      "section_reference": "78",
+      "page_start": 33,
+      "page_end": 33,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_79__part_0",
+      "parent_entry_id": "BSA_79",
+      "section_reference": "79",
+      "page_start": 33,
+      "page_end": 33,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_80__part_0",
+      "parent_entry_id": "BSA_80",
+      "section_reference": "80",
+      "page_start": 33,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_81__part_0",
+      "parent_entry_id": "BSA_81",
+      "section_reference": "81",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_82__part_0",
+      "parent_entry_id": "BSA_82",
+      "section_reference": "82",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_83__part_0",
+      "parent_entry_id": "BSA_83",
+      "section_reference": "83",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_84__part_0",
+      "parent_entry_id": "BSA_84",
+      "section_reference": "84",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_85__part_0",
+      "parent_entry_id": "BSA_85",
+      "section_reference": "85",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_86__part_0",
+      "parent_entry_id": "BSA_86",
+      "section_reference": "86",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_87__part_0",
+      "parent_entry_id": "BSA_87",
+      "section_reference": "87",
+      "page_start": 34,
+      "page_end": 34,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_88__part_0",
+      "parent_entry_id": "BSA_88",
+      "section_reference": "88",
+      "page_start": 34,
+      "page_end": 35,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_89__part_0",
+      "parent_entry_id": "BSA_89",
+      "section_reference": "89",
+      "page_start": 35,
+      "page_end": 35,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_90__part_0",
+      "parent_entry_id": "BSA_90",
+      "section_reference": "90",
+      "page_start": 35,
+      "page_end": 35,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_91__part_0",
+      "parent_entry_id": "BSA_91",
+      "section_reference": "91",
+      "page_start": 35,
+      "page_end": 35,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_92__part_0",
+      "parent_entry_id": "BSA_92",
+      "section_reference": "92",
+      "page_start": 35,
+      "page_end": 35,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_93__part_0",
+      "parent_entry_id": "BSA_93",
+      "section_reference": "93",
+      "page_start": 35,
+      "page_end": 35,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_94__part_0",
+      "parent_entry_id": "BSA_94",
+      "section_reference": "94",
+      "page_start": 35,
+      "page_end": 36,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_95__part_0",
+      "parent_entry_id": "BSA_95",
+      "section_reference": "95",
+      "page_start": 36,
+      "page_end": 37,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_96__part_0",
+      "parent_entry_id": "BSA_96",
+      "section_reference": "96",
+      "page_start": 37,
+      "page_end": 37,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_97__part_0",
+      "parent_entry_id": "BSA_97",
+      "section_reference": "97",
+      "page_start": 37,
+      "page_end": 37,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_98__part_0",
+      "parent_entry_id": "BSA_98",
+      "section_reference": "98",
+      "page_start": 37,
+      "page_end": 38,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_99__part_0",
+      "parent_entry_id": "BSA_99",
+      "section_reference": "99",
+      "page_start": 38,
+      "page_end": 38,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_100__part_0",
+      "parent_entry_id": "BSA_100",
+      "section_reference": "100",
+      "page_start": 38,
+      "page_end": 38,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_101__part_0",
+      "parent_entry_id": "BSA_101",
+      "section_reference": "101",
+      "page_start": 38,
+      "page_end": 38,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_102__part_0",
+      "parent_entry_id": "BSA_102",
+      "section_reference": "102",
+      "page_start": 38,
+      "page_end": 38,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_103__part_0",
+      "parent_entry_id": "BSA_103",
+      "section_reference": "103",
+      "page_start": 38,
+      "page_end": 38,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_104__part_0",
+      "parent_entry_id": "BSA_104",
+      "section_reference": "104",
+      "page_start": 38,
+      "page_end": 39,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_105__part_0",
+      "parent_entry_id": "BSA_105",
+      "section_reference": "105",
+      "page_start": 39,
+      "page_end": 39,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_106__part_0",
+      "parent_entry_id": "BSA_106",
+      "section_reference": "106",
+      "page_start": 39,
+      "page_end": 39,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_107__part_0",
+      "parent_entry_id": "BSA_107",
+      "section_reference": "107",
+      "page_start": 39,
+      "page_end": 39,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_108__part_0",
+      "parent_entry_id": "BSA_108",
+      "section_reference": "108",
+      "page_start": 39,
+      "page_end": 39,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_109__part_0",
+      "parent_entry_id": "BSA_109",
+      "section_reference": "109",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_110__part_0",
+      "parent_entry_id": "BSA_110",
+      "section_reference": "110",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_111__part_0",
+      "parent_entry_id": "BSA_111",
+      "section_reference": "111",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_112__part_0",
+      "parent_entry_id": "BSA_112",
+      "section_reference": "112",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_113__part_0",
+      "parent_entry_id": "BSA_113",
+      "section_reference": "113",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_114__part_0",
+      "parent_entry_id": "BSA_114",
+      "section_reference": "114",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_115__part_0",
+      "parent_entry_id": "BSA_115",
+      "section_reference": "115",
+      "page_start": 40,
+      "page_end": 40,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_116__part_0",
+      "parent_entry_id": "BSA_116",
+      "section_reference": "116",
+      "page_start": 41,
+      "page_end": 41,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_117__part_0",
+      "parent_entry_id": "BSA_117",
+      "section_reference": "117",
+      "page_start": 41,
+      "page_end": 41,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_118__part_0",
+      "parent_entry_id": "BSA_118",
+      "section_reference": "118",
+      "page_start": 41,
+      "page_end": 41,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_119__part_0",
+      "parent_entry_id": "BSA_119",
+      "section_reference": "119",
+      "page_start": 41,
+      "page_end": 41,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_119__part_1",
+      "parent_entry_id": "BSA_119",
+      "section_reference": "119",
+      "page_start": 41,
+      "page_end": 42,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_120__part_0",
+      "parent_entry_id": "BSA_120",
+      "section_reference": "120",
+      "page_start": 42,
+      "page_end": 42,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_121__part_0",
+      "parent_entry_id": "BSA_121",
+      "section_reference": "121",
+      "page_start": 42,
+      "page_end": 42,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_122__part_0",
+      "parent_entry_id": "BSA_122",
+      "section_reference": "122",
+      "page_start": 42,
+      "page_end": 42,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_123__part_0",
+      "parent_entry_id": "BSA_123",
+      "section_reference": "123",
+      "page_start": 43,
+      "page_end": 43,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_124__part_0",
+      "parent_entry_id": "BSA_124",
+      "section_reference": "124",
+      "page_start": 43,
+      "page_end": 43,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_125__part_0",
+      "parent_entry_id": "BSA_125",
+      "section_reference": "125",
+      "page_start": 43,
+      "page_end": 43,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_126__part_0",
+      "parent_entry_id": "BSA_126",
+      "section_reference": "126",
+      "page_start": 43,
+      "page_end": 43,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_127__part_0",
+      "parent_entry_id": "BSA_127",
+      "section_reference": "127",
+      "page_start": 43,
+      "page_end": 43,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_128__part_0",
+      "parent_entry_id": "BSA_128",
+      "section_reference": "128",
+      "page_start": 43,
+      "page_end": 43,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_129__part_0",
+      "parent_entry_id": "BSA_129",
+      "section_reference": "129",
+      "page_start": 44,
+      "page_end": 44,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_130__part_0",
+      "parent_entry_id": "BSA_130",
+      "section_reference": "130",
+      "page_start": 44,
+      "page_end": 44,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_131__part_0",
+      "parent_entry_id": "BSA_131",
+      "section_reference": "131",
+      "page_start": 44,
+      "page_end": 44,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_132__part_0",
+      "parent_entry_id": "BSA_132",
+      "section_reference": "132",
+      "page_start": 44,
+      "page_end": 44,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_132__part_1",
+      "parent_entry_id": "BSA_132",
+      "section_reference": "132",
+      "page_start": 44,
+      "page_end": 44,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_133__part_0",
+      "parent_entry_id": "BSA_133",
+      "section_reference": "133",
+      "page_start": 44,
+      "page_end": 44,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_134__part_0",
+      "parent_entry_id": "BSA_134",
+      "section_reference": "134",
+      "page_start": 44,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_135__part_0",
+      "parent_entry_id": "BSA_135",
+      "section_reference": "135",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_136__part_0",
+      "parent_entry_id": "BSA_136",
+      "section_reference": "136",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_137__part_0",
+      "parent_entry_id": "BSA_137",
+      "section_reference": "137",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_138__part_0",
+      "parent_entry_id": "BSA_138",
+      "section_reference": "138",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_139__part_0",
+      "parent_entry_id": "BSA_139",
+      "section_reference": "139",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_140__part_0",
+      "parent_entry_id": "BSA_140",
+      "section_reference": "140",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_141__part_0",
+      "parent_entry_id": "BSA_141",
+      "section_reference": "141",
+      "page_start": 45,
+      "page_end": 45,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_141__part_1",
+      "parent_entry_id": "BSA_141",
+      "section_reference": "141",
+      "page_start": 45,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_142__part_0",
+      "parent_entry_id": "BSA_142",
+      "section_reference": "142",
+      "page_start": 46,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_143__part_0",
+      "parent_entry_id": "BSA_143",
+      "section_reference": "143",
+      "page_start": 46,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "TEXT_EXTRACTION_ISSUE",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_144__part_0",
+      "parent_entry_id": "BSA_144",
+      "section_reference": "144",
+      "page_start": 46,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_145__part_0",
+      "parent_entry_id": "BSA_145",
+      "section_reference": "145",
+      "page_start": 46,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_146__part_0",
+      "parent_entry_id": "BSA_146",
+      "section_reference": "146",
+      "page_start": 46,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_147__part_0",
+      "parent_entry_id": "BSA_147",
+      "section_reference": "147",
+      "page_start": 46,
+      "page_end": 46,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_148__part_0",
+      "parent_entry_id": "BSA_148",
+      "section_reference": "148",
+      "page_start": 46,
+      "page_end": 47,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_149__part_0",
+      "parent_entry_id": "BSA_149",
+      "section_reference": "149",
+      "page_start": 47,
+      "page_end": 47,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_150__part_0",
+      "parent_entry_id": "BSA_150",
+      "section_reference": "150",
+      "page_start": 47,
+      "page_end": 47,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_151__part_0",
+      "parent_entry_id": "BSA_151",
+      "section_reference": "151",
+      "page_start": 47,
+      "page_end": 47,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_152__part_0",
+      "parent_entry_id": "BSA_152",
+      "section_reference": "152",
+      "page_start": 47,
+      "page_end": 48,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_153__part_0",
+      "parent_entry_id": "BSA_153",
+      "section_reference": "153",
+      "page_start": 48,
+      "page_end": 48,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_154__part_0",
+      "parent_entry_id": "BSA_154",
+      "section_reference": "154",
+      "page_start": 48,
+      "page_end": 48,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_155__part_0",
+      "parent_entry_id": "BSA_155",
+      "section_reference": "155",
+      "page_start": 48,
+      "page_end": 48,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_156__part_0",
+      "parent_entry_id": "BSA_156",
+      "section_reference": "156",
+      "page_start": 48,
+      "page_end": 48,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_157__part_0",
+      "parent_entry_id": "BSA_157",
+      "section_reference": "157",
+      "page_start": 48,
+      "page_end": 48,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_158__part_0",
+      "parent_entry_id": "BSA_158",
+      "section_reference": "158",
+      "page_start": 48,
+      "page_end": 49,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_159__part_0",
+      "parent_entry_id": "BSA_159",
+      "section_reference": "159",
+      "page_start": 49,
+      "page_end": 49,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_160__part_0",
+      "parent_entry_id": "BSA_160",
+      "section_reference": "160",
+      "page_start": 49,
+      "page_end": 49,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_161__part_0",
+      "parent_entry_id": "BSA_161",
+      "section_reference": "161",
+      "page_start": 49,
+      "page_end": 49,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_162__part_0",
+      "parent_entry_id": "BSA_162",
+      "section_reference": "162",
+      "page_start": 49,
+      "page_end": 49,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_163__part_0",
+      "parent_entry_id": "BSA_163",
+      "section_reference": "163",
+      "page_start": 50,
+      "page_end": 50,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_164__part_0",
+      "parent_entry_id": "BSA_164",
+      "section_reference": "164",
+      "page_start": 50,
+      "page_end": 50,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_165__part_0",
+      "parent_entry_id": "BSA_165",
+      "section_reference": "165",
+      "page_start": 50,
+      "page_end": 50,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_166__part_0",
+      "parent_entry_id": "BSA_166",
+      "section_reference": "166",
+      "page_start": 50,
+      "page_end": 50,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_167__part_0",
+      "parent_entry_id": "BSA_167",
+      "section_reference": "167",
+      "page_start": 50,
+      "page_end": 50,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_168__part_0",
+      "parent_entry_id": "BSA_168",
+      "section_reference": "168",
+      "page_start": 50,
+      "page_end": 51,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_169__part_0",
+      "parent_entry_id": "BSA_169",
+      "section_reference": "169",
+      "page_start": 51,
+      "page_end": 51,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_170__part_0",
+      "parent_entry_id": "BSA_170",
+      "section_reference": "170",
+      "page_start": 51,
+      "page_end": 51,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_A__part_0",
+      "parent_entry_id": "BSA_63(4)(c)",
+      "section_reference": "SCHEDULE_PART_A",
+      "page_start": 52,
+      "page_end": 53,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "chunk_id": "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_B__part_0",
+      "parent_entry_id": "BSA_63(4)(c)",
+      "section_reference": "SCHEDULE_PART_B",
+      "page_start": 53,
+      "page_end": 53,
+      "source_hash": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+      "text_extraction_status": "VERIFIED_SOURCE_MATCH_PENDING_LEGAL_APPROVAL",
+      "human_verification_status": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}

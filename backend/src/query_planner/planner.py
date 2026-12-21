@@ -20,6 +20,7 @@ from src.query_planner.schemas import (
     PlannedSubquery,
     QueryPlan,
 )
+from src.retriever import validate_metadata_filters
 from src.statutory_resolver.schemas import StatutoryResolverResult
 
 MAX_INITIAL_SUBQUERIES = 3
@@ -36,7 +37,8 @@ def plan_queries(
     base_filters: dict[str, Any] | None = None,
 ) -> QueryPlan:
     """Deterministically plan 1 to 3 focused subqueries from raw_query and P0 resolver."""
-    sanitized_base = sanitize_supported_filters(base_filters)
+    validated_base = validate_metadata_filters(base_filters)
+    sanitized_base = sanitize_supported_filters(validated_base)
     context = extract_context_terms(raw_query)
 
     # Rule B: Grant vs Rejection comparison

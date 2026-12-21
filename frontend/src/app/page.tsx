@@ -18,8 +18,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { DashboardBackdrop } from "@/components/DashboardBackdrop";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
+import { STARTER_PROMPTS } from "@/components/StarterPrompts";
 import { useResearch } from "@/context/ResearchContext";
 import { getApiBaseUrl } from "@/lib/api";
 import { fadeUpVariant, floatingCardVariant, VIEWPORT_ONCE } from "@/lib/motion";
@@ -32,6 +33,7 @@ const INDICATIVE_MAPPINGS = [
 ];
 
 export default function DashboardPage() {
+  const router = useRouter();
   const {
     response,
     history,
@@ -39,11 +41,22 @@ export default function DashboardPage() {
     savedCases,
     comparisonKeys,
     reportCaseKeys,
+    setWorkspaceState,
   } = useResearch();
 
+  const [heroQuery, setHeroQuery] = useState("");
+  const [navigating, setNavigating] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const prefersReduced = useReducedMotion();
   const wakePingSentRef = useRef(false);
+
+  const launchSearch = (q: string) => {
+    const trimmed = q.trim();
+    if (trimmed.length < 3 || navigating) return;
+    setNavigating(true);
+    setWorkspaceState(trimmed, {}, null);
+    router.push("/search?autorun=1");
+  };
 
   useEffect(() => {
     if (wakePingSentRef.current) return;
@@ -88,9 +101,60 @@ export default function DashboardPage() {
   ];
 
   const corpusHighlights = [
-    { value: 1200, label: "Curated Bail Judgments" },
-    { value: 78, label: "Indian Courts Indexed" },
-    { value: 28, label: "States & Union Territories" },
+    {
+      value: "SC & HCs",
+      label: "Supreme Court & High Court Bail Orders Indexed",
+    },
+    {
+      value: "Chunk-Linked",
+      label: "Every Claim Anchored to Verbatim Order Excerpts",
+    },
+    {
+      value: "1 July 2024",
+      label: "IPC / CrPC → BNS / BNSS Transition Context Active",
+    },
+  ];
+
+  const quickAccessCards = [
+    {
+      title: "Search Judgments",
+      description: "Query Supreme Court and High Court bail orders with API-backed metadata filters.",
+      href: "/search",
+      icon: Search,
+      meta: response ? `${response.retrieved_cases.length} in session` : "Hybrid Search",
+    },
+    {
+      title: "Analyse Bail Reasoning",
+      description: "Inspect thematic judicial reasoning, outcome grouping, and case citations.",
+      href: "/analysis",
+      icon: Sparkles,
+      meta: response ? `${response.cited_cases.length} cited` : "Reasoning Synthesis",
+    },
+    {
+      title: "Saved Research",
+      description: "Revisit bookmarked thematic analyses and individual court orders.",
+      href: "/saved",
+      icon: Bookmark,
+      meta: `${savedAnalyses.length} analyses · ${savedCases.length} cases`,
+    },
+  ];
+
+  const howItWorksSteps = [
+    {
+      step: "01",
+      title: "Ask a Bail Question",
+      desc: "Enter a plain-language bail question or choose an example query.",
+    },
+    {
+      step: "02",
+      title: "Grounded Retrieval & Gate",
+      desc: "Hybrid retrieval surfaces matching bail orders while statutory verification gates remain fail-closed.",
+    },
+    {
+      step: "03",
+      title: "Traceable Case Citations",
+      desc: "Review synthesised themes linked directly to verbatim court excerpts.",
+    },
   ];
 
   const workspaceModules = [
@@ -170,28 +234,76 @@ export default function DashboardPage() {
           </span>
 
           <h1 className="font-serif-display mt-6 max-w-4xl text-4xl font-bold tracking-wide text-[#F8F4EC] drop-shadow-sm sm:text-5xl lg:text-6xl">
-            LEGAL REASONING{" "}
+            Understand the Reasoning{" "}
             <span className="block bg-gradient-to-r from-[#E7C68E] via-[#C59B43] to-[#E7C68E] bg-clip-text text-transparent">
-              &amp; BAIL JURISPRUDENCE
+              Behind Bail Decisions.
             </span>
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D6CEC0] sm:text-base">
-            Analyse how Indian courts reason when granting, rejecting, or cancelling bail—anchored
-            strictly to verifiable case citations and IPC/CrPC → BNS/BNSS statutory context.
+            An AI-assisted legal research platform that analyses Indian bail judgments,
+            identifies recurring judicial reasoning and connects findings to supporting
+            case references.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          {/* Prominent Hero Search Box */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              launchSearch(heroQuery);
+            }}
+            className="mt-7 w-full max-w-2xl"
+          >
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-[#C59B43]/45 bg-[#1B1510]/85 p-2 shadow-xl backdrop-blur-md sm:flex-row sm:items-center">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#E7C68E]" />
+                <input
+                  type="text"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  disabled={navigating}
+                  aria-label="Search bail judgments"
+                  placeholder="Ask a bail reasoning question (e.g., Why was bail rejected in NDPS cases?)..."
+                  className="h-11 w-full rounded-xl bg-transparent pl-10 pr-3 text-sm text-[#F8F4EC] placeholder:text-[#C8BEB0]/80 focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={navigating || heroQuery.trim().length < 3}
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#B88933] to-[#D4AF5A] px-5 text-sm font-semibold text-[#14100C] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-55"
+              >
+                <span>{navigating ? "Opening..." : "Search Judgments"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </form>
+
+          {/* Example Queries */}
+          <div className="mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2">
+            {STARTER_PROMPTS.map((item) => (
+              <button
+                key={item.question}
+                type="button"
+                disabled={navigating}
+                onClick={() => launchSearch(item.question)}
+                className="rounded-full border border-[#C59B43]/35 bg-[#1B1510]/75 px-3.5 py-1.5 text-xs text-[#E7C68E] backdrop-blur-md transition-colors hover:border-[#E7C68E] hover:bg-[#1B1510] disabled:opacity-55"
+              >
+                {item.question}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/search"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-[#E7C68E]/60 bg-gradient-to-r from-[#B88933] to-[#D4AF5A] px-7 text-sm font-semibold text-[#14100C] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7C68E]"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E7C68E]/60 bg-gradient-to-r from-[#B88933] to-[#D4AF5A] px-6 text-sm font-semibold text-[#14100C] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7C68E]"
             >
               <span>Open Reasoning Analyser</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href="#explore-workspace"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-[#C59B43]/40 bg-[#1B1510]/75 px-6 text-sm font-medium text-[#F8F4EC] backdrop-blur-md transition-colors hover:border-[#E7C68E] hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7C68E]"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#C59B43]/40 bg-[#1B1510]/75 px-5 text-sm font-medium text-[#F8F4EC] backdrop-blur-md transition-colors hover:border-[#E7C68E] hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7C68E]"
             >
               <span>Scroll to explore</span>
               <ChevronDown className="h-4 w-4 animate-bounce text-[#E7C68E]" />
@@ -318,8 +430,8 @@ export default function DashboardPage() {
             <div className="space-y-5 border-l-2 border-[#C59B43]/40 pl-5">
               {corpusHighlights.map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-serif-display text-4xl font-bold text-[#E7C68E]">
-                    <AnimatedCounter value={stat.value} />
+                  <p className="font-serif-display text-2xl font-bold text-[#E7C68E]">
+                    {stat.value}
                   </p>
                   <p className="mt-0.5 text-xs tracking-wide text-[#D6CEC0]">
                     {stat.label}
@@ -329,6 +441,60 @@ export default function DashboardPage() {
             </div>
           </div>
         </motion.section>
+
+        {/* How It Works + Quick-Access Cards */}
+        <section aria-label="How VerdictReason works" className="space-y-8">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {howItWorksSteps.map((s) => (
+              <div
+                key={s.step}
+                className="rounded-2xl border border-[#C59B43]/30 bg-[#1B1510]/80 p-5 backdrop-blur-md"
+              >
+                <span className="font-mono-code text-xs font-semibold text-[#E7C68E]">
+                  STEP {s.step}
+                </span>
+                <h3 className="mt-1 font-serif-display text-base font-semibold text-[#F8F4EC]">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#C8BEB0]">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {quickAccessCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.title}
+                  href={card.href}
+                  className="group flex flex-col justify-between rounded-2xl border border-[#C59B43]/40 bg-[#1B1510]/85 p-5 shadow-lg backdrop-blur-md transition-all hover:border-[#E7C68E]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C59B43]/40 bg-[#C59B43]/15 text-[#E7C68E]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="font-mono-code text-[11px] text-[#E7C68E]">
+                        {card.meta}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-serif-display text-lg font-semibold text-[#F8F4EC] group-hover:text-[#E7C68E]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#C8BEB0]">
+                      {card.description}
+                    </p>
+                  </div>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E7C68E]">
+                    <span>Open</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Stage 3: Workspace Modules (Non-Redirecting Descriptions, matching video 00:05-00:07) */}
         <motion.section
@@ -400,11 +566,12 @@ export default function DashboardPage() {
           </div>
         </motion.section>
 
-        {/* Stage 4: Dark Judicial Disclaimer Footer (matching video 00:08) */}
+        {/* Stage 4: Dark Judicial Disclaimer Footer */}
         <footer className="rounded-2xl border border-[#C59B43]/25 bg-[#120E0A]/90 px-6 py-5 text-center text-xs leading-relaxed text-[#C8BEB0] backdrop-blur-md">
-          For legal research and educational purposes only. Analysis reflects retrieved cases from
-          the indexed dataset and does not constitute legal advice. Judgments prior to 1 July
-          2024 cite IPC/CrPC provisions, now replaced by BNS/BNSS.
+          VerdictReason is a legal research assistance tool, not a substitute for
+          professional legal advice. Analysis reflects retrieved cases from the
+          indexed dataset; judgments prior to 1 July 2024 cite IPC/CrPC
+          provisions, now replaced by BNS/BNSS.
         </footer>
       </div>
     </div>

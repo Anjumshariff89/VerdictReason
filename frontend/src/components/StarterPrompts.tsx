@@ -12,27 +12,23 @@ export interface StarterPromptItem {
 
 export const STARTER_PROMPTS: StarterPromptItem[] = [
   {
-    title: "Factors Behind Bail Rejection",
-    question:
-      "What key factors do courts consider when rejecting regular bail applications in serious criminal cases?",
+    title: "NDPS Bail Rejection Factors",
+    question: "Why was bail rejected in NDPS cases?",
     icon: Scale,
   },
   {
-    title: "Reasoning Behind Bail Approval",
-    question:
-      "What reasons do courts provide when granting bail in cheating and financial fraud cases?",
-    icon: FileCheck2,
-  },
-  {
-    title: "Custodial Interrogation Analysis",
-    question:
-      "How do courts discuss the need for custodial interrogation while deciding anticipatory bail applications?",
+    title: "Anticipatory Bail Considerations",
+    question: "What factors influence anticipatory bail decisions?",
     icon: Search,
   },
   {
-    title: "Comparative Judicial Reasoning",
-    question:
-      "How does the reasoning differ between bail orders granting and rejecting bail in similar cases?",
+    title: "Economic Offence Reasoning",
+    question: "What reasons are considered in economic offence cases?",
+    icon: FileCheck2,
+  },
+  {
+    title: "Regular Bail Grant Factors",
+    question: "What factors are considered when granting regular bail?",
     icon: GitCompare,
   },
 ];

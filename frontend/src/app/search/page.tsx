@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { AgentTracePanel } from "@/components/AgentTracePanel";
 import { CaseReferenceCard, toCaseDomId } from "@/components/CaseReferenceCard";
+import { CoverageStateBanner } from "@/components/CoverageStateBanner";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
 import { QueryFilterForm } from "@/components/QueryFilterForm";
 import { SearchLoadingTracker } from "@/components/SearchLoadingTracker";
@@ -149,8 +150,9 @@ function SearchWorkspaceInner() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_top_right,rgba(180,83,9,0.12),transparent_60%)]"
           />
-          <div className="relative z-10">
+          <div className="relative z-10 space-y-3">
             <AgentTracePanel trace={activeData.agent_trace} />
+            <CoverageStateBanner data={activeData} surface="navy" />
           </div>
           <div className="relative z-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             <div

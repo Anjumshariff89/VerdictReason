@@ -1,127 +1,127 @@
-# VerdictReason — Complete Project Progress & Remaining Work Assessment
+# VerdictReason — Final Integrated Project Completion Report
 
-**Assessment Timestamp:** `2026-12-20T18:43:27+05:30`  
-**Production Readiness Verdict:** **`TECHNICALLY_COMPLETED_WITH_EXTERNAL_DEPENDENCIES`** (`PRODUCTION_READY = NO`)
-
----
-
-## 1. Executive Summary
-VerdictReason's **software engineering, security hardening, fail-closed BSA runtime gates, offline BSA corpus extraction, and human-review governance infrastructure are 100% technically implemented and verified** (`161/161` backend pytest tests passing, `frontend` `tsc --noEmit` passing with `0` errors, `6/6` protected SHA-256 hashes unchanged).
-
-However, **0% of external legal, authoritative post-`2025-10-06` statutory-currency, and live BSA database-deployment gates are complete**: `0 / 172` entries and `0 / 184` chunks have qualified legal sign-off, `BSA-DISC-001` remains open, `mappings.v1.json` has `0` entries, and `statutory_corpus_chunks` is `NOT_DEPLOYED`.
+**Report Date:** `2026-12-21`
+**Status Markers:**
+- `TECHNICAL_FREEZE_APPROVED`
+- `LEGAL_REVIEW_PENDING`
+- `MIGRATION_NOT_DEPLOYED`
+- `PRODUCTION_NOT_READY`
 
 ---
 
-## 2. Completed Work (Verified)
+## A. Executive Summary
+VerdictReason's software engineering, security hardening, fail-closed statutory runtime gates, SQL migration validator, human review workspace, intake validator, evaluation annotation workflow, and frontend provenance/coverage UI are **genuinely complete and verified** (`210 passed` in backend `pytest`, `15/15` static pages exported in Next.js `npm run build`, `RELEASE_SYNC_OK`, `git diff --check` exit `0`, and `7/7` protected SHA-256 hashes unchanged).
 
-| Feature / Subsystem | Status | Evidence (Files, Symbols, Tests) |
-| :--- | :--- | :--- |
-| FastAPI API (`/health`, `/api/retrieve`, `/api/analyze`, Auth) | `COMPLETE_AND_VERIFIED` | `backend/app.py` (`health`, `retrieve_endpoint`, `analyze_endpoint`), `backend/tests/test_api.py`, `test_bsa_runtime_gate.py` |
-| Hybrid RRF Retrieval & Deterministic Query Planner | `COMPLETE_AND_VERIFIED` | `backend/src/retriever.py` (`retrieve_judgments`, `get_cached_embedder`), `backend/src/query_planner/planner.py` (`plan_queries`, `execute_query_plan`) |
-| Evidence Critic, 1-Retry & Auditor Gate | `COMPLETE_AND_VERIFIED` | `backend/src/evidence_critic/critic.py` (`evaluate_coverage`, `reformulate_query`, `merge_passages`), `backend/src/auditor_gate/` (`finalize_response`) |
-| Fail-Closed BSA Runtime Gates | `COMPLETE_AND_VERIFIED` | `backend/src/evidence_critic/critic.py` (`is_passage_verified`, `filter_verified_statutory_results`), `backend/src/bsa_workspace.py` (`lookup_verified_bsa_section`), `backend/tests/test_bsa_runtime_gate.py` |
-| Security, Auth, CORS/HMAC & Error Sanitization | `COMPLETE_AND_VERIFIED` | `backend/src/auth.py` (`_create_ephemeral_supabase_client` using `SUPABASE_ANON_KEY`), `backend/app.py` (`validate_hmac_config`, `resolve_cors_config`), `backend/tests/test_security_hardening.py` |
-| Offline BSA Corpus & Governance Tooling (`172` entries / `184` chunks) | `COMPLETE_AND_VERIFIED` | `backend/src/bsa_corpus.py`, `bsa_ingest.py`, `bsa_review.py`, `bsa_audit.py`, `bsa_workspace.py`, `test_bsa_corpus.py`, `test_bsa_review.py`, `test_bsa_audit.py`, `test_bsa_workspace.py` |
-| Next.js Frontend (`14` App Router pages + `AgentTracePanel`, `ThematicSummary`, etc.) | `COMPLETE_AND_VERIFIED` (Typecheck) | `frontend/package.json`, `frontend/src/app/**`, `frontend/src/components/**`; `npx tsc --noEmit` exited `0` |
+External human/legal/networked gates remain open: post-`2025-10-06` official BSA statutory currency is `NOT_VERIFIED` (`ACCESS_BLOCKED`), `0 / 172` BSA entries and `0 / 184` chunks have qualified human legal approval, `BSA-DISC-001` remains `OPEN_PENDING_AUTHORITATIVE_OR_LEGAL_EVIDENCE`, `0 / 10` evaluation queries have human annotations, live evaluation is `NOT_MEASURED`, and SQL migrations remain `NOT_DEPLOYED`.
 
----
+## B. Technical Implementation Status — `VERIFIED` / `APPROVED`
+- **FastAPI Backend & Agentic RAG Pipeline (`backend/app.py`, `src/retriever.py`, `src/query_planner/`, `src/evidence_critic/`, `src/generator.py`, `src/auditor_gate/`):** `VERIFIED`
+- **Query Intent Separation (`pure_judicial` / `pure_statutory` / `mixed` + explicit `65B`):** `VERIFIED`
+- **Fail-Closed BSA Governance & Workspace (`bsa_review.py`, `bsa_workspace.py`, `prioritize_entries_by_citation_frequency`):** `VERIFIED`
+- **Independent Mapping Approval Register (`mapping_approval.py`, `MAPPING_APPROVAL_REGISTER.json`):** `VERIFIED`
+- **External Intake & SQL Dry-Run Validators (`validate_bsa_intake.py`, `check_bsa_migration.py`):** `VERIFIED`
+- **Frontend Provenance & Coverage States (`/search`, `/analysis`, `CaseReferenceCard.tsx`, `CoverageStateBanner.tsx`):** `VERIFIED`
 
-## 3. Partially Completed Work
+## C. Official Source Authentication Status
+- **`backend/data/raw/bsa/intake_phase_4_3/a2023-47.pdf` (`54` pages, `642,831` bytes):** `VERIFIED` local `2025-10-06` India Code PDF (SHA-256 `554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5`), byte-for-byte identical to `backend/data/raw/bsa/a2023-47.pdf`; `validate_bsa_intake.py` exited `0` (`PASS`). Post-`2025-10-06` currency remains `NOT_VERIFIED`.
+- **`backend/data/raw/bsa/icoming/BSA_2023_Original_Gazette.pdf` (`47` pages, `31ee68ea...`):** Matched byte-for-byte against `meglaw.gov.in` Original 2023 Gazette mirror (`PARTIALLY_VERIFIED`; central portal confirmation pending).
+- **`icoming/BSA_Commencement_Notification_SO849E.pdf` (`2` pages, `fde9e972...`) & `icoming/THE BHARATIYA SAKSHYA ADHINIYAM, 2023.pdf` (`47` pages, `100c6173...`):** `NOT_VERIFIED` (missing download manifests).
 
-| Feature / Subsystem | Status | Evidence & Remaining Work |
-| :--- | :--- | :--- |
-| Statutory Resolver (`mappings.v1.json`) | `PARTIALLY_IMPLEMENTED` | Resolver engine & `MappingTableFile` schema are `COMPLETE_AND_VERIFIED` (`test_statutory_resolver.py`), but `backend/src/statutory_resolver/data/mappings.v1.json` intentionally contains `0` entries pending legal sign-off. |
-| Official BSA Source Acquisition (`icoming/` & post-`2025-10-06`) | `PARTIALLY_IMPLEMENTED` | Baseline `a2023-47.pdf` (`as_on_2025-10-06`) & `BSA_2023_Original_Gazette.pdf` (`31ee68ea...`) exist; `BSA_Commencement_Notification_SO849E.pdf` (`fde9e972...`) & `THE BHARATIYA SAKSHYA ADHINIYAM, 2023.pdf` (`100c6173...`) are `UNAUTHENTICATED`; post-`2025-10-06` live check is `STATUTORY_CURRENCY_UNVERIFIED`. |
-| Deployment Config (`render.yaml`) | `IMPLEMENTED_BUT_NOT_FULLY_VERIFIED` | `render.yaml` configures `uvicorn backend.app:app`, `/health`, and FastEmbed cache; `ENVIRONMENT=production`, `AUDIT_HMAC_SECRET`, `ALLOWED_ORIGINS`, and `SUPABASE_ANON_KEY` must be configured in Render env settings before strict production startup. |
+## D. Statutory Currency Determination — `NOT_VERIFIED` (`BLOCKED`)
+- Direct automated access to `https://www.indiacode.gov.in/`, `https://www.indiacode.nic.in/handle/123456789/21494`, `https://egazette.gov.in/`, and `https://www.mha.gov.in/` failed with `ConnectError: [Errno 11001] getaddrinfo failed` (sandbox DNS isolation) and `DevToolsActivePort` missing. Post-`2025-10-06` statutory currency is **`NOT_VERIFIED`**.
 
----
+## E. Verification Results for 172 Entries & 184 Chunks — `PENDING_HUMAN_REVIEW`
+- **Disk Inventory (`VERIFIED`):** `172` unique entries (`171` eligible for preliminary review across `4` batches in `preliminary_review_batches.json`; `1` blocked `BSA_CL_143`), `184` unique chunks (`184/184` page anchors, `184/184` 64-hex hashes).
+- **Legal Approval Status:** `0 / 172` entries and `0 / 184` chunks approved (`PENDING_HUMAN_REVIEW`, `reviewer_sign_off=False`).
 
-## 4. Incomplete / Blocked Work
+## F. `BSA-DISC-001` (Section 143(2)) Adjudication Result — `BLOCKED`
+- **Status:** `OPEN_PENDING_AUTHORITATIVE_OR_LEGAL_EVIDENCE` (`resolved: false`).
+- **Evidence:** `a2023-47.pdf` Page `46` (`"...examination -in-\nchief."`) vs. `sec_143__part_0` (`"...examination-in-chief."`) vs. `BSA_2023_Original_Gazette.pdf` Page `40` (`"his examination-in-chief."`). Awaiting qualified Indian legal reviewer adjudication via `adjudicate_section_143_discrepancy()`.
 
-| Feature / Subsystem | Status | Reason |
-| :--- | :--- | :--- |
-| Qualified Human Legal Review (`172` entries / `184` chunks) | `BLOCKED_BY_EXTERNAL_DEPENDENCY` | `0 / 172` entries and `0 / 184` chunks signed off (`pending_review`). |
-| `BSA-DISC-001` (Section 143(2)) Adjudication | `BLOCKED_BY_EXTERNAL_DEPENDENCY` | Remains `OPEN_PENDING_AUTHORITATIVE_OR_LEGAL_EVIDENCE` (`resolved: false`). |
-| Live BSA DB Deployment (`statutory_corpus_chunks`) & Verified Ingestion | `NOT_IMPLEMENTED` (Live) / `BLOCKED_BY_EXTERNAL_DEPENDENCY` | `backend/sql/bsa_corpus_proposed.sql` is `NOT_DEPLOYED`; `retriever.py` queries `bail_judgment_chunks` only. |
+## G. Mapping Approval Status — `PENDING_HUMAN_REVIEW`
+- `backend/src/statutory_resolver/data/mappings.v1.json` remains protected with `0` entries; `backend/data/processed/bsa_offline/MAPPING_APPROVAL_REGISTER.json` has `approval_count: 0`, `mappings: []`. Fail-closed mapping safeguards remain active.
 
----
+## H. Security Audit Findings & Retest Results — `VERIFIED`
+- **Retested Adversarial SQL Validator Probes (`check_bsa_migration.py`):**
+  - `perform_in_check`: **`FAIL`** (rejected)
+  - `raise_in_check`: **`FAIL`** (rejected)
+  - `named_dollar`: **`FAIL`** (rejected)
+  - `quoted_literal_safe`: **`PASS`** (accepted)
+- **Runtime & API Controls (`VERIFIED`):** Pure-ASGI rate limiting + `TRUSTED_PROXY_IPS`, request body size limit (`413`), `sanitize_trace()`, `<retrieved_judgment>` delimiter isolation & attribute escaping, planner/retriever metadata allowlist (`FilterValidationError` -> HTTP `400`), strict Boolean `reviewer_sign_off is True`, and unresolved discrepancy blocking.
+- **Residual Limitations:** `InMemoryRateLimiter` is per-worker-process (multi-worker production requires a shared store such as Redis); prompt-layer delimiter escaping is defense-in-depth backed by deterministic `finalize_response()` citation auditing.
 
-## 5. External Dependencies (By Responsible Role)
-- **Authoritative Source Owner (Networked Browser):** Download post-`2025-10-06` India Code consolidated BSA PDF, search eGazette for post-`2025-10-06` amendments/corrigenda, and record provenance URLs/manifests for `icoming/` PDFs.
-- **Qualified Indian Legal Reviewers:** Review all `172` entries / `184` chunks via `bsa_workspace.py`, adjudicate `BSA-DISC-001` via `adjudicate_section_143_discrepancy()`, and approve statutory mappings for `mappings.v1.json`.
-- **Database Administrator / Operator:** Authorize and execute `backend/sql/bsa_corpus_proposed.sql` in staging/prod after legal sign-offs, then run verified-only ingestion (`bsa_ingest.py`).
-- **Security / Infrastructure Owner:** Configure `ENVIRONMENT`, `AUDIT_HMAC_SECRET` (`>= 32` chars), `ALLOWED_ORIGINS`, and `SUPABASE_ANON_KEY` in Render/production environment.
-- **Project Owner:** Issue final production release authorization once all gates pass.
+## I. Human Evaluation Annotations & Actual Performance Metrics — `NOT_MEASURED`
+- **`backend/eval/eval_queries.v2.jsonl`:** `10 / 10` queries remain `PENDING_HUMAN_ANNOTATION` (`expected_case_ids = []`, `expected_citations = []`).
+- **Live Metrics (Retrieval Recall, Citation Recall, Abstention Precision, Live `p50`/`p95`/`p99` Latency, Unsupported Statutory Answer Rate, Failure Cases):** **`NOT_MEASURED`** (blocked on human annotations and sandbox DNS isolation; synthetic/mock results are not substituted).
 
----
+## J. Database Migration & Deployment Status — `NOT_DEPLOYED`
+- **Proposed Migrations:** `backend/sql/bsa_corpus_proposed.sql` (base DDL) followed by `backend/sql/bsa_corpus_proposed_phase3.sql` (idempotent `pg_constraint`-guarded constraints for `verification_status`, Boolean `reviewer_sign_off` + provenance, 64-hex `source_doc_hash`, and page/source anchors).
+- **Dry-Run Validator (`check_bsa_migration.py --dry-run`):** Exited `0` -> `DEPLOYMENT_STATUS: NOT_DEPLOYED`, `OVERALL_STATUS: PASS`, `live_database_execution: NOT_VERIFIED`.
+- **DBA Checklist:** (1) Confirm all `172` entries / `184` chunks `human_verified` & `BSA-DISC-001` resolved, (2) take DB backup, (3) apply `bsa_corpus_proposed.sql` then `bsa_corpus_proposed_phase3.sql`, (4) run verified-only `bsa_ingest.py`, (5) verify post-deploy row counts & constraint checks.
 
-## 6. Completion Percentage Breakdown (Transparent Calculation)
+## K. Full Test and Build Results — `VERIFIED`
+- **Full Backend Pytest Suite (`Set-Location backend; ..\.venv\Scripts\pytest.exe -q`):** **`210 passed in 19.73s`** (`0` failed, `0` skipped, exit code `0`).
+- **Frontend Production Build (`npm --prefix frontend run build`):** Exited `0` (`15/15` static pages generated, `2/2` exported, Next.js `15.5.29`).
+- **BSA Intake Validator (`validate_bsa_intake.py`):** Exited `0` (`status: "PASS"`, `pdf_count: 1`).
+- **Migration Dry-Run (`check_bsa_migration.py --dry-run`):** Exited `0` (`OVERALL_STATUS: PASS`, `DEPLOYMENT_STATUS: NOT_DEPLOYED`).
+- **Git Diff Check (`git diff --check`):** Exited `0`.
+- **Release Synchronization (`check_release_sync.py --junitxml ...`):** Exited `0` (`RELEASE_SYNC_OK: all 6 protected hashes and documented test counts match.`).
 
-| Category | Completion | Calculation / Denominator & Evidence |
-| :--- | ---: | :--- |
-| 1. Core technical implementation | **100%** | `6 / 6` backend/pipeline/governance subsystems implemented and inspected on disk |
-| 2. Backend functionality | **100%** (offline) | `161 / 161` backend pytest tests passing (`0` failed, `0` skipped); live Supabase/Gemini `NOT_TESTED` offline |
-| 3. Frontend functionality | **100%** (typecheck) | `npx tsc --noEmit` exited `0` across `14` pages + components; live browser E2E `NOT_TESTED` in this audit |
-| 4. Security and reliability | **100%** (static/unit) | All auth, HMAC/CORS, sanitization, and fail-closed BSA gate tests pass; live TLS/Render headers `NOT_TESTED` |
-| 5. Testing and verification | **100%** (automated suite) | `161 / 161` pytest + `frontend` `tsc --noEmit` pass; live DB migration tests `NOT_RUN` (`0%`) |
-| 6. BSA statutory integration | **50%** | `3 / 6` milestones complete (offline extraction, fail-closed runtime gates, governance workspace); `0 / 3` complete for post-`2025-10-06` source auth, `mappings.v1.json`, & live DB retrieval |
-| 7. External legal & statutory approval | **0%** | `0 / 172` entries reviewed, `0 / 184` chunks signed off, `0 / 1` `BSA-DISC-001` resolved, `0` post-`2025-10-06` currency confirmations |
-| 8. Database & deployment readiness | **50%** | `1 / 2` milestones (`bsa_corpus_proposed.sql` DDL + `render.yaml` ready; `0 / 1` live `statutory_corpus_chunks` deployment executed) |
-| 9. Overall project readiness (BSA Production) | **0% of release gates** | `0 / 5` mandatory external release gates satisfied (`NOT_PRODUCTION_READY`) |
+## L. Protected-File Integrity Results — `VERIFIED` (All `MATCH`, Unchanged)
+- `backend/src/bsa_review.py`: `C243409F719A38BA39F00A0A11E49D750CB48364F7A00A0152A1BB8FFF3F98A3`
+- `backend/data/raw/bsa/a2023-47.pdf`: `554B2B4AE3D9F09BF31E6E1BA2B2CB8A4E7F4F5FFD6F3156736752CBBCE116D5`
+- `backend/data/processed/bsa_offline/bsa_2023_act47__as_on_2025-10-06.chunks.jsonl`: `81400BA0EB929700B8D85A0397ECB3F39926C5A53B9DCBBC384291A9744CD0A9`
+- `backend/src/statutory_resolver/data/mappings.v1.json`: `1FB13E4C24C047C81C51D2FA62CACF7B201127DE7679916FE33ABA1C3B5146D9`
+- `backend/data/processed/bsa_offline/BSA_PHASE_3C_5_REVIEW_WORKSPACE.json`: `8F7DB018C99E71E2FBB116AE53479FC042C7E74E85ED975458C21F8B4E14715F`
+- `backend/data/processed/bsa_offline/BSA_DISCREPANCY_REGISTER.json`: `4E9B58C853839731FD210D9637A0780E70E762D36B3FAC152CC037505E756DF3`
+- `backend/sql/bsa_corpus_proposed.sql`: `580CDB43800A8F450841056E41D43EF5C6131BB3D1F1C3B051E30032C434D5C4`
 
----
+## M. Outstanding External Human Actions
+1. Acquire and authenticate the post-`2025-10-06` India Code consolidated BSA PDF, eGazette amendment/corrigendum check, and MHA notifications in a networked browser (`intake_phase_4_3/` + `.manifest.json`), plus manifests for the `2` unverified `icoming/` PDFs.
+2. Have qualified Indian legal reviewers adjudicate `BSA-DISC-001` and complete review + `reviewer_sign_off=True` for all `172` entries / `184` chunks (`bsa_workspace.py`).
+3. Approve any cross-statute mappings in `MAPPING_APPROVAL_REGISTER.json` (if enabled).
+4. Have qualified legal annotators complete `eval_queries.v2.jsonl` (`10` queries) via `annotation_workflow.py` and run `run_ablation.py --live` in a networked environment.
+5. Authorize DBA deployment of `bsa_corpus_proposed.sql` + `bsa_corpus_proposed_phase3.sql`, run verified-only `bsa_ingest.py`, configure production secrets, and issue final release sign-off.
 
-## 7. Exact Remaining Work (In Priority Order)
-**External Human / Organizational Tasks (No Code Changes Needed Today):**
-1. Download post-`2025-10-06` India Code consolidated BSA PDF, check eGazette for amendments/corrigenda, and add provenance URLs/manifests for the `icoming/` PDFs.
-2. Have a qualified Indian legal reviewer adjudicate `BSA-DISC-001` via `adjudicate_section_143_discrepancy()`.
-3. Have qualified Indian legal reviewers complete review and sign-off (`human_verified`, `reviewer_sign_off=True`) for all `172` entries / `184` chunks in `bsa_workspace.py`.
-4. Obtain legal approval for `mappings.v1.json` entries (if cross-statute mapping is enabled in production).
-5. Configure production env vars (`ENVIRONMENT=production`, `AUDIT_HMAC_SECRET`, `ALLOWED_ORIGINS`, `SUPABASE_ANON_KEY`) and authorize/execute `bsa_corpus_proposed.sql` + verified-only ingestion (`bsa_ingest.py`).
-**Post-Deployment Coding / Verification Task (Only After Step 5):**
-6. Wire verified-only `statutory_corpus_chunks` query path in `backend/src/retriever.py` (if BSA corpus retrieval is enabled in production) and run full integration/regression tests against staging.
+## N. Final Production-Readiness Decision
+- **`PRODUCTION_NOT_READY`** (`TECHNICAL_FREEZE_APPROVED`, `LEGAL_REVIEW_PENDING`, `MIGRATION_NOT_DEPLOYED`)
 
----
-
-## 8. Production Readiness Decision
-**`TECHNICALLY_COMPLETED_WITH_EXTERNAL_DEPENDENCIES`** (`PRODUCTION_READY = NO`)  
-All engineering, security, and fail-closed runtime gates are complete and tested (`161/161`), but mandatory external legal approvals, post-`2025-10-06` statutory currency verification, `BSA-DISC-001` adjudication, and database deployment authorization remain unsatisfied.
-
----
-
-## 9. Final Answers
-1. **Is the project technically complete?** **Yes** for the core judicial bail-order pipeline, fail-closed BSA runtime gates, offline corpus extraction, and human-review governance tooling (`161/161` pytest, `tsc --noEmit` exit `0`).
-2. **Is the entire project complete?** **No** — external legal review (`0/172`), `BSA-DISC-001`, post-`2025-10-06` currency verification, `mappings.v1.json`, and `statutory_corpus_chunks` deployment remain open.
-3. **Does the application currently work?** **Yes** in offline/mocked backend tests (`161/161`) and TypeScript typechecking (`0` errors); live Supabase/Gemini endpoints were not probed in this offline audit.
-4. **Which features can actually be used?** Judicial bail judgment retrieval and analysis (`/api/retrieve`, `/api/analyze` against `bail_judgment_chunks`), authentication proxy, and offline BSA review workspace (`bsa_workspace.py`). Unverified BSA statutory passages are safely blocked.
-5. **What is preventing production deployment?** Unverified post-`2025-10-06` BSA currency, `0/172` human legal sign-offs, open `BSA-DISC-001`, `0` approved mappings in `mappings.v1.json`, and un-deployed `statutory_corpus_chunks`.
-6. **How much work remains?** `0` immediate coding tasks; `5` external legal/source/operator gates + post-authorization DB deployment & verification.
-7. **Should development continue, or should the project wait for external approvals?** **Wait for external approvals** (source verification, legal review, `BSA-DISC-001` adjudication, and DB authorization).
-8. **What is the single next action?** On a networked workstation, acquire and provenance-verify the latest India Code consolidated BSA PDF, eGazette post-`2025-10-06` search results, and `icoming/` PDF provenance records.
-
----
-
-## 10. Final Conclusion
-VerdictReason is engineered cleanly and fails closed by design: unverified BSA statutory data cannot leak into production responses. Completing the project now depends strictly on external statutory-source verification, qualified Indian legal review, and operator-authorized database deployment—not additional software development.
+## O. Evidence References and Report Locations
+- `docs/VERDICTREASON_EXTERNAL_COMPLETION_HANDOFF.md`
+- `docs/VERDICTREASON_PHASE_6_SOURCE_AUTHENTICATION_REPORT.md`
+- `docs/VERDICTREASON_PHASE_5_COMPLETION_REPORT.md`
+- `docs/VERDICTREASON_FINAL_SQL_VALIDATOR_REMEDIATION_REPORT.md`
+- `docs/VERDICTREASON_FINAL_PHASE_3_1_INDEPENDENT_AUDIT.md`
+- `docs/VERDICTREASON_PHASE_4_5_COMPLETION_REPORT.md`
+- `backend/data/processed/bsa_phase4/preliminary_review_batches.json`
+- `backend/data/processed/bsa_phase4/entry_chunk_evidence_audit.json`
+- `backend/data/raw/bsa/intake_phase_4_3/a2023-47.pdf.manifest.json`
 
 ---
 
-## M. Final Full-Stack Verification & External Blocker Closure Update (`2026-12-20T18:47:24+05:30`)
+## P. Final Consolidated Verification & Multi-Axis Readiness Update (`2026-12-21`)
 
-**Final Verdict:** **`TECHNICALLY_COMPLETED_WITH_EXTERNAL_DEPENDENCIES`** (`PRODUCTION_READY = NO`)
+- **Technical:** `TECHNICAL_VERIFICATION_PASSED` (`210 passed in 19.73s`, `npm --prefix frontend run build` exit `0` with `15/15` static pages, adversarial SQL probes `FAIL`/`FAIL`/`FAIL`/`PASS`, `check_bsa_migration.py --dry-run` `PASS`, `validate_bsa_intake.py` `PASS`, `check_release_sync.py` `RELEASE_SYNC_OK`, `git diff --check` exit `0`, `0` secret-pattern hits, and `7/7` protected SHA-256 hashes verified).
+- **Legal/Statutory:** `LEGAL_REVIEW_PENDING` (`ACCESS_BLOCKED` for post-`2025-10-06` live portals; `0/172` entries signed off; `BSA-DISC-001` `AWAITING_LEGAL_REVIEW`; `0` approved mappings).
+- **Evaluation:** `EVALUATION_PENDING` (`0/10` `eval_queries.v2.jsonl` human annotations; live metrics `NOT_MEASURED`).
+- **Deployment:** `DEPLOYMENT_PENDING` (`DRY_RUN_PASSED`, `NOT_DEPLOYED`, `AWAITING_DBA_REVIEW`).
+- **Overall:** `PRODUCTION_NOT_READY`.
 
-### Newly Executed Technical Verification
-- **Frontend Production Build (`Set-Location frontend; npm run build`):** Exited `0` (`55s`; Next.js `15.5.29` compiled in `10.3s`, linting & typecheck passed, `15/15` static pages generated, `2/2` exported).
-- **Backend Test Suite (`Set-Location backend; ..\.venv\Scripts\pytest.exe -q`):** Exited `0` (`15.31s`; **`161 passed`, `0` failed, `0` skipped, `0` not run**).
-- **Protected Hashes & Git Integrity:** All `6` protected SHA-256 hashes unchanged; `11` pre-existing modified tracked files preserved; `git diff --check` exited `0`.
+### Final Multi-Axis Status Categories (`2026-12-21`)
+- `TECHNICAL_VERIFICATION_PASSED`
+- `SECURITY_VERIFICATION_PASSED`
+- `LEGAL_REVIEW_PENDING`
+- `EVALUATION_PENDING`
+- `DEPLOYMENT_PENDING`
+- `PRODUCTION_NOT_READY`
 
-### Six-Stage External Action Tracker
+---
 
-| Stage | Current Status | Completed Actions | Remaining Actions & Responsible Party | Closing Evidence Required |
-| :--- | :--- | :--- | :--- | :--- |
-| 1. Statutory source verification | `STATUTORY_CURRENCY_UNVERIFIED` | Local `2025-10-06` baseline & `BSA_2023_Original_Gazette.pdf` (`PARTIALLY_VERIFIED`) inspected | **Source Verification Owner:** Acquire post-`2025-10-06` India Code PDF, check eGazette, add `icoming/` provenance | Authenticated official PDFs + SHA-256 + currency sign-off |
-| 2. Qualified legal review | `PENDING_EXTERNAL_HUMAN_REVIEW` | `172` entries / `184` chunks packaged in `BSA_FINAL_LEGAL_REVIEW_REGISTER.csv` & `bsa_workspace.py` | **Qualified Indian Legal Reviewers:** Review & sign off all `172` entries (`184` chunks) | `172/172` `human_verified` with `reviewer_sign_off=True` & evidence |
-| 3. Discrepancy adjudication | `OPEN_PENDING_AUTHORITATIVE_OR_LEGAL_EVIDENCE` | Gazette Page 40 vs `sec_143__part_0` extract prepared | **Qualified Indian Legal Reviewer:** Adjudicate `BSA-DISC-001` via `adjudicate_section_143_discrepancy()` | `DiscrepancyRecord` (`status="resolved"`, `resolved=True`) |
-| 4. Resolver mapping approval | `PENDING_SCOPE_AND_LEGAL_APPROVAL` | Resolver verified safe with `0` entries in `mappings.v1.json` | **Legal Reviewer & Technical Owner:** Approve scope or sign off mappings | Legally approved `mappings.v1.json` entries (if enabled) |
-| 5. Database deployment | `NOT_DEPLOYED` | `bsa_corpus_proposed.sql` DDL & offline ingestion verified | **Authorized DBA / Operator:** Deploy schema & run verified-only `bsa_ingest.py` | Deployment auth + migration log + post-deploy tests |
-| 6. Production approval | `NOT_GRANTED` | Technical/security/build/test gates verified (`161/161` pytest, `npm run build` exit `0`) | **Project Owner / Legal / Security / DBA:** Grant final release sign-off | Signed release approval checklist |
+## Q. Judicial Bail Research & BSA Statutory Separation Verification (`2026-12-21`)
+
+- **Judicial Bail-Judgment Research:** `JUDICIAL_RESEARCH_TECHNICALLY_VERIFIED` (works independently of BSA statutory approval via `judicial_decision` retrieval/critic path; verified in `backend/tests/test_query_modes_and_separation.py`, `docs/VERDICTREASON_JUDICIAL_RESEARCH_VERIFICATION_REPORT.md`).
+- **BSA Statutory Retrieval:** `BSA_FAIL_CLOSED_VERIFIED` (unverified BSA passages, missing `reviewer_sign_off=True`, and unresolved discrepancies such as `BSA-DISC-001` are strictly filtered and fail closed; `docs/VERDICTREASON_BSA_FAIL_CLOSED_VERIFICATION_REPORT.md`).
+- **Mixed Query Handling:** `MIXED_QUERY_HANDLING_VERIFIED` (`pure_judicial`, `pure_statutory`, and `mixed_judicial_and_statutory` modes verified; mixed queries return verified judicial authority while abstaining on unverified statutory aspects; `docs/VERDICTREASON_THREE_QUERY_MODES_TEST_REPORT.md`).
+- **Live Integration:** `LIVE_SUPABASE_VERIFIED` (`bail_judgment_chunks`: `256` rows, `806.6 ms`; `bsa_statutory_chunks` absent with `PGRST205`), `LIVE_GEMINI_VERIFIED` (`gemini-2.5-flash`, `1088.4 ms`), `LIVE_HTTP_VERIFIED` (`POST http://127.0.0.1:8000/api/retrieve` `200`, `8` results, `1849.3 ms`; `POST http://127.0.0.1:8000/api/analyze` Mode A `200`/`ok`, Mode B `200`/`abstained`, Mode C `200`/`ok`).
+- **Frontend Live Browser E2E:** `BROWSER_E2E_VERIFIED` and `AUTHENTICATION_VERIFIED` via Playwright MCP on `http://localhost:3000` + `http://127.0.0.1:8000` (homepage `/`, `/resources`, auth gate `"Sign In Required"`, `401`/`200` login, Mode A `JUDICIAL_RESULTS_AVAILABLE`, Mode B `STATUTORY_EVIDENCE_BLOCKED / STATUTORY_VERIFICATION_PENDING`, Mode C `MIXED_RESPONSE_PARTIAL` + `STATUTORY_EVIDENCE_BLOCKED`, inline `chunk_id` provenance drawer `0151__chunk_0`, `/case?ref=0151-5e4f5v`, `/history`; `npm --prefix frontend run build` `PASSED` with `15/15` static pages).
+- **Overall Release:** `LEGAL_REVIEW_PENDING`, `DEPLOYMENT_APPROVAL_PENDING`, `PRODUCTION_NOT_READY`.

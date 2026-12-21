@@ -1,0 +1,173 @@
+entry_id,section_or_schedule,section_title,chunk_ids,source_document,source_page,text_comparison,discrepancy_id,reviewer_status,reviewer_name,reviewer_qualification,review_date,evidence_reference,final_decision,reviewer_sign_off
+BSA_CL_1,1,"Short title, application and commencement",bsa_2023_act47__as_on_2025-10-06__sec_1__part_0,BSA-SRC-001,10,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_2,2,Definitions,bsa_2023_act47__as_on_2025-10-06__sec_2__part_0;bsa_2023_act47__as_on_2025-10-06__sec_2__part_1,BSA-SRC-001,10-12,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_3,3,Evidence may be given of facts in issue and relevant facts,bsa_2023_act47__as_on_2025-10-06__sec_3__part_0,BSA-SRC-001,12,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_4,4,Relevancy of facts forming part of same transaction,bsa_2023_act47__as_on_2025-10-06__sec_4__part_0,BSA-SRC-001,12,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_5,5,"Facts which are occasion, cause or effect of facts in issue or relevant facts",bsa_2023_act47__as_on_2025-10-06__sec_5__part_0,BSA-SRC-001,12-13,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_6,6,"Motive, preparation and previous or subsequent conduct",bsa_2023_act47__as_on_2025-10-06__sec_6__part_0;bsa_2023_act47__as_on_2025-10-06__sec_6__part_1,BSA-SRC-001,13-14,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_7,7,Facts necessary to explain or introduce fact in issue or relevant facts,bsa_2023_act47__as_on_2025-10-06__sec_7__part_0,BSA-SRC-001,14,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_8,8,Things said or done by conspirator in reference to common design,bsa_2023_act47__as_on_2025-10-06__sec_8__part_0,BSA-SRC-001,14-15,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_9,9,When facts not otherwise relevant become relevant,bsa_2023_act47__as_on_2025-10-06__sec_9__part_0,BSA-SRC-001,15,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_10,10,Facts tending to enable Court to determine amount are relevant in suits for damages,bsa_2023_act47__as_on_2025-10-06__sec_10__part_0,BSA-SRC-001,15,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_11,11,Facts relevant when right or custom is in question,bsa_2023_act47__as_on_2025-10-06__sec_11__part_0,BSA-SRC-001,15,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_12,12,"Facts showing existence of state of mind, or of body or bodily feeling",bsa_2023_act47__as_on_2025-10-06__sec_12__part_0,BSA-SRC-001,15-17,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_13,13,Facts bearing on question whether act was accidental or intentional,bsa_2023_act47__as_on_2025-10-06__sec_13__part_0,BSA-SRC-001,17,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_14,14,Existence of course of business when relevant,bsa_2023_act47__as_on_2025-10-06__sec_14__part_0,BSA-SRC-001,17,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_15,15,Admission defined,bsa_2023_act47__as_on_2025-10-06__sec_15__part_0,BSA-SRC-001,17,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_16,16,Admission by party to proceeding or his agent,bsa_2023_act47__as_on_2025-10-06__sec_16__part_0,BSA-SRC-001,18,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_17,17,Admissions by persons whose position must be proved as against party to suit,bsa_2023_act47__as_on_2025-10-06__sec_17__part_0,BSA-SRC-001,18,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_18,18,Admissions by persons expressly referred to by party to suit,bsa_2023_act47__as_on_2025-10-06__sec_18__part_0,BSA-SRC-001,18,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_19,19,"Proof of admissions against persons making them, and by or on their behalf",bsa_2023_act47__as_on_2025-10-06__sec_19__part_0;bsa_2023_act47__as_on_2025-10-06__sec_19__part_1,BSA-SRC-001,18-19,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_20,20,When oral admissions as to contents of documents are relevant,bsa_2023_act47__as_on_2025-10-06__sec_20__part_0,BSA-SRC-001,19,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_21,21,Admissions in civil cases when relevant,bsa_2023_act47__as_on_2025-10-06__sec_21__part_0,BSA-SRC-001,19,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_22,22,"Confession caused by inducement, threat, coercion or promise, when irrelevant in criminal proceeding",bsa_2023_act47__as_on_2025-10-06__sec_22__part_0,BSA-SRC-001,19,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_23,23,Confession to police officer,bsa_2023_act47__as_on_2025-10-06__sec_23__part_0,BSA-SRC-001,19,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_24,24,Consideration of proved confession affecting person making it and others jointly under trial for same offence,bsa_2023_act47__as_on_2025-10-06__sec_24__part_0,BSA-SRC-001,20,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_25,25,"Admissions not conclusive proof, but may estop",bsa_2023_act47__as_on_2025-10-06__sec_25__part_0,BSA-SRC-001,20,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_26,26,"Cases in which statement of relevant fact by person who is dead or cannot be found, etc., is relevant",bsa_2023_act47__as_on_2025-10-06__sec_26__part_0,BSA-SRC-001,20-21,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_27,27,"Relevancy of certain evidence for proving, in subsequent proceeding, truth of facts therein stated",bsa_2023_act47__as_on_2025-10-06__sec_27__part_0,BSA-SRC-001,21-22,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_28,28,Entries in books of account when relevant,bsa_2023_act47__as_on_2025-10-06__sec_28__part_0,BSA-SRC-001,22,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_29,29,Relevancy of entry in public record or an electronic record made in performance of duty,bsa_2023_act47__as_on_2025-10-06__sec_29__part_0,BSA-SRC-001,22,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_30,30,"Relevancy of statements in maps, charts and plans",bsa_2023_act47__as_on_2025-10-06__sec_30__part_0,BSA-SRC-001,22,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_31,31,Relevancy of statement as to fact of public nature contained in certain Acts or notifications,bsa_2023_act47__as_on_2025-10-06__sec_31__part_0,BSA-SRC-001,22,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_32,32,Relevancy of statements as to any law contained in law books including electronic or digital form,bsa_2023_act47__as_on_2025-10-06__sec_32__part_0,BSA-SRC-001,22,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_33,33,"What evidence to be given when statement forms part of a conversation, document, electronic record, book or series of letters or papers",bsa_2023_act47__as_on_2025-10-06__sec_33__part_0,BSA-SRC-001,22-23,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_34,34,Previous judgments relevant to bar a second suit or trial,bsa_2023_act47__as_on_2025-10-06__sec_34__part_0,BSA-SRC-001,23,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_35,35,"Relevancy of certain judgments in probate, etc., jurisdiction",bsa_2023_act47__as_on_2025-10-06__sec_35__part_0,BSA-SRC-001,23,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_36,36,"Relevancy and effect of judgments, orders or decrees, other than those mentioned in section 35",bsa_2023_act47__as_on_2025-10-06__sec_36__part_0,BSA-SRC-001,23,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_37,37,"Judgments, etc., other than those mentioned in sections 34, 35 and 36 when relevant",bsa_2023_act47__as_on_2025-10-06__sec_37__part_0,BSA-SRC-001,23-24,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_38,38,"Fraud or collusion in obtaining judgment, or incompetency of Court, may be proved",bsa_2023_act47__as_on_2025-10-06__sec_38__part_0,BSA-SRC-001,24,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_39,39,Opinions of experts,bsa_2023_act47__as_on_2025-10-06__sec_39__part_0;bsa_2023_act47__as_on_2025-10-06__sec_39__part_1,BSA-SRC-001,24,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_40,40,Facts bearing upon opinions of experts,bsa_2023_act47__as_on_2025-10-06__sec_40__part_0,BSA-SRC-001,24,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_41,41,"Opinion as to handwriting and signature, when relevant",bsa_2023_act47__as_on_2025-10-06__sec_41__part_0,BSA-SRC-001,24-25,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_42,42,"Opinion as to existence of general custom or right, when relevant",bsa_2023_act47__as_on_2025-10-06__sec_42__part_0,BSA-SRC-001,25,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_43,43,"Opinion as to usages, tenets, etc., when relevant",bsa_2023_act47__as_on_2025-10-06__sec_43__part_0,BSA-SRC-001,25,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_44,44,"Opinion on relationship, when relevant",bsa_2023_act47__as_on_2025-10-06__sec_44__part_0,BSA-SRC-001,25,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_45,45,"Grounds of opinion, when relevant",bsa_2023_act47__as_on_2025-10-06__sec_45__part_0,BSA-SRC-001,25-26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_46,46,"In civil cases character to prove conduct imputed, irrelevant",bsa_2023_act47__as_on_2025-10-06__sec_46__part_0,BSA-SRC-001,26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_47,47,In criminal cases previous good character relevant,bsa_2023_act47__as_on_2025-10-06__sec_47__part_0,BSA-SRC-001,26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_48,48,Evidence of character or previous sexual experience not relevant in certain cases,bsa_2023_act47__as_on_2025-10-06__sec_48__part_0,BSA-SRC-001,26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_49,49,"Previous bad character not relevant, except in reply",bsa_2023_act47__as_on_2025-10-06__sec_49__part_0,BSA-SRC-001,26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_50,50,Character as affecting damages,bsa_2023_act47__as_on_2025-10-06__sec_50__part_0,BSA-SRC-001,26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_51,51,Fact judicially noticeable need not be proved,bsa_2023_act47__as_on_2025-10-06__sec_51__part_0,BSA-SRC-001,26,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_52,52,Facts of which Court shall take judicial notice,bsa_2023_act47__as_on_2025-10-06__sec_52__part_0;bsa_2023_act47__as_on_2025-10-06__sec_52__part_1,BSA-SRC-001,26-27,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_53,53,Facts admitted need not be proved,bsa_2023_act47__as_on_2025-10-06__sec_53__part_0,BSA-SRC-001,27,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_54,54,Proof of facts by oral evidence,bsa_2023_act47__as_on_2025-10-06__sec_54__part_0,BSA-SRC-001,27,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_55,55,Oral evidence to be direct,bsa_2023_act47__as_on_2025-10-06__sec_55__part_0,BSA-SRC-001,27-28,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_56,56,Proof of contents of documents,bsa_2023_act47__as_on_2025-10-06__sec_56__part_0,BSA-SRC-001,28,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_57,57,Primary evidence,bsa_2023_act47__as_on_2025-10-06__sec_57__part_0,BSA-SRC-001,28,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_58,58,Secondary evidence,bsa_2023_act47__as_on_2025-10-06__sec_58__part_0,BSA-SRC-001,28-29,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_59,59,Proof of documents by primary evidence,bsa_2023_act47__as_on_2025-10-06__sec_59__part_0,BSA-SRC-001,29,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_60,60,Cases in which secondary evidence relating to documents may be given,bsa_2023_act47__as_on_2025-10-06__sec_60__part_0,BSA-SRC-001,29,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_61,61,Electronic or digital record,bsa_2023_act47__as_on_2025-10-06__sec_61__part_0,BSA-SRC-001,29,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_62,62,Special provisions as to evidence relating to electronic record,bsa_2023_act47__as_on_2025-10-06__sec_62__part_0,BSA-SRC-001,29,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_63,63,Admissibility of electronic records,bsa_2023_act47__as_on_2025-10-06__sec_63__part_0;bsa_2023_act47__as_on_2025-10-06__sec_63__part_1;bsa_2023_act47__as_on_2025-10-06__sec_63__part_2;bsa_2023_act47__as_on_2025-10-06__sec_63__part_3;bsa_2023_act47__as_on_2025-10-06__sec_63__part_4,BSA-SRC-001,30-31,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_64,64,Rules as to notice to produce,bsa_2023_act47__as_on_2025-10-06__sec_64__part_0,BSA-SRC-001,31,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_65,65,Proof of signature and handwriting of person alleged to have signed or written document produced,bsa_2023_act47__as_on_2025-10-06__sec_65__part_0,BSA-SRC-001,31,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_66,66,Proof as to electronic signature,bsa_2023_act47__as_on_2025-10-06__sec_66__part_0,BSA-SRC-001,31,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_67,67,Proof of execution of document required by law to be attested,bsa_2023_act47__as_on_2025-10-06__sec_67__part_0,BSA-SRC-001,31,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_68,68,Proof where no attesting witness found,bsa_2023_act47__as_on_2025-10-06__sec_68__part_0,BSA-SRC-001,31,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_69,69,Admission of execution by party to attested document,bsa_2023_act47__as_on_2025-10-06__sec_69__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_70,70,Proof when attesting witness denies execution,bsa_2023_act47__as_on_2025-10-06__sec_70__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_71,71,Proof of document not required by law to be attested,bsa_2023_act47__as_on_2025-10-06__sec_71__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_72,72,"Comparison of signature, writing or seal with others admitted or proved",bsa_2023_act47__as_on_2025-10-06__sec_72__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_73,73,Proof as to verification of digital signature,bsa_2023_act47__as_on_2025-10-06__sec_73__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_74,74,Public and private documents,bsa_2023_act47__as_on_2025-10-06__sec_74__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_75,75,Certified copies of public documents,bsa_2023_act47__as_on_2025-10-06__sec_75__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_76,76,Proof of documents by production of certified copies,bsa_2023_act47__as_on_2025-10-06__sec_76__part_0,BSA-SRC-001,32,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_77,77,Proof of other official documents,bsa_2023_act47__as_on_2025-10-06__sec_77__part_0,BSA-SRC-001,32-33,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_78,78,Presumption as to genuineness of certified copies,bsa_2023_act47__as_on_2025-10-06__sec_78__part_0,BSA-SRC-001,33,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_79,79,"Presumption as to documents produced as record of evidence, etc",bsa_2023_act47__as_on_2025-10-06__sec_79__part_0,BSA-SRC-001,33,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_80,80,"Presumption as to Gazettes, newspapers, and other documents",bsa_2023_act47__as_on_2025-10-06__sec_80__part_0,BSA-SRC-001,33-34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_81,81,Presumption as to Gazettes in electronic or digital record,bsa_2023_act47__as_on_2025-10-06__sec_81__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_82,82,Presumption as to maps or plans made by authority of Government,bsa_2023_act47__as_on_2025-10-06__sec_82__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_83,83,Presumption as to collections of laws and reports of decisions,bsa_2023_act47__as_on_2025-10-06__sec_83__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_84,84,Presumption as to powers -of-attorney,bsa_2023_act47__as_on_2025-10-06__sec_84__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_85,85,Presumption as to electronic agreements,bsa_2023_act47__as_on_2025-10-06__sec_85__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_86,86,Presumption as to electronic records and electronic signatures,bsa_2023_act47__as_on_2025-10-06__sec_86__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_87,87,Presumption as to Electronic Signature Certificates,bsa_2023_act47__as_on_2025-10-06__sec_87__part_0,BSA-SRC-001,34,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_88,88,Presumption as to certified copies of foreign judicial records,bsa_2023_act47__as_on_2025-10-06__sec_88__part_0,BSA-SRC-001,34-35,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_89,89,"Presumption as to books, maps and charts",bsa_2023_act47__as_on_2025-10-06__sec_89__part_0,BSA-SRC-001,35,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_90,90,Presumption as to electronic messages,bsa_2023_act47__as_on_2025-10-06__sec_90__part_0,BSA-SRC-001,35,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_91,91,"Presumption as to due execution, etc., of documents not produced",bsa_2023_act47__as_on_2025-10-06__sec_91__part_0,BSA-SRC-001,35,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_92,92,Presumption as to documents thirty years old,bsa_2023_act47__as_on_2025-10-06__sec_92__part_0,BSA-SRC-001,35,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_93,93,Presumption as to electronic records five years old,bsa_2023_act47__as_on_2025-10-06__sec_93__part_0,BSA-SRC-001,35,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_94,94,"Evidence of terms of contracts, grants and other dispositions of property reduced to form of document",bsa_2023_act47__as_on_2025-10-06__sec_94__part_0,BSA-SRC-001,35-36,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_95,95,Exclusion of evidence of oral agreement,bsa_2023_act47__as_on_2025-10-06__sec_95__part_0,BSA-SRC-001,36-37,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_96,96,Exclusion of evidence to explain or amend ambiguous document,bsa_2023_act47__as_on_2025-10-06__sec_96__part_0,BSA-SRC-001,37,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_97,97,Exclusion of evidence against application of document to existing facts,bsa_2023_act47__as_on_2025-10-06__sec_97__part_0,BSA-SRC-001,37,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_98,98,Evidence as to document unmeaning in reference to existing facts,bsa_2023_act47__as_on_2025-10-06__sec_98__part_0,BSA-SRC-001,37-38,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_99,99,Evidence as to application of language which can apply to one only of several persons,bsa_2023_act47__as_on_2025-10-06__sec_99__part_0,BSA-SRC-001,38,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_100,100,"Evidence as to application of language to one of two sets of facts, to neither of which the whole correctly applies",bsa_2023_act47__as_on_2025-10-06__sec_100__part_0,BSA-SRC-001,38,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_101,101,"Evidence as to meaning of illegible characters, etc",bsa_2023_act47__as_on_2025-10-06__sec_101__part_0,BSA-SRC-001,38,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_102,102,Who may give evidence of agreement varying terms of document,bsa_2023_act47__as_on_2025-10-06__sec_102__part_0,BSA-SRC-001,38,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_103,103,Saving of provisions of Indian Succession Act relating to wills,bsa_2023_act47__as_on_2025-10-06__sec_103__part_0,BSA-SRC-001,38,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_104,104,Burden of proof,bsa_2023_act47__as_on_2025-10-06__sec_104__part_0,BSA-SRC-001,38-39,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_105,105,On whom burden of proof lies,bsa_2023_act47__as_on_2025-10-06__sec_105__part_0,BSA-SRC-001,39,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_106,106,Burden of proof as to particular fact,bsa_2023_act47__as_on_2025-10-06__sec_106__part_0,BSA-SRC-001,39,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_107,107,Burden of proving fact to be proved to make evidence admissible,bsa_2023_act47__as_on_2025-10-06__sec_107__part_0,BSA-SRC-001,39,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_108,108,Burden of proving that case of accused comes within exceptions,bsa_2023_act47__as_on_2025-10-06__sec_108__part_0,BSA-SRC-001,39,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_109,109,Burden of proving fact especially within knowledge,bsa_2023_act47__as_on_2025-10-06__sec_109__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_110,110,Burden of proving death of person known to have been alive within thirty years,bsa_2023_act47__as_on_2025-10-06__sec_110__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_111,111,Burden of proving that person is alive who has not been heard of for seven years,bsa_2023_act47__as_on_2025-10-06__sec_111__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_112,112,"Burden of proof as to relationship in the cases of partners, landlord and tenant, principal and agent",bsa_2023_act47__as_on_2025-10-06__sec_112__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_113,113,Burden of proof as to ownership,bsa_2023_act47__as_on_2025-10-06__sec_113__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_114,114,Proof of good faith in transactions where one party is in relation of active confidence,bsa_2023_act47__as_on_2025-10-06__sec_114__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_115,115,Presumption as to certain offences,bsa_2023_act47__as_on_2025-10-06__sec_115__part_0,BSA-SRC-001,40,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_116,116,"Birth during marriage, conclusive proof of legitimacy",bsa_2023_act47__as_on_2025-10-06__sec_116__part_0,BSA-SRC-001,41,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_117,117,Presumption as to abetment of suicide by a married woman,bsa_2023_act47__as_on_2025-10-06__sec_117__part_0,BSA-SRC-001,41,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_118,118,Presumption as to dowry death,bsa_2023_act47__as_on_2025-10-06__sec_118__part_0,BSA-SRC-001,41,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_119,119,Court may presume existence of certain facts,bsa_2023_act47__as_on_2025-10-06__sec_119__part_0;bsa_2023_act47__as_on_2025-10-06__sec_119__part_1,BSA-SRC-001,41-42,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_120,120,Presumption as to absence of consent in certain prosecution for rape,bsa_2023_act47__as_on_2025-10-06__sec_120__part_0,BSA-SRC-001,42,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_121,121,Estoppel,bsa_2023_act47__as_on_2025-10-06__sec_121__part_0,BSA-SRC-001,42,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_122,122,Estoppel of tenant and of licensee of person in possession,bsa_2023_act47__as_on_2025-10-06__sec_122__part_0,BSA-SRC-001,42,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_123,123,"Estoppel of acceptor of bill of exchange, bailee or licensee",bsa_2023_act47__as_on_2025-10-06__sec_123__part_0,BSA-SRC-001,43,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_124,124,Who may testify,bsa_2023_act47__as_on_2025-10-06__sec_124__part_0,BSA-SRC-001,43,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_125,125,Witness unable to communicate verbally,bsa_2023_act47__as_on_2025-10-06__sec_125__part_0,BSA-SRC-001,43,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_126,126,Competency of husband and wife as witnesses in certain cases,bsa_2023_act47__as_on_2025-10-06__sec_126__part_0,BSA-SRC-001,43,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_127,127,Judges and Magistrates,bsa_2023_act47__as_on_2025-10-06__sec_127__part_0,BSA-SRC-001,43,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_128,128,Communications during marriage,bsa_2023_act47__as_on_2025-10-06__sec_128__part_0,BSA-SRC-001,43,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_129,129,Evidence as to affairs of State,bsa_2023_act47__as_on_2025-10-06__sec_129__part_0,BSA-SRC-001,44,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_130,130,Official communications,bsa_2023_act47__as_on_2025-10-06__sec_130__part_0,BSA-SRC-001,44,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_131,131,Information as to commission of offences,bsa_2023_act47__as_on_2025-10-06__sec_131__part_0,BSA-SRC-001,44,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_132,132,Professional communications,bsa_2023_act47__as_on_2025-10-06__sec_132__part_0;bsa_2023_act47__as_on_2025-10-06__sec_132__part_1,BSA-SRC-001,44,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_133,133,Privilege not waived by volunteering evidence,bsa_2023_act47__as_on_2025-10-06__sec_133__part_0,BSA-SRC-001,44,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_134,134,Confidential communication with legal advisers,bsa_2023_act47__as_on_2025-10-06__sec_134__part_0,BSA-SRC-001,44-45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_135,135,Production of title-deeds of witness not a party,bsa_2023_act47__as_on_2025-10-06__sec_135__part_0,BSA-SRC-001,45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_136,136,"Production of documents or electronic records which another person, having possession, could r efuse to produce",bsa_2023_act47__as_on_2025-10-06__sec_136__part_0,BSA-SRC-001,45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_137,137,Witness not excused from answering on ground that answer will criminate,bsa_2023_act47__as_on_2025-10-06__sec_137__part_0,BSA-SRC-001,45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_138,138,Accomplice,bsa_2023_act47__as_on_2025-10-06__sec_138__part_0,BSA-SRC-001,45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_139,139,Number of witnesses,bsa_2023_act47__as_on_2025-10-06__sec_139__part_0,BSA-SRC-001,45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_140,140,Order of production and examination of witnesses,bsa_2023_act47__as_on_2025-10-06__sec_140__part_0,BSA-SRC-001,45,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_141,141,Judge to decide as to admissibility of evidence,bsa_2023_act47__as_on_2025-10-06__sec_141__part_0;bsa_2023_act47__as_on_2025-10-06__sec_141__part_1,BSA-SRC-001,45-46,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_142,142,Examination of witnesses,bsa_2023_act47__as_on_2025-10-06__sec_142__part_0,BSA-SRC-001,46,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_143,143,Order of examinations,bsa_2023_act47__as_on_2025-10-06__sec_143__part_0,BSA-SRC-001,46,DISCREPANCY,BSA-DISC-001,PENDING,,,,,PENDING,FALSE
+BSA_CL_144,144,Cross-examination of person called to produce a document,bsa_2023_act47__as_on_2025-10-06__sec_144__part_0,BSA-SRC-001,46,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_145,145,Witnesses to character,bsa_2023_act47__as_on_2025-10-06__sec_145__part_0,BSA-SRC-001,46,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_146,146,Leading questions,bsa_2023_act47__as_on_2025-10-06__sec_146__part_0,BSA-SRC-001,46,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_147,147,Evidence as to matters in writing,bsa_2023_act47__as_on_2025-10-06__sec_147__part_0,BSA-SRC-001,46,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_148,148,Cross-examination as to previous statements in writing,bsa_2023_act47__as_on_2025-10-06__sec_148__part_0,BSA-SRC-001,46-47,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_149,149,Questions lawful in cross -examination,bsa_2023_act47__as_on_2025-10-06__sec_149__part_0,BSA-SRC-001,47,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_150,150,When witness to be compelled to answer,bsa_2023_act47__as_on_2025-10-06__sec_150__part_0,BSA-SRC-001,47,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_151,151,Court to decide when question shall be asked and when witness compelled to answer,bsa_2023_act47__as_on_2025-10-06__sec_151__part_0,BSA-SRC-001,47,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_152,152,Question not to be asked without reasonable grounds,bsa_2023_act47__as_on_2025-10-06__sec_152__part_0,BSA-SRC-001,47-48,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_153,153,Procedure of Court in case of question being asked without reasonable grounds,bsa_2023_act47__as_on_2025-10-06__sec_153__part_0,BSA-SRC-001,48,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_154,154,Indecent and scandalous questions,bsa_2023_act47__as_on_2025-10-06__sec_154__part_0,BSA-SRC-001,48,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_155,155,Questions intended to insult or annoy,bsa_2023_act47__as_on_2025-10-06__sec_155__part_0,BSA-SRC-001,48,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_156,156,Exclusion of evidence to contradict answers to questions testing veracity,bsa_2023_act47__as_on_2025-10-06__sec_156__part_0,BSA-SRC-001,48,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_157,157,Question by party to his own witness,bsa_2023_act47__as_on_2025-10-06__sec_157__part_0,BSA-SRC-001,48,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_158,158,Impeaching credit of witness,bsa_2023_act47__as_on_2025-10-06__sec_158__part_0,BSA-SRC-001,48-49,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_159,159,"Questions tending to corroborate evidence of relevant fact, admissible",bsa_2023_act47__as_on_2025-10-06__sec_159__part_0,BSA-SRC-001,49,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_160,160,Former statements of witness may be proved to corroborate later testimony as to same fact,bsa_2023_act47__as_on_2025-10-06__sec_160__part_0,BSA-SRC-001,49,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_161,161,What matters may be proved in connection with proved statement relevant under section 26 or 27,bsa_2023_act47__as_on_2025-10-06__sec_161__part_0,BSA-SRC-001,49,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_162,162,Refreshing memory,bsa_2023_act47__as_on_2025-10-06__sec_162__part_0,BSA-SRC-001,49,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_163,163,Testimony to facts stated in document mentioned in section 162,bsa_2023_act47__as_on_2025-10-06__sec_163__part_0,BSA-SRC-001,50,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_164,164,Right of adverse party as to writing used to refresh memory,bsa_2023_act47__as_on_2025-10-06__sec_164__part_0,BSA-SRC-001,50,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_165,165,Production of documents,bsa_2023_act47__as_on_2025-10-06__sec_165__part_0,BSA-SRC-001,50,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_166,166,"Giving, as evidence, of document called for and produced on notice",bsa_2023_act47__as_on_2025-10-06__sec_166__part_0,BSA-SRC-001,50,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_167,167,"Using, as evidence, of document production of which was refused on notice",bsa_2023_act47__as_on_2025-10-06__sec_167__part_0,BSA-SRC-001,50,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_168,168,Judge’s power to put questions or order production,bsa_2023_act47__as_on_2025-10-06__sec_168__part_0,BSA-SRC-001,50-51,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_169,169,No new trial for improper admission or rejection of evidence,bsa_2023_act47__as_on_2025-10-06__sec_169__part_0,BSA-SRC-001,51,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_170,170,Repeal and savings,bsa_2023_act47__as_on_2025-10-06__sec_170__part_0,BSA-SRC-001,51,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_SCHEDULE_PART_A,SCHEDULE_PART_A,THE SCHEDULE [See section 63(4)(c)] — CERTIFICATE PART A,bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_A__part_0,BSA-SRC-001,52-53,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE
+BSA_CL_SCHEDULE_PART_B,SCHEDULE_PART_B,THE SCHEDULE [See section 63(4)(c)] — CERTIFICATE PART B,bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_B__part_0,BSA-SRC-001,53,MATCH_2025_10_06,,PENDING,,,,,PENDING,FALSE

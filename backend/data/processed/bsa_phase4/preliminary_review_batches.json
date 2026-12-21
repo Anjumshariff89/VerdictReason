@@ -1,0 +1,2774 @@
+{
+  "eligible_entry_count": 171,
+  "eligible_chunk_count": 183,
+  "blocked_entry_count": 1,
+  "blocked_chunk_count": 1,
+  "eligible_entries": [
+    {
+      "entry_id": "BSA_CL_1",
+      "section_number": "1",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_1__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "10",
+      "text_hash": "f2bc4518a6e3f4b68f747afa1ff2e0cfbac758da626d6a1eb4e531e1ff7c522a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_2",
+      "section_number": "2",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_2__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_2__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "10-12",
+      "text_hash": "567e4d818c528454c3647d109d93530b8054a6dcbc7202052da833031659a47d",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_3",
+      "section_number": "3",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_3__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "12",
+      "text_hash": "341c13b9c0030a89594aeabd30602653e33264b2ba667fee6ae3fa32822bd306",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_4",
+      "section_number": "4",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_4__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "12",
+      "text_hash": "f8655f177feff8ff8103bd120a6610318962a675ddf7ba8a39e093a64f8948da",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_5",
+      "section_number": "5",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_5__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "12-13",
+      "text_hash": "e882a1d6e638af4f646419e7d3dc8a07dfe436dace4b6a12e8e8a9ad054e8eb9",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_6",
+      "section_number": "6",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_6__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_6__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "13-14",
+      "text_hash": "1b309d703f2b91d36572ffd3f6f691604a94cd88f60528a276f04d9d2b7d4ca5",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_7",
+      "section_number": "7",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_7__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "14",
+      "text_hash": "6e4fdad2121b76ebd4b6344491a5d818f5df524580e35f0ab857d7e8200bd297",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_8",
+      "section_number": "8",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_8__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "14-15",
+      "text_hash": "734f3967548b8466e134182893e8a9f1662ad3dbc6e8340a8b736e3e5ad499af",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_9",
+      "section_number": "9",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_9__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "15",
+      "text_hash": "734410eff4f4fb671d2904380e5f0beb9367c4173e5e64e3ab7c843832afc086",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_10",
+      "section_number": "10",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_10__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "15",
+      "text_hash": "24b5942654ca561e1d6ab2cb9d2720d4c69eaf313a4fcb5b76a3c19e4a3eb391",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_11",
+      "section_number": "11",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_11__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "15",
+      "text_hash": "347e03192953cd32f469b99bdd69619db8ad5e959bc1adafa9896d30480c2aac",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_12",
+      "section_number": "12",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_12__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "15-17",
+      "text_hash": "f12dbaf5b80bf3074edb0aae84da0a7e00035ab1dc837dd255092e76cb62971f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_13",
+      "section_number": "13",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_13__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "17",
+      "text_hash": "172df28e68e6fd264a9c14b0c97a2ffb12f9e64ace8a37aa1b8fbfb79cd41c88",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_14",
+      "section_number": "14",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_14__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "17",
+      "text_hash": "67a233e1bc40dcd0cfd4e0d8af57d3c65769923bfb8761024b891293e2f77880",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_15",
+      "section_number": "15",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_15__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "17",
+      "text_hash": "b9b48ad3c6ddfc1b628bcd7a3589d136fd95d5d4ac51e1d32a67416d4e7cb4ac",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_16",
+      "section_number": "16",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_16__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "18",
+      "text_hash": "57da6367f3852095339ffa8e1e0d0117b8a1572f39d4209999e99fc0c0d1473a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_17",
+      "section_number": "17",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_17__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "18",
+      "text_hash": "eb7fcc52370ba2ab500faa991da3137ded9b6b74b96ec50574dcc1a592f60d27",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_18",
+      "section_number": "18",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_18__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "18",
+      "text_hash": "914a89884c159670d091159485ec66e1c57927ab07a36d4981ab2f7374186ef0",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_19",
+      "section_number": "19",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_19__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_19__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "18-19",
+      "text_hash": "2d3808a7754fd1ab641ea73bed7391e7863c6b2e1211ef801670cb3ee1bc84b3",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_20",
+      "section_number": "20",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_20__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "19",
+      "text_hash": "7cfd0c3da4b4162a0bb28dafd98680119b7de9a09e1006589c2d42688b8b2ead",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_21",
+      "section_number": "21",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_21__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "19",
+      "text_hash": "e6f0d5b5f4a68ef084a11fd080342a479315a655be3ad6d6b450c0fc4562e673",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_22",
+      "section_number": "22",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_22__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "19",
+      "text_hash": "fea384fbe06f6605d1a5a96772f327ce8e821e3890491d4aec961e602033e317",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_23",
+      "section_number": "23",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_23__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "19",
+      "text_hash": "e58682e3a943577de951b73e91a15b56e3081735acc97129781614eb8c001d71",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_24",
+      "section_number": "24",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_24__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "20",
+      "text_hash": "412774ebbacc3f8af5437e27862737545941cdcb707e62dbb37392498d3fa46e",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_25",
+      "section_number": "25",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_25__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "20",
+      "text_hash": "033055e7c5187c63e2287dabd4d4c97d3680b28dd54d31296d726489539dfdf0",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_26",
+      "section_number": "26",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_26__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "20-21",
+      "text_hash": "3043bd54a19c770753ee5dbe93af959631574478d6e6cc05c7b4813be55a0118",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_27",
+      "section_number": "27",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_27__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "21-22",
+      "text_hash": "40c40bf4fbb8304b4a31b9ac4ab73ebdf0b145df86262379ed66a2185f200e11",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_28",
+      "section_number": "28",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_28__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "22",
+      "text_hash": "ac7340b377cd477de8e73920343b75ed2ab97e5b53b054797f1a990962cb492c",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_29",
+      "section_number": "29",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_29__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "22",
+      "text_hash": "ff35e59f02ac3648b104d125fccfe3a2654557e7f3776618b14159b8639ef6a3",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_30",
+      "section_number": "30",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_30__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "22",
+      "text_hash": "df3bd0f667dd7518cfc22ad3acd0ee3249096260a788815b1d54477561b1315a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_31",
+      "section_number": "31",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_31__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "22",
+      "text_hash": "473b2e72f6021bfb1a320991dcbf50f7b60a3f7e4cbd22519439c106ea59925f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_32",
+      "section_number": "32",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_32__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "22",
+      "text_hash": "0fe3c6664e849ec43533690cd771148c3f8d9fbdedf20dc0be366fc592cd014b",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_33",
+      "section_number": "33",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_33__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "22-23",
+      "text_hash": "c1ef2e8b9ba24f797b1cdb4c91ffd92098398c1cf1d19889e4b9a4f74337c2c6",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_34",
+      "section_number": "34",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_34__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "23",
+      "text_hash": "9c21f30e2a21148ddd3b0bcbf4872e1b71e961c3ec0fc09e1bf53c82b21aed58",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_35",
+      "section_number": "35",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_35__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "23",
+      "text_hash": "230718ee41013688fe16884869375fb26feb0f64b531dc1d32889c9233e8bec5",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_36",
+      "section_number": "36",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_36__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "23",
+      "text_hash": "72f5e472d1f770ace18dcac70c33354be4161dfddc07240a9fc2712656389c17",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_37",
+      "section_number": "37",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_37__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "23-24",
+      "text_hash": "63dbf7db15f5572ac9898aea4e1007433e1d2b09c78caa790d7a0f4be4b767ea",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_38",
+      "section_number": "38",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_38__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "24",
+      "text_hash": "3dc91a7c839184984ae6809f9ce87f4503c98f861d347cb73e252f2df516cc1e",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_39",
+      "section_number": "39",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_39__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_39__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "24",
+      "text_hash": "4daa7e9e4f079d212033980a4fb5be47628b1e82c4bd51cc3fec8085260c9074",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_40",
+      "section_number": "40",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_40__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "24",
+      "text_hash": "23376d69b0a9fdee5fa0c53868541b5bd1b4373674ac51bd9aac6c96f75fcd37",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_41",
+      "section_number": "41",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_41__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "24-25",
+      "text_hash": "8bdc2aa0e2bcea8df6cee22b4b222fbc1fbbcd8a33183bd157264821fe168bd3",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_42",
+      "section_number": "42",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_42__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "25",
+      "text_hash": "bbed89196c01bca6b879c64ef49c0023466420e8b5770f9a05534f31661689eb",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_43",
+      "section_number": "43",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_43__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "25",
+      "text_hash": "6b79ed878ac2020c673f6725455cfc4acd52dc49e5599ce5e49e7381b85e9c67",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_44",
+      "section_number": "44",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_44__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "25",
+      "text_hash": "3aa375e73415fdd607e843e5a543a496f3fb96239b571b119e3a132f97c25f58",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_45",
+      "section_number": "45",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_45__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "25-26",
+      "text_hash": "ad85314e126a4363a8f3dc5ac1608389b93970d8647cb5c56b5b8eb44872e098",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_46",
+      "section_number": "46",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_46__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26",
+      "text_hash": "1187fe05fa4436d4f234b969f3a75a7babf2ceb0c2e618bc8a59321b7cdc6ed8",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_47",
+      "section_number": "47",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_47__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26",
+      "text_hash": "76a66432c6bdd43a5a6783e91d8fb77295e4a7d7953dca9585246fc8456eaf92",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_48",
+      "section_number": "48",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_48__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26",
+      "text_hash": "071f21359cc039e9c9972bd7a7ea9f2f5cb9d79291db0d20f6d0c01120db684d",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_49",
+      "section_number": "49",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_49__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26",
+      "text_hash": "558e8265f7ba87a5220207f912720cd0bda48765689a47bbc082f7b2c2445a98",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_50",
+      "section_number": "50",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_50__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26",
+      "text_hash": "444c84289f65b532a07a015175c0a3496ebfc87c6ddf38d9fdfe6e81bb15f257",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_51",
+      "section_number": "51",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_51__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26",
+      "text_hash": "5859a4b7157eb4586c48143216880f81c57c87414f74f03e72405f5e570f58c6",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_52",
+      "section_number": "52",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_52__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_52__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "26-27",
+      "text_hash": "ec764286deca187495125d2538ec87a616c0e72fe13c41c12a7d1ea52e093803",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_53",
+      "section_number": "53",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_53__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "27",
+      "text_hash": "bb372b3136592dac10691cd591cc3b8f10fd95ec885a3c80f763ec4d267f62d7",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_54",
+      "section_number": "54",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_54__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "27",
+      "text_hash": "004c2ee8968155f225c80bae80d6719b846f7f623b5287c5dbd5353394cd2d60",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_55",
+      "section_number": "55",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_55__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "27-28",
+      "text_hash": "51f522114b5b161726e89f7383b3169fee71c29bfbf9450f8c2be4c1f4f3d74f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_56",
+      "section_number": "56",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_56__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "28",
+      "text_hash": "b3ee109787bc315b615c48d0a1c7f7ecd3409ed58db433a3ec84ce4df299c607",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_57",
+      "section_number": "57",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_57__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "28",
+      "text_hash": "e4fd88d734aa62a66b7e3840a12787a0444ea722a509db9e895287cea419ac70",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_58",
+      "section_number": "58",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_58__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "28-29",
+      "text_hash": "bea3310f96cb1d9ac2337624248fffa77752d2c0649ad6d822f37472dff745d8",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_59",
+      "section_number": "59",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_59__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "29",
+      "text_hash": "637ef2f50c50d3cf969901ba09f0d0e693731b0605a6aca88d38b1ab9e426e4e",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_60",
+      "section_number": "60",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_60__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "29",
+      "text_hash": "d256d3eed36be818f04f47f603f98ecc952aa170d2f119f67aeb196c84b59621",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_61",
+      "section_number": "61",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_61__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "29",
+      "text_hash": "55cd09191e019b4c6afd8bcdd0104874b5fd7c693b9445a12163f9ee00b99d14",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_62",
+      "section_number": "62",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_62__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "29",
+      "text_hash": "9fb540a662c918b7fa9c6a042e5c5b66bf5bde133765da4764ac5bfa191cc165",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_63",
+      "section_number": "63",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_1",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_2",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_3",
+        "bsa_2023_act47__as_on_2025-10-06__sec_63__part_4"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "30-31",
+      "text_hash": "681438277dbbdc6cf0367793ee841403cbd40fe3038624cb86408ae856554488",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_1_Bail_And_Electronic"
+    },
+    {
+      "entry_id": "BSA_CL_64",
+      "section_number": "64",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_64__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "31",
+      "text_hash": "47420e67134313f7cfed9635f5d2e129d35aa3e1710821165468e6cec6ebe26a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_65",
+      "section_number": "65",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_65__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "31",
+      "text_hash": "1a404ca2e3b7503590eef3f0de4b9b7c05ce85da9d1ed48c573730e67509facb",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_66",
+      "section_number": "66",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_66__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "31",
+      "text_hash": "88d7a58855cfcbf566e7fae787c0e3a1b068cf992e68882e0f7930285dda154c",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_67",
+      "section_number": "67",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_67__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "31",
+      "text_hash": "ee9c148cbfcb596fd3926fe26708b3fed02f138e8f4be535616a4f2cdf10bc2c",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_68",
+      "section_number": "68",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_68__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "31",
+      "text_hash": "e362cca457caf51c9546d91cf5c17fde8c0ed38756ff2fe6784e3c1536e5021a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_69",
+      "section_number": "69",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_69__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "b62bb7b76472a0a94a0a197190ecfa61e00bd8883f08d4804eac6a095bc01da1",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_70",
+      "section_number": "70",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_70__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "8c2adc1497d3d1879470f7e8579ebea6a5d7e9da4793bb98de5e0c115b1049fc",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_71",
+      "section_number": "71",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_71__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "31607ae7fabf3189f470c4d10b36da48b40ca7e016dc344b9bd31db5baceca97",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_72",
+      "section_number": "72",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_72__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "f6048a1ab68aec94a7ef4333690726d162d1ca30b72161054a3638c0caab4e04",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_73",
+      "section_number": "73",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_73__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "b74b7d56f63b2b4aa18267eeb7830fab8f9ae384e4faf37b741d000965bb803d",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_74",
+      "section_number": "74",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_74__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "caebcc2d583971a9341dd93b35c4a0e3c47e07b534e5bab271e241f1b143ad44",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_75",
+      "section_number": "75",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_75__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "00eb1e81d02cffa3da0f543ea4f35d5537fdba1b5d44e06906aed4b409b65af2",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_76",
+      "section_number": "76",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_76__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32",
+      "text_hash": "617e0c26943711c72c345c674adfc9556dd9a91cbd0e8c79036abe72acb25c15",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_77",
+      "section_number": "77",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_77__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "32-33",
+      "text_hash": "7d280fc3c59d9ef4ee251d908bec93cab61139b8ba82abfafc6d944c5239b192",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_78",
+      "section_number": "78",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_78__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "33",
+      "text_hash": "577e7350aebeff8e43429268231f9272a970e991de1f6d35ac4c91f1cc1c6980",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_79",
+      "section_number": "79",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_79__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "33",
+      "text_hash": "58a5d608669f7f5ac948b8c108317311664ebc9b7f530aded5d0a4a7b46efc3e",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_80",
+      "section_number": "80",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_80__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "33-34",
+      "text_hash": "90e2fbd003d47228011da478b8c4849451f31bfc97a6020d03f07ee0cc8db96b",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_81",
+      "section_number": "81",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_81__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "eb54cb7f31094b3e2e35834ea75c518f094a6f3a2c110cc5db2b27ad667a3d20",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_82",
+      "section_number": "82",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_82__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "26eef20c106a36ecf58b376997fdc2d8002c6ec67edee11dec7d4f4a427cdcc0",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_83",
+      "section_number": "83",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_83__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "a9bc6a0962a47338a6f0300b49790675e939da2f7068f7f4dfdf46368ba6cf2f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_84",
+      "section_number": "84",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_84__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "6300dde7bab532d5d755da3e3ef9d00197d86ba62d41ee61522e737f8781ba73",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_85",
+      "section_number": "85",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_85__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "e58584668bdbf46e33a90c3dbf21f5588f98c3b0570e5bf2fe3f7f92c816f97e",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_86",
+      "section_number": "86",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_86__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "f591995294e03eed9929fb457e24ca458d47a6395169fed50286b2ebeec073ab",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_87",
+      "section_number": "87",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_87__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34",
+      "text_hash": "526163239cfcfa0067eeaa176d46c6313612809b31ccd74e01c63d5bcd2bbdc6",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_88",
+      "section_number": "88",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_88__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "34-35",
+      "text_hash": "37e068c554a6b63ef9092c29124a370a301611925f92a8f03c5d323c93a87423",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_89",
+      "section_number": "89",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_89__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "35",
+      "text_hash": "862bc286206c6673a3454bb8fc64c290d7e1dfa71a5973be24e71e1c5cd553c1",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_90",
+      "section_number": "90",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_90__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "35",
+      "text_hash": "c75e9118e137aade8a82ab0a02a1dabfcccda784a7132ecdfa7959a16cd714c5",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_91",
+      "section_number": "91",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_91__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "35",
+      "text_hash": "830a4f12559af4e8815d5c5c0a912a6880b84ec2472d605f3efa52d1b96f5dc6",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_92",
+      "section_number": "92",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_92__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "35",
+      "text_hash": "01b361a4df34de06c730f36548cdca40ad548b7ac6b139be678c3f7497f58543",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_93",
+      "section_number": "93",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_93__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "35",
+      "text_hash": "91b6ef4c2deef00cbe428748b4ff47f6427b460db0bf0171ccd6c51388fa4b81",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_94",
+      "section_number": "94",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_94__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "35-36",
+      "text_hash": "906f3579cdec279674774fdc81baa9c56c33fb2a443771d7416c6e902c5c4d2c",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_95",
+      "section_number": "95",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_95__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "36-37",
+      "text_hash": "55a77d532fa8ccc379076216d1d35a4c4c045f9765dc3519d25f20791b5b99bb",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_96",
+      "section_number": "96",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_96__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "37",
+      "text_hash": "8f932f5e4b99057e4ee7feb1122f1458001b022ebc5608d6b637e5f1f8f63282",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_97",
+      "section_number": "97",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_97__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "37",
+      "text_hash": "747064cde5babf7bf4f4690c285c87de6303bf45d861b7bc46a66e4471da10d9",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_98",
+      "section_number": "98",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_98__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "37-38",
+      "text_hash": "d7917bef40bc422bf35f82ef2c0c85812c1ccf4863f773c03b2d0fd4ec7d741f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_99",
+      "section_number": "99",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_99__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "38",
+      "text_hash": "8b1d0bb95ab06b3ec17a05383d445e600629a2ac140c3ac8a18356fd12bf0130",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_100",
+      "section_number": "100",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_100__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "38",
+      "text_hash": "ec8127f919727eee76a3ad2ff5a49a1b2e6bfa88d82ac5faf93dadfd3a64d7de",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_101",
+      "section_number": "101",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_101__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "38",
+      "text_hash": "97a884cbced7c6cb7754181e45f0b72eb037c2e99955367da0ce29025f691054",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_102",
+      "section_number": "102",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_102__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "38",
+      "text_hash": "cd4d9a084e595b05bbdc84abc767dc45c45c6648ee4e9095018d9898336bec7f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_103",
+      "section_number": "103",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_103__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "38",
+      "text_hash": "6c6ed29ef37afa1989ab1e01b28c24f0b46156a4db1a0acdc84490a6a5e5283a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_2_Documentary_Oral"
+    },
+    {
+      "entry_id": "BSA_CL_104",
+      "section_number": "104",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_104__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "38-39",
+      "text_hash": "d7392c6efbbe1fabf3fb2eb5536cd3e4b8e7bd9e32d45cefd6a55df88ce27ac5",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_105",
+      "section_number": "105",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_105__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "39",
+      "text_hash": "b5f9924c87b6cd445008c6d939b19b8786f25080b8fdda35181de5f803265a69",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_106",
+      "section_number": "106",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_106__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "39",
+      "text_hash": "17866c2a48099e9a4f5398ca74cd83fc1a6440e69c542bfc145a2cc32df07e1a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_107",
+      "section_number": "107",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_107__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "39",
+      "text_hash": "b3357740b8b43f89660c6880ec0ebbeed00a75c0dfe5fbe70f3aaff3499935cb",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_108",
+      "section_number": "108",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_108__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "39",
+      "text_hash": "ed2dccdebda824cf6b6e68336b01f86b80459b4b6e2c15b1209da59a0c003f5f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_109",
+      "section_number": "109",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_109__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "2757292f86dd19b7fc58ed145ef41e051aa72fa722778fe3dc93f33932797251",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_110",
+      "section_number": "110",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_110__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "2d68bad72759913b37f730068632b56ab44e50cde9dc7902d4e92d5a0e0777ee",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_111",
+      "section_number": "111",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_111__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "703c94bea521bf2ddf21342c08ec962b5c910801567047c200c47200c656612f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_112",
+      "section_number": "112",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_112__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "de1dc97d95d698e79a71dfb4347dc13c0a155daab7b8e6e418f84a94397e54fa",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_113",
+      "section_number": "113",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_113__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "96e878712b4d781077cd6b86ccb7ea22faa101ff488a735a666ef1898937a610",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_114",
+      "section_number": "114",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_114__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "b375935fd474812f14ba69add0e9b61f2ee3674ce84ca6961d0e87247dead19a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_115",
+      "section_number": "115",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_115__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "40",
+      "text_hash": "acb639d7fd055075367ef73c106a886f3d1b213324a0cd9e7c8bfba37da052c7",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_116",
+      "section_number": "116",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_116__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "41",
+      "text_hash": "a52254b6ebce8696b68b557dc9af4e97637bb725f622adbc26e902a88f7f2071",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_117",
+      "section_number": "117",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_117__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "41",
+      "text_hash": "fced173a5c18ed8626fdaeb4e3527ffc71a54fbb5bfb3257e5005cd7dd44e140",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_118",
+      "section_number": "118",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_118__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "41",
+      "text_hash": "490c0887d7af4dcd4c2cdc90e6183ee2fa8d25e1bc4e48e3ba2875ead83bc045",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_119",
+      "section_number": "119",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_119__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_119__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "41-42",
+      "text_hash": "1b2cc35951af71175e0b7404ac47eb4231b39da4229301c4a55a555e270f140f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_120",
+      "section_number": "120",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_120__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "42",
+      "text_hash": "339dbb5baa158f9a0b8d78dee4212ba77fcf98df195dcc818c3341082f7a4316",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_121",
+      "section_number": "121",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_121__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "42",
+      "text_hash": "aecbc7c770e7b4c833e3dce997f1217762a5175c29e1e2378de63942e9980332",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_122",
+      "section_number": "122",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_122__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "42",
+      "text_hash": "3541067ef5977a9eb76063b0b213df36525f38a89695818222bef84397d02049",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_123",
+      "section_number": "123",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_123__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "43",
+      "text_hash": "b53848238a2ec5a163135e1d6379e80e37e1e6e4e8b6bc2dfd5dd7b12c95214d",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_3_Burden_Presumptions"
+    },
+    {
+      "entry_id": "BSA_CL_124",
+      "section_number": "124",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_124__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "43",
+      "text_hash": "3a3255128ccdabf21afe400a23f1373c39716b34caab10901f38d03018f0f638",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_125",
+      "section_number": "125",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_125__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "43",
+      "text_hash": "8b66a6a61647ddf1f333e13291b53fba4b966ff2fae3220846c500c2039e3eaf",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_126",
+      "section_number": "126",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_126__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "43",
+      "text_hash": "66770f49ce6f0fda40124c27c251d00018394dadf66ca541d8bedb5017f88024",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_127",
+      "section_number": "127",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_127__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "43",
+      "text_hash": "ecbf3274df259064c19210d8bed65acee947e70b4da024b810c5838ad7762120",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_128",
+      "section_number": "128",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_128__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "43",
+      "text_hash": "2fe1e89d75e7c9541bd21fd512fcef495ef1895b137dc9dc96deb96b25878377",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_129",
+      "section_number": "129",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_129__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "44",
+      "text_hash": "f829c79326ac95267082b7d4a5632178f303373d97d954d86847681e0b6c85fd",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_130",
+      "section_number": "130",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_130__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "44",
+      "text_hash": "02a425b21de50e8415883fc5ebfacc7af072c945321b9e87dfda4fc30f9a4488",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_131",
+      "section_number": "131",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_131__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "44",
+      "text_hash": "38a32bc3818dde58f56e6c14d0493b9aa47f54b006eba90c1c2c0047f75953ed",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_132",
+      "section_number": "132",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_132__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_132__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "44",
+      "text_hash": "05b61acf2919ffa859a5f0164c6dacaf4612046c3254316dc0d537cafb147947",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_133",
+      "section_number": "133",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_133__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "44",
+      "text_hash": "e0cf759e8ed0db057a74b6e53c221cba29f152125b12469c7af77593f4891054",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_134",
+      "section_number": "134",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_134__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "44-45",
+      "text_hash": "c402c8d527049144fb21afdf5e4cef41166a76f1bf4f642d859c77f402f7a304",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_135",
+      "section_number": "135",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_135__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45",
+      "text_hash": "1290fae2b84afa8a47ffb282eebeda43cc502d3d46af5b142475098c3f4f503b",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_136",
+      "section_number": "136",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_136__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45",
+      "text_hash": "2cb891da0e8e870a8e8e2b644a1c75120f6dc6d02a23dd3eb5c7b88e9d54aa01",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_137",
+      "section_number": "137",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_137__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45",
+      "text_hash": "6f4b825d91a89cb9c4d45b74abac97c100d2273ab928ce7823e2101229e4deca",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_138",
+      "section_number": "138",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_138__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45",
+      "text_hash": "66e1f7df3ab277ac0dafb93843529c5214010b5a211976e38f0b25d38ba913fd",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_139",
+      "section_number": "139",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_139__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45",
+      "text_hash": "f83b30862e84bb89681e9e5543c3744c8fccb27110ba097fea7a77ad3f22eb56",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_140",
+      "section_number": "140",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_140__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45",
+      "text_hash": "c5f206333cc0fa6d4916227e2d9c6bff4bb35859745eb682566c5d8c868616c5",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_141",
+      "section_number": "141",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_141__part_0",
+        "bsa_2023_act47__as_on_2025-10-06__sec_141__part_1"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "45-46",
+      "text_hash": "fc6bf2819324b8a760413b8befd6f20bb170c630c18b3c1ce59acf3a917b306a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_142",
+      "section_number": "142",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_142__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46",
+      "text_hash": "17992767f01d94e19c933ec6685d8ceac6fd579dcdb8552da38f6182d357939e",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_144",
+      "section_number": "144",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_144__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46",
+      "text_hash": "a785cc641bb91a85f252753cb1f0013f59f58124897ad58a006fda51aeaa9e48",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_145",
+      "section_number": "145",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_145__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46",
+      "text_hash": "82cc89adbe5eee9861923fd6976b778bb377ea1fcccada7ee4997a0203a7b1e9",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_146",
+      "section_number": "146",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_146__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46",
+      "text_hash": "d15795c93402ec7cfa5c6b25a98fffa2b8e346dc4b73a8c40d7b8898a096038b",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_147",
+      "section_number": "147",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_147__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46",
+      "text_hash": "f1f67648d9d66bc2505ebb18394838e16c3f553cb48637a9ca5d096d6b5dc023",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_148",
+      "section_number": "148",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_148__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46-47",
+      "text_hash": "3c368ea4c2d9ca677ebfa09eae18f80d2e517cc54d2b6843b4b7d18d0ee38f05",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_149",
+      "section_number": "149",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_149__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "47",
+      "text_hash": "3c67fe002aa670e7606642d2c71954cd76967677c88055e328495dda9b70634a",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_150",
+      "section_number": "150",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_150__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "47",
+      "text_hash": "1746d31916683971495f4b0d5f859551caebf0790d1a68ff8a775d5d048772b2",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_151",
+      "section_number": "151",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_151__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "47",
+      "text_hash": "1ee0fa2fca16f187b67279064acaecec4b138ce837d1369dbe46ee23ae2e8789",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_152",
+      "section_number": "152",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_152__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "47-48",
+      "text_hash": "b0ac79f0beb383118f9e8d2e03a2ae001a84cd8f4d7d2441ca34be3535308ff9",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_153",
+      "section_number": "153",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_153__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "48",
+      "text_hash": "a6e3e41246d44370758ab7cc632b52817fd7580005bb62e13f4370d83e5d035c",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_154",
+      "section_number": "154",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_154__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "48",
+      "text_hash": "a9c977bd0623217e74c9eb200a54db462dbca17bca1c556a281c4b543f94fcf1",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_155",
+      "section_number": "155",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_155__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "48",
+      "text_hash": "902ad12d64029c26c1f491db80a77e9800d730da415667af60388c3a012ee7e6",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_156",
+      "section_number": "156",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_156__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "48",
+      "text_hash": "c80db80c3b3ab5429df530c319ece635654ed1a8937339c693fee142fa7aa9e1",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_157",
+      "section_number": "157",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_157__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "48",
+      "text_hash": "37c19d5b96bd3a8eeb203337f4485614509dffc7247c82e5fe287f0333fc49c1",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_158",
+      "section_number": "158",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_158__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "48-49",
+      "text_hash": "cb21336698b32d4f1111f49d8c446cff1f38bd99c1b9aca07d0c78d54d2c530d",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_159",
+      "section_number": "159",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_159__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "49",
+      "text_hash": "aacb0a9ed57b24f7a737c140ddef56caa1860133bb0b2ab5183979151a5fc185",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_160",
+      "section_number": "160",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_160__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "49",
+      "text_hash": "3e8509e215e499a8ae6b18c99efef1348226d553f63589ecf2d178e5b397099f",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_161",
+      "section_number": "161",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_161__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "49",
+      "text_hash": "80e509abeb16d20f537639fdc9d8bf355e1e505c702ce1bc9adf9dada0bcf9d0",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_162",
+      "section_number": "162",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_162__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "49",
+      "text_hash": "a4fd825aca23dea2f1384517684dfb2cb98e2bb6e2b07d68e1db4a7344a80856",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_163",
+      "section_number": "163",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_163__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "50",
+      "text_hash": "89abd1da5361aeb1b21fbf780995dfdf60f97f49fab90fb1eaef525d6aa2d160",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_164",
+      "section_number": "164",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_164__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "50",
+      "text_hash": "247a832af10b707e2b6bcf308f065cec1910b244e0d04bb071c83f8e57de7c66",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_165",
+      "section_number": "165",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_165__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "50",
+      "text_hash": "8ed8b2a84823828578e225a5e5ec0791dbc6e3d3c034303e8e48f330424db8e0",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_166",
+      "section_number": "166",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_166__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "50",
+      "text_hash": "01e4de79e7c0e6a6ef0b76805ab35bae014328f9fc55c23d86add788e554932d",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_167",
+      "section_number": "167",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_167__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "50",
+      "text_hash": "c932de147f52445cdbfa10fab7e429b2a8ffe998f6fe51d201425bb09e786c57",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_168",
+      "section_number": "168",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_168__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "50-51",
+      "text_hash": "4f824a2f79e995df67f65e127e7afbde3653f6869e06e6e39f432539bb484487",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_169",
+      "section_number": "169",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_169__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "51",
+      "text_hash": "6506f3ef65a69cc81fc7819f0147fc50b3b44b272db4570d4fca5fa0d5233b15",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_170",
+      "section_number": "170",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_170__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "51",
+      "text_hash": "a90fc90cf272af269afec547c3eab20f2553672def9e66535dd9b3ba5797d110",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_SCHEDULE_PART_A",
+      "section_number": "SCHEDULE_PART_A",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_A__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "52-53",
+      "text_hash": "2b49cc85b45bbe28702fa588beb0aac828c601e8a0917a97ac199420c1e2b6fe",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    },
+    {
+      "entry_id": "BSA_CL_SCHEDULE_PART_B",
+      "section_number": "SCHEDULE_PART_B",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_SCHEDULE_PART_B__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "53",
+      "text_hash": "9528e5753992946168f57dda76931c7fd27123c316fc42ecf57c23cc6c6f35b2",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "batch": "Batch_4_Remaining_And_Schedule"
+    }
+  ],
+  "blocked_entries": [
+    {
+      "entry_id": "BSA_CL_143",
+      "section_number": "143",
+      "chunk_ids": [
+        "bsa_2023_act47__as_on_2025-10-06__sec_143__part_0"
+      ],
+      "baseline_source_reference": "BSA-SRC-001",
+      "page_references": "46",
+      "text_hash": "60cd59378973e379e281919529d7cc90761cab361e6fd25e6886e99c07843602",
+      "provenance_status": "BASELINE_2025_10_06_ONLY_CURRENCY_UNVERIFIED",
+      "review_decision": "pending_review",
+      "reviewer_identity": null,
+      "review_date": null,
+      "approval_status": false,
+      "blocked_reason": "BSA-DISC-001"
+    }
+  ]
+}

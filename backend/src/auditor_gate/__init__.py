@@ -8,6 +8,7 @@ from src.auditor_gate.schemas import (
     StrippedSentenceRecord,
 )
 from src.auditor_gate.sentence_splitter import split_legal_sentences
+from src.auditor_gate.trace_sanitizer import sanitize_trace
 
 __all__ = [
     "AuditLog",
@@ -16,5 +17,6 @@ __all__ = [
     "StrippedSentenceRecord",
     "audit",
     "build_safe_fallback",
+    "sanitize_trace",
     "split_legal_sentences",
 ]

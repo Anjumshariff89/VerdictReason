@@ -10,8 +10,10 @@ import os
 import sys
 import time
 import traceback
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
+import threading
 
 BACKEND_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BACKEND_DIR.parent
@@ -25,7 +27,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from postgrest.exceptions import APIError as PostgrestAPIError
 
-from src.auditor_gate import audit, build_safe_fallback
+from src.auditor_gate import audit, build_safe_fallback, sanitize_trace
 from src.constants import (
     MAX_RETRIEVAL_RETRIES,
     MAX_TOTAL_RETRIEVAL_CALLS,
@@ -43,11 +45,16 @@ from src.auth import (
     verify_access_token,
 )
 from src.evidence_critic import evaluate_coverage, merge_passages, reformulate_query
-from src.evidence_critic.critic import filter_verified_statutory_results
+from src.evidence_critic.critic import (
+    classify_passage_source_type,
+    classify_query_intent_mode,
+    filter_verified_statutory_results,
+    is_passage_verified,
+)
 from src.generator import synthesize_reasoning
 from src.guardrails import RESEARCH_DISCLAIMER, validate_query
 from src.query_planner import execute_query_plan, plan_queries
-from src.retriever import get_cached_embedder, retrieve_judgments
+from src.retriever import FilterValidationError, get_cached_embedder, retrieve_judgments
 from src.schemas import (
     AgentTrace,
     AnalyzeRequest,
@@ -177,14 +184,16 @@ def finalize_response(
     else:
         guardrail_status = "passed"
 
-    audited_response.agent_trace = AgentTrace(
-        sub_queries_executed=sub_queries_executed if sub_queries_executed is not None else [query],
-        retry_fired=retry_fired,
-        retry_reason=retry_reason,
-        coverage_status=coverage_status,  # type: ignore[arg-type]
-        retrieved_case_count=len(audited_response.retrieved_cases),
-        verified_citation_count=len(audited_response.cited_cases),
-        guardrail_status=guardrail_status,  # type: ignore[arg-type]
+    audited_response.agent_trace = sanitize_trace(
+        AgentTrace(
+            sub_queries_executed=sub_queries_executed if sub_queries_executed is not None else [query],
+            retry_fired=retry_fired,
+            retry_reason=retry_reason,
+            coverage_status=coverage_status,  # type: ignore[arg-type]
+            retrieved_case_count=len(audited_response.retrieved_cases),
+            verified_citation_count=len(audited_response.cited_cases),
+            guardrail_status=guardrail_status,  # type: ignore[arg-type]
+        )
     )
 
     logger.info(
@@ -192,7 +201,7 @@ def finalize_response(
             {
                 "event": "auditor_gate",
                 "query_hmac": _hmac_query(query),
-                "audit_log": audit_log.model_dump(),
+                "audit_log": sanitize_trace(audit_log.model_dump()),
             }
         )
     )
@@ -220,6 +229,177 @@ async def lifespan(app: FastAPI):
     yield
 
 
+_RATE_LIMITED_PATHS = {"/api/analyze", "/api/retrieve"}
+DEFAULT_MAX_REQUEST_BODY_BYTES = 65536
+DEFAULT_RATE_LIMIT_REQUESTS = 60
+DEFAULT_RATE_LIMIT_WINDOW_SECONDS = 60
+
+
+class _PayloadTooLargeError(Exception):
+    """Internal signal raised by pure-ASGI receive wrapper when body exceeds limit."""
+
+
+def _parse_positive_int_env(name: str, default: int) -> int:
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return default
+    try:
+        val = int(raw)
+        return val if val > 0 else default
+    except ValueError:
+        return default
+
+
+def _get_trusted_proxy_ips() -> set[str]:
+    raw = os.getenv("TRUSTED_PROXY_IPS", "")
+    return {item.strip() for item in raw.split(",") if item.strip()}
+
+
+def resolve_client_ip(scope: dict[str, object]) -> str:
+    """Resolve client IP, trusting X-Forwarded-For only when peer is in TRUSTED_PROXY_IPS."""
+    client = scope.get("client")
+    direct_ip = client[0] if isinstance(client, (tuple, list)) and client else "unknown"
+    trusted = _get_trusted_proxy_ips()
+    if direct_ip not in trusted:
+        return direct_ip
+
+    headers = scope.get("headers") or []
+    xff = ""
+    for k, v in headers:  # type: ignore[misc]
+        if k.lower() == b"x-forwarded-for":
+            xff = v.decode("latin-1")
+            break
+    if not xff:
+        return direct_ip
+
+    parts = [p.strip() for p in xff.split(",") if p.strip()]
+    for ip in reversed(parts):
+        if ip not in trusted:
+            return ip
+    return parts[0] if parts else direct_ip
+
+
+class InMemoryRateLimiter:
+    """Single-process sliding-window per-IP rate limiter.
+
+    Limitation: in-memory state is per-worker-process; multi-worker deployments
+    without a shared store (e.g. Redis) enforce limits independently per worker.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def reset(self) -> None:
+        with self._lock:
+            self._hits.clear()
+
+    def check(self, key: str, *, limit: int, window_seconds: int) -> tuple[bool, int]:
+        now = time.monotonic()
+        cutoff = now - window_seconds
+        with self._lock:
+            bucket = self._hits[key]
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if len(bucket) >= limit:
+                retry_after = max(1, int(window_seconds - (now - bucket[0])) + 1)
+                return False, retry_after
+            bucket.append(now)
+            return True, 0
+
+
+_RATE_LIMITER = InMemoryRateLimiter()
+
+
+def reset_rate_limiter() -> None:
+    """Clear in-memory rate-limit counters (intended for deterministic tests)."""
+    _RATE_LIMITER.reset()
+
+
+class RequestBodySizeLimitMiddleware:
+    """Pure ASGI middleware enforcing MAX_REQUEST_BODY_BYTES without unbounded buffering."""
+
+    def __init__(self, asgi_app) -> None:
+        self.app = asgi_app
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope.get("type") != "http" or scope.get("method") != "POST" or scope.get("path") not in _RATE_LIMITED_PATHS:
+            await self.app(scope, receive, send)
+            return
+
+        max_bytes = _parse_positive_int_env("MAX_REQUEST_BODY_BYTES", DEFAULT_MAX_REQUEST_BODY_BYTES)
+        for k, v in scope.get("headers") or []:
+            if k.lower() == b"content-length":
+                try:
+                    if int(v.decode("latin-1").strip()) > max_bytes:
+                        resp = JSONResponse(
+                            status_code=413,
+                            content={"status": "error", "detail": "Request payload exceeds maximum allowed size."},
+                        )
+                        await resp(scope, receive, send)
+                        return
+                except ValueError:
+                    pass
+
+        total_bytes = 0
+        too_large = False
+        sent_413 = False
+
+        async def wrapped_receive():
+            nonlocal total_bytes, too_large
+            if too_large:
+                return {"type": "http.request", "body": b"", "more_body": False}
+            message = await receive()
+            if message.get("type") == "http.request":
+                total_bytes += len(message.get("body", b""))
+                if total_bytes > max_bytes:
+                    too_large = True
+                    return {"type": "http.request", "body": b"", "more_body": False}
+            return message
+
+        async def tracked_send(message):
+            nonlocal sent_413
+            if too_large:
+                if not sent_413:
+                    sent_413 = True
+                    resp = JSONResponse(
+                        status_code=413,
+                        content={"status": "error", "detail": "Request payload exceeds maximum allowed size."},
+                    )
+                    await resp(scope, receive, send)
+                return
+            await send(message)
+
+        await self.app(scope, wrapped_receive, tracked_send)
+
+
+class RateLimitMiddleware:
+    """Pure ASGI per-IP rate-limiting middleware for POST /api/analyze and /api/retrieve."""
+
+    def __init__(self, asgi_app) -> None:
+        self.app = asgi_app
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope.get("type") != "http" or scope.get("method") != "POST" or scope.get("path") not in _RATE_LIMITED_PATHS:
+            await self.app(scope, receive, send)
+            return
+
+        limit = _parse_positive_int_env("RATE_LIMIT_REQUESTS_PER_MINUTE", DEFAULT_RATE_LIMIT_REQUESTS)
+        window = _parse_positive_int_env("RATE_LIMIT_WINDOW_SECONDS", DEFAULT_RATE_LIMIT_WINDOW_SECONDS)
+        client_ip = resolve_client_ip(scope)
+        allowed, retry_after = _RATE_LIMITER.check(client_ip, limit=limit, window_seconds=window)
+        if not allowed:
+            resp = JSONResponse(
+                status_code=429,
+                headers={"Retry-After": str(retry_after)},
+                content={"status": "error", "detail": "Rate limit exceeded. Please try again later."},
+            )
+            await resp(scope, receive, send)
+            return
+
+        await self.app(scope, receive, send)
+
+
 app = FastAPI(
     title="VerdictReason API",
     description="AI-Powered Court Reasoning Analyser for Indian Bail Jurisprudence",
@@ -228,13 +408,6 @@ app = FastAPI(
 )
 
 _cors_origins, _cors_allow_credentials = resolve_cors_config(strict=False)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=_cors_origins,
-    allow_credentials=_cors_allow_credentials,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 @app.exception_handler(Exception)
@@ -280,6 +453,11 @@ def retrieve_endpoint(payload: RetrieveRequest) -> RetrieveResponse | JSONRespon
                 "status": "no_match" if not safe_results else result.get("status", "ok"),
             }
         return RetrieveResponse(**result)
+    except FilterValidationError:
+        return JSONResponse(
+            status_code=400,
+            content={"status": "error", "detail": "Invalid metadata filter."},
+        )
     except (ValueError, PostgrestAPIError, Exception) as exc:
         logger.error(
             json.dumps(
@@ -339,11 +517,17 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             data_version="unavailable",
         )
 
-    plan = plan_queries(
-        payload.query,
-        statutory_resolver_result=initial_resolver,
-        base_filters=filters,
-    )
+    try:
+        plan = plan_queries(
+            payload.query,
+            statutory_resolver_result=initial_resolver,
+            base_filters=filters,
+        )
+    except FilterValidationError:
+        return JSONResponse(
+            status_code=400,
+            content={"status": "error", "detail": "Invalid metadata filter."},
+        )
 
     try:
         if len(plan.subqueries) == 1:
@@ -356,6 +540,14 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             retrieved_results = filter_verified_statutory_results(
                 list(retrieval.get("results") or [])
             )
+            if not retrieved_results and retrieval.get("status") != "no_match":
+                retrieval = {
+                    **retrieval,
+                    "status": "no_match",
+                    "count": 0,
+                    "results": [],
+                    "no_match_message": "No verified matching passages were found in the indexed corpus for the active filters.",
+                }
             sub_queries_executed: list[str] = [sq.query]
         else:
             merged = execute_query_plan(
@@ -415,6 +607,22 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
         )
 
     if retrieval["status"] == "no_match":
+        early_mode = classify_query_intent_mode(payload.query, initial_resolver)
+        if early_mode == "pure_statutory":
+            return AnalyzeResponse(
+                status="abstained",
+                query=retrieval["query"],
+                active_filters=retrieval["active_filters"],
+                no_match_message=(
+                    "Authoritative statutory material for the requested BSA/IEA provision is currently "
+                    "unavailable or pending legal verification; abstaining from statutory conclusions."
+                ),
+                suggested_relaxations=[
+                    "Official BSA statutory text requires qualified human legal verification before retrieval",
+                    "Try a judicial bail-judgment query if researching High Court or Supreme Court orders",
+                ],
+                disclaimer=RESEARCH_DISCLAIMER,
+            )
         return AnalyzeResponse(
             status="no_match",
             query=retrieval["query"],
@@ -489,7 +697,23 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
         str(c.get("case_id", "")) for c in retrieved_results if c.get("case_id")
     }
 
-    if coverage.coverage_status == "insufficient":
+    query_mode = classify_query_intent_mode(payload.query, resolver_result)
+    has_stat_support = any(
+        classify_passage_source_type(p) in {"bsa_statutory_text", "historical_iea_statutory_text"}
+        and is_passage_verified(p)
+        for p in retrieved_results
+    )
+
+    if coverage.coverage_status == "insufficient" or (query_mode == "pure_statutory" and not has_stat_support):
+        abstain_msg = (
+            "Authoritative statutory material for the requested BSA/IEA provision is currently "
+            "unavailable or pending legal verification; abstaining from statutory conclusions."
+            if query_mode == "pure_statutory" and not has_stat_support
+            else (
+                "Insufficient retrieved cases to synthesise grounded judicial reasoning. "
+                "Please broaden your query or relax active metadata filters."
+            )
+        )
         abstain_payload = {
             "status": "abstained",
             "query": payload.query,
@@ -498,10 +722,7 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             "statutory_notice": None,
             "retrieved_cases": retrieved_results,
             "active_filters": retrieval["active_filters"],
-            "no_match_message": (
-                "Insufficient retrieved cases to synthesise grounded judicial reasoning. "
-                "Please broaden your query or relax active metadata filters."
-            ),
+            "no_match_message": abstain_msg,
             "suggested_relaxations": [
                 "Broaden your query terms or remove overly specific filters",
                 "Try including the relevant IPC/CrPC or BNS/BNSS section number",
@@ -515,7 +736,7 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             sub_queries_executed=sub_queries_executed,
             retry_fired=retry_fired,
             retry_reason=retry_reason,
-            coverage_status=coverage.coverage_status,
+            coverage_status="insufficient" if query_mode == "pure_statutory" and not has_stat_support else coverage.coverage_status,
         )
 
     if (time.perf_counter() - t_start) >= REQUEST_TIMEOUT_SECONDS:
@@ -548,7 +769,7 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
         "active_filters": retrieval["active_filters"],
         "fallback_reason": synthesis.get("fallback_reason"),
     }
-    return finalize_response(
+    finalized = finalize_response(
         raw_payload,
         query=payload.query,
         retrieved_case_ids=retrieved_case_ids,
@@ -558,6 +779,18 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
         retry_reason=retry_reason,
         coverage_status=coverage.coverage_status,
     )
+    if query_mode == "mixed" and not has_stat_support:
+        limitation = (
+            "Statutory Limitation: Verified statutory text for the referenced BSA/IEA provision is "
+            "currently unavailable or pending legal verification; judicial bail reasoning below is "
+            "grounded solely in retrieved judicial orders."
+        )
+        finalized.statutory_notice = (
+            f"{finalized.statutory_notice} {limitation}".strip()
+            if finalized.statutory_notice
+            else limitation
+        )
+    return finalized
 
 
 @app.post("/api/auth/login")
@@ -637,6 +870,19 @@ async def resolve_extensionless_frontend_routes(request: Request, call_next):
                     if resolved.is_relative_to(FRONTEND_OUT_RESOLVED) and resolved.is_file():
                         return FileResponse(resolved)
     return await call_next(request)
+
+
+# Register pure-ASGI security middlewares outside BaseHTTPMiddleware so streamed
+# bodies are bounded before BaseHTTPMiddleware buffering and 413/429 keep CORS headers.
+app.add_middleware(RequestBodySizeLimitMiddleware)
+app.add_middleware(RateLimitMiddleware)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_credentials=_cors_allow_credentials,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 if FRONTEND_OUT_DIR.is_dir():

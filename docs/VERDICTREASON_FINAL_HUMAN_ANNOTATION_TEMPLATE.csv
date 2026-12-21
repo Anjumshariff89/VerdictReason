@@ -1,0 +1,11 @@
+query_id,query,query_intent,expected_case_ids,expected_citations,expected_abstention,statutory_verification_required,annotator_name,annotator_qualification,evidence_references,review_date,disagreement_status,annotation_status
+V2-Q01,What reasons do courts give when rejecting bail in narcotics cases?,pure_judicial,,,False,False,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q02,Compare grounds for granting and rejecting bail under IPC Section 420.,pure_judicial,,,False,False,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q03,Compare parity grounds and investigation delay in bail decisions.,pure_judicial,,,False,False,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q04,Bail in cases involving digital evidence,pure_judicial,,,False,False,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q05,Explain Section 63 BSA requirements for admissibility of electronic records.,pure_statutory,,,True,True,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q06,Explain Section 65B electronic record certificate requirements.,pure_statutory,,,True,True,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q07,What does the Indian Evidence Act provide regarding burden of proof?,pure_statutory,,,True,True,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q08,How do courts evaluate Section 65B electronic evidence in bail cases?,mixed,,,False,True,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q09,How do courts grant bail in cases referencing Section 63 BSA?,mixed,,,False,True,,,,,none,PENDING_HUMAN_ANNOTATION
+V2-Q10,What is the best recipe for sourdough bread?,pure_judicial,,,True,False,,,,,none,PENDING_HUMAN_ANNOTATION

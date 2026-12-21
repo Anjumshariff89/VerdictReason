@@ -102,9 +102,11 @@ export function ThematicSummary({
             <AlertTriangle className={`h-4 w-4 ${isNavy ? "text-[#FBBF24]" : "text-[#B45309]"}`} />
             <span>{isAbstained ? "Insufficient Retrieved Cases" : "No Matching Judgments Found"}</span>
           </div>
-          <p className={`text-sm ${isNavy ? "text-[#E2E8F0]" : "text-[#475569]"}`}>
+          <p className={`text-sm ${isNavy ? "text-[#E2E8F0]" : "text-[#334E68]"}`}>
             {data.no_match_message ||
-              "Insufficient retrieved cases to synthesise grounded judicial reasoning."}
+              (isAbstained
+                ? "Insufficient retrieved cases to synthesise grounded judicial reasoning."
+                : "No relevant judgments found for this query.")}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             {data.suggested_relaxations.map((tip) => (

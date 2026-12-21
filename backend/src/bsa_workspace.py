@@ -543,6 +543,83 @@ def record_entry_decision(
     return updated
 
 
+def prioritize_entries_by_citation_frequency(
+    workspace: dict[str, Any],
+    bail_corpus_records: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Return a read-only, deterministic citation-frequency ranking of the 172 BSA entries.
+
+    Does not mutate workspace, verification_status, reviewer_sign_off, or audit_trail.
+    Citation frequency never indicates legal importance, validity, correctness, or approval.
+    """
+    import re as _re
+
+    verify_audit_trail(workspace)
+    records = bail_corpus_records if isinstance(bail_corpus_records, list) else []
+
+    entries = workspace.get("entries", [])
+    valid_sections: dict[str, str] = {}
+    for entry in entries:
+        sec = str(entry.get("section_or_schedule", "")).strip()
+        if sec.isdigit():
+            valid_sections[sec] = entry["entry_id"]
+
+    # Track unique citing record keys per section so duplicate mentions in one record count once
+    section_refs: dict[str, set[str]] = {entry["entry_id"]: set() for entry in entries}
+    bsa_sec_pat = _re.compile(
+        r"\b(?:section|sec\.?|s\.?)\s+(\d{1,3})\s+(?:of\s+(?:the\s+)?)?(?:bsa|bharatiya\s+sakshya\s+adhiniyam)\b"
+        r"|\b(?:bsa|bharatiya\s+sakshya\s+adhiniyam)\s+(?:section|sec\.?|s\.?)?\s*(\d{1,3})\b",
+        _re.IGNORECASE,
+    )
+
+    for idx, rec in enumerate(records):
+        if not isinstance(rec, dict):
+            continue
+        rec_key = str(rec.get("chunk_id") or rec.get("case_id") or f"row_{idx}").strip()
+        if not rec_key:
+            continue
+        blob_parts = [
+            str(rec.get("bsa_sections") or ""),
+            str(rec.get("special_laws") or ""),
+            str(rec.get("chunk_text") or ""),
+        ]
+        blob = " ".join(blob_parts)
+        if not blob.strip():
+            continue
+        for match in bsa_sec_pat.finditer(blob):
+            sec_num = (match.group(1) or match.group(2) or "").strip().lstrip("0") or "0"
+            entry_id = valid_sections.get(sec_num)
+            if entry_id:
+                section_refs[entry_id].add(rec_key)
+
+    ranked: list[dict[str, Any]] = []
+    for entry in entries:
+        eid = entry["entry_id"]
+        decision = entry.get("reviewer_decision") or {}
+        base_src = entry.get("baseline_source_reference") or {}
+        ranked.append(
+            {
+                "entry_id": eid,
+                "section_or_schedule": entry.get("section_or_schedule"),
+                "section_title": entry.get("section_title"),
+                "citation_count": len(section_refs.get(eid, set())),
+                "source_page_references": entry.get("source_page_references"),
+                "source_doc_hash": base_src.get("source_hash"),
+                "verification_status": decision.get("persisted_enum_status", "pending_review"),
+                "reviewer_sign_off": bool(decision.get("sign_off", False)),
+                "prioritization_disclaimer": (
+                    "Citation frequency reflects corpus reference count only and does NOT indicate "
+                    "legal importance, validity, correctness, or approval."
+                ),
+            }
+        )
+
+    ranked.sort(key=lambda item: (-item["citation_count"], str(item["entry_id"])))
+    for rank_idx, item in enumerate(ranked, start=1):
+        item["priority_rank"] = rank_idx
+    return ranked
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Offline BSA Human Legal Review Workspace CLI")
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE_PATH)

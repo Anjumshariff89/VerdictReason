@@ -45,6 +45,7 @@ export function CaseReferenceCard({
   } = useResearch();
 
   const [open, setOpen] = useState(index === 0);
+  const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [mappingsExpanded, setMappingsExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [compareNotice, setCompareNotice] = useState<string | null>(null);
@@ -187,6 +188,70 @@ export function CaseReferenceCard({
               >
                 {metadataParts.join(" • ")}
               </p>
+            )}
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <Badge
+                className={
+                  item.document_type === "bsa_statutory_text"
+                    ? "border-[#B45309]/50 bg-[#FEF3C7] text-[#78350F]"
+                    : isNavy
+                    ? "border-[#475569] bg-[#1E293B] text-[#CBD5E1]"
+                    : "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155]"
+                }
+              >
+                {item.document_type === "bsa_statutory_text"
+                  ? "BSA Statutory Citation"
+                  : item.document_type === "historical_iea_statutory_text"
+                  ? "Historical IEA Citation"
+                  : "Judicial Case-Law"}
+              </Badge>
+              <button
+                type="button"
+                onClick={() => setProvenanceOpen((prev) => !prev)}
+                aria-expanded={provenanceOpen}
+                aria-label={`Inspect provenance for chunk ${item.chunk_id || item.case_id || "record"}`}
+                className={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                  isNavy
+                    ? "border-[#475569] bg-[#1E293B] text-[#FBBF24] hover:border-[#FBBF24] focus-visible:ring-[#FBBF24]"
+                    : "border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#B45309] focus-visible:ring-[#B45309]"
+                }`}
+              >
+                chunk: {item.chunk_id || item.case_id || "unassigned"}
+              </button>
+            </div>
+            {provenanceOpen && (
+              <div
+                role="region"
+                aria-label="Chunk provenance details"
+                className={`mt-2 rounded-lg border p-3 text-xs space-y-1 ${
+                  isNavy
+                    ? "border-[#475569] bg-[#1E293B]/90 text-[#E2E8F0]"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]"
+                }`}
+              >
+                <p><span className="font-semibold">Chunk ID:</span> {item.chunk_id || "Not available in response"}</p>
+                <p><span className="font-semibold">Case / Entry ID:</span> {item.case_id || "Not available in response"}</p>
+                <p><span className="font-semibold">Source Document:</span> {item.source_authority || cleanMeta(item.case_title) || "Not available in response"}</p>
+                <p>
+                  <span className="font-semibold">Page Anchor:</span>{" "}
+                  {item.page_start != null
+                    ? item.page_end != null && item.page_end !== item.page_start
+                      ? `Pages ${item.page_start}–${item.page_end}`
+                      : `Page ${item.page_start}`
+                    : "Not available in response"}
+                </p>
+                <p className="break-all">
+                  <span className="font-semibold">Source Hash:</span>{" "}
+                  {item.source_doc_hash || item.source_hash || "Not available in response"}
+                </p>
+                <p>
+                  <span className="font-semibold">Verification Status:</span>{" "}
+                  {item.verification_status ||
+                    (item.document_type === "bsa_statutory_text"
+                      ? "pending_review"
+                      : "Judicial Order (Indexed)")}
+                </p>
+              </div>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -425,7 +490,7 @@ export function CaseReferenceCard({
                 )}
               </div>
               {isNavy ? (
-                <div className="max-w-[65ch] space-y-2.5 text-[13.5px] leading-[1.7] text-[#E2E8F0]">
+                <div className="max-w-[65ch] space-y-2.5 text-[13.5px] leading-[1.7] text-[#E2E8F0] selection:bg-[#B4833E]/35 selection:text-[#F8FAFC]">
                   {(item.chunk_text || "Excerpt unavailable")
                     .split(/\n{2,}/)
                     .map((para, pIdx) => (
@@ -435,7 +500,7 @@ export function CaseReferenceCard({
                     ))}
                 </div>
               ) : (
-                <p className="whitespace-pre-line text-xs leading-relaxed text-[#0F172A]">
+                <p className="whitespace-pre-line text-xs leading-relaxed text-[#102A43] selection:bg-[#B4833E]/25 selection:text-[#102A43]">
                   {item.chunk_text || "Excerpt unavailable"}
                 </p>
               )}

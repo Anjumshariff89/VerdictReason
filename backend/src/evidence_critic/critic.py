@@ -163,6 +163,27 @@ def _extract_meaningful_terms(
     return terms
 
 
+_EXPLICIT_65B_RE = re.compile(r"\b(?:section\s+65\s*-?\s*b|65\s*-?\s*b)\b", re.IGNORECASE)
+
+
+def classify_query_intent_mode(
+    query: str,
+    statutory_resolver_result: StatutoryResolverResult | None = None,
+) -> str:
+    """Classify query as 'pure_judicial', 'pure_statutory', or 'mixed'."""
+    ev_class = classify_evidence_query(query, statutory_resolver_result)
+    has_stat_ref = bool(
+        (statutory_resolver_result and any(cid.startswith(("BSA_", "IEA_")) for cid in statutory_resolver_result.normalized_ids))
+        or ev_class.has_bsa_reference
+        or ev_class.has_historical_iea
+        or _EXPLICIT_65B_RE.search(query or "")
+    )
+    if not has_stat_ref:
+        return "pure_judicial"
+    asks_case_law = bool(re.search(r"\b(courts?|judgments?|orders?|bail|cases?)\b", query, re.I))
+    return "mixed" if asks_case_law else "pure_statutory"
+
+
 def evaluate_coverage(
     query: str,
     rrf_passages: list[dict[str, Any]],

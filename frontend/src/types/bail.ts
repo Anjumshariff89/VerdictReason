@@ -13,6 +13,7 @@ export interface AnalyzeRequest {
 
 export interface RetrievedCase {
   case_id: string;
+  chunk_id?: string;
   case_title: string;
   court: string;
   region: string;
@@ -28,6 +29,14 @@ export interface RetrievedCase {
   prior_cases: string;
   chunk_text: string;
   rrf_score: number;
+  document_type?: string;
+  source_url?: string | null;
+  source_authority?: string | null;
+  page_start?: number | null;
+  page_end?: number | null;
+  source_hash?: string | null;
+  source_doc_hash?: string | null;
+  verification_status?: string | null;
 }
 
 export interface AgentTrace {

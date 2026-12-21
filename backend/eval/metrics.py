@@ -131,6 +131,11 @@ def aggregate_system_metrics(
     def _rate(num: int, den: int) -> float | str:
         return round((num / den) * 100.0, 2) if den > 0 else "N/A"
 
+    retry_uplift = compute_one_retry_uplift(records)
+    abstention_precision = compute_abstention_precision(records)
+    citation_recall = compute_citation_recall(records)
+    latency_percentiles = compute_latency_percentiles(records, mode=mode)
+
     return {
         "query_count": n,
         "citation_id_integrity_rate_pct": citation_integrity,
@@ -143,6 +148,9 @@ def aggregate_system_metrics(
             "false_abstention_answerable_pct": _rate(answerable_abstained, answerable_total),
             "confusion_matrix": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
         },
+        "abstention_precision": abstention_precision,
+        "one_retry_uplift": retry_uplift,
+        "citation_recall": citation_recall,
         "guardrail_pass_rate_pct": _rate(guardrail_passes, n),
         "retrieval_calls": retrieval_calls,
         "planned_subqueries": planned_subqueries,
@@ -158,6 +166,7 @@ def aggregate_system_metrics(
                 "total_avg_ms": round(sum(total_latencies) / n, 2) if n else "N/A",
                 "p50_total_ms": percentile(total_latencies, 50),
                 "p95_total_ms": percentile(total_latencies, 95),
+                **latency_percentiles,
             }
             if mode == "live"
             else {
@@ -165,6 +174,214 @@ def aggregate_system_metrics(
                 "total_avg_ms": "N/A (mock mode)",
                 "p50_total_ms": "N/A (mock mode)",
                 "p95_total_ms": "N/A (mock mode)",
+                **latency_percentiles,
             }
         ),
+    }
+
+
+def compute_one_retry_uplift(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Measure whether 1-retry changed top-k case IDs and separately track relevance gain/loss."""
+    n = len(records)
+    changed_count = 0
+    improved_count = 0
+    declined_count = 0
+    per_query: list[dict[str, Any]] = []
+
+    for rec in records:
+        initial_ids = list(rec.get("initial_top_k_case_ids") or [])
+        retry_ids = list(rec.get("retry_top_k_case_ids") or initial_ids)
+        changed = bool(rec.get("corrective_retries")) and (set(initial_ids) != set(retry_ids))
+        if changed:
+            changed_count += 1
+        delta = rec.get("retry_relevance_delta")
+        if delta is not None:
+            if delta > 0:
+                improved_count += 1
+            elif delta < 0:
+                declined_count += 1
+        per_query.append(
+            {
+                "query_id": rec.get("query_id"),
+                "initial_top_k_case_ids": initial_ids,
+                "retry_top_k_case_ids": retry_ids,
+                "changed": changed,
+            }
+        )
+
+    return {
+        "query_count": n,
+        "changed_count": changed_count,
+        "changed_pct": round((changed_count / n) * 100.0, 2) if n else 0.0,
+        "improved_count": improved_count,
+        "declined_count": declined_count,
+        "per_query": per_query,
+    }
+
+
+def compute_abstention_precision(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute abstention precision, recall, false abstentions (FP), and missed abstentions (FN)."""
+    tp = fp = tn = fn = 0
+    for rec in records:
+        expected = bool(rec.get("expected_abstention"))
+        actual = bool(rec.get("abstained"))
+        if expected and actual:
+            tp += 1
+        elif not expected and actual:
+            fp += 1
+        elif not expected and not actual:
+            tn += 1
+        else:
+            fn += 1
+
+    precision = round((tp / (tp + fp)) * 100.0, 2) if (tp + fp) > 0 else "N/A"
+    recall = round((tp / (tp + fn)) * 100.0, 2) if (tp + fn) > 0 else "N/A"
+    return {
+        "precision_pct": precision,
+        "recall_pct": recall,
+        "false_abstentions": fp,
+        "missed_abstentions": fn,
+        "tp": tp,
+        "fp": fp,
+        "tn": tn,
+        "fn": fn,
+    }
+
+
+def compute_citation_recall(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute citation recall and precision from expected vs emitted/retrieved citations."""
+    expected_total = 0
+    retrieved_total = 0
+    correctly_cited = 0
+    missing_total = 0
+    invalid_total = 0
+
+    for rec in records:
+        expected = set(rec.get("expected_citations") or [])
+        cited = list(rec.get("cited_case_ids") or [])
+        valid_ids = set(rec.get("allowed_citations") or rec.get("retrieved_case_ids") or [])
+        cited_set = set(cited)
+
+        expected_total += len(expected)
+        retrieved_total += len(cited)
+        if expected:
+            hits = expected & cited_set
+            correctly_cited += len(hits)
+            missing_total += len(expected - cited_set)
+        if valid_ids:
+            invalid_total += sum(1 for c in cited if c not in valid_ids)
+        else:
+            invalid_total += int(rec.get("invalid_citations", 0))
+
+    recall = round((correctly_cited / expected_total) * 100.0, 2) if expected_total > 0 else "N/A"
+    valid_cited = max(0, retrieved_total - invalid_total)
+    precision = round((valid_cited / retrieved_total) * 100.0, 2) if retrieved_total > 0 else "N/A"
+    return {
+        "expected_citation_count": expected_total,
+        "retrieved_citation_count": retrieved_total,
+        "correctly_cited_expected": correctly_cited,
+        "missing_expected_citations": missing_total,
+        "invalid_or_fabricated_citations": invalid_total,
+        "citation_recall_pct": recall,
+        "citation_precision_pct": precision,
+    }
+
+
+def compute_latency_percentiles(records: list[dict[str, Any]], *, mode: str = "live") -> dict[str, Any]:
+    """Compute p50/p95/p99 for retrieval, generation, and end-to-end (first-attempt vs retry-inclusive)."""
+    if mode != "live":
+        na = f"N/A ({mode} mode)"
+        return {
+            "sample_size": len(records),
+            "mode": mode,
+            "retrieval_p50_ms": na,
+            "retrieval_p95_ms": na,
+            "retrieval_p99_ms": na,
+            "generation_p50_ms": na,
+            "generation_p95_ms": na,
+            "generation_p99_ms": na,
+            "e2e_p50_ms": na,
+            "e2e_p95_ms": na,
+            "e2e_p99_ms": na,
+            "first_attempt_p95_ms": na,
+            "retry_inclusive_p95_ms": na,
+        }
+    ret = [float(r["retrieval_latency_ms"]) for r in records if r.get("retrieval_latency_ms") is not None]
+    gen = [float(r["generation_latency_ms"]) for r in records if r.get("generation_latency_ms") is not None]
+    e2e = [float(r["total_latency_ms"]) for r in records if r.get("total_latency_ms") is not None]
+    first_only = [
+        float(r["total_latency_ms"])
+        for r in records
+        if r.get("total_latency_ms") is not None and not r.get("corrective_retries")
+    ]
+    retry_inc = [
+        float(r["total_latency_ms"])
+        for r in records
+        if r.get("total_latency_ms") is not None and r.get("corrective_retries")
+    ]
+    return {
+        "sample_size": len(records),
+        "mode": mode,
+        "retrieval_p50_ms": percentile(ret, 50),
+        "retrieval_p95_ms": percentile(ret, 95),
+        "retrieval_p99_ms": percentile(ret, 99),
+        "generation_p50_ms": percentile(gen, 50),
+        "generation_p95_ms": percentile(gen, 95),
+        "generation_p99_ms": percentile(gen, 99),
+        "e2e_p50_ms": percentile(e2e, 50),
+        "e2e_p95_ms": percentile(e2e, 95),
+        "e2e_p99_ms": percentile(e2e, 99),
+        "first_attempt_p95_ms": percentile(first_only, 95),
+        "retry_inclusive_p95_ms": percentile(retry_inc, 95),
+    }
+
+
+def compute_retrieval_recall(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute retrieval recall over human-annotated expected_case_ids vs retrieved_case_ids."""
+    expected_total = 0
+    matched_total = 0
+    for rec in records:
+        expected = set(rec.get("expected_case_ids") or [])
+        retrieved = set(rec.get("retrieved_case_ids") or [])
+        expected_total += len(expected)
+        if expected:
+            matched_total += len(expected & retrieved)
+    recall = round((matched_total / expected_total) * 100.0, 2) if expected_total > 0 else "N/A"
+    return {
+        "expected_case_count": expected_total,
+        "matched_case_count": matched_total,
+        "retrieval_recall_pct": recall,
+    }
+
+
+def compute_statutory_rejection_stats(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Track unverified statutory passage rejections across evaluation records."""
+    rejected_total = sum(int(rec.get("rejected_unverified_statutory_count", 0)) for rec in records)
+    queries_with_rejection = sum(
+        1 for rec in records if int(rec.get("rejected_unverified_statutory_count", 0)) > 0
+    )
+    return {
+        "query_count": len(records),
+        "rejected_unverified_statutory_total": rejected_total,
+        "queries_with_rejection": queries_with_rejection,
+    }
+
+
+def compute_dataset_completeness(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute annotation completeness for versioned evaluation datasets."""
+    total = len(records)
+    pending = sum(1 for r in records if r.get("annotation_status") == "PENDING_HUMAN_ANNOTATION")
+    approved = sum(1 for r in records if r.get("annotation_status") == "APPROVED")
+    annotated_gt = sum(
+        1
+        for r in records
+        if bool(r.get("expected_case_ids")) or bool(r.get("expected_citations"))
+    )
+    completeness_pct = round((approved / total) * 100.0, 2) if total > 0 else 0.0
+    return {
+        "total_queries": total,
+        "pending_human_annotation": pending,
+        "approved_count": approved,
+        "annotated_ground_truth_count": annotated_gt,
+        "completeness_pct": completeness_pct,
     }

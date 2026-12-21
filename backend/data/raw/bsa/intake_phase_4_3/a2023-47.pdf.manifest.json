@@ -1,0 +1,17 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "BSA-INTAKE-2025-10-06-ACT47",
+  "exact_official_url": "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf",
+  "issuing_authority": "Parliament of India / Ministry of Law and Justice (India Code)",
+  "document_title": "The Bharatiya Sakshya Adhiniyam, 2023 (Act No. 47 of 2023) [As on the 6th October, 2025]",
+  "publication_date": "2023-12-25",
+  "retrieval_timestamp": "2026-12-19T21:46:57+05:30",
+  "original_filename": "a2023-47.pdf",
+  "stored_filename": "a2023-47.pdf",
+  "sha256": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5",
+  "pdf_page_count": 54,
+  "source_classification": "consolidated_text",
+  "authentication_status": "OFFICIAL_SOURCE_PROVENANCE_INCOMPLETE",
+  "reviewer_verification_status": "PENDING_HUMAN_REVIEW",
+  "notes_and_limitations": "Byte-for-byte identical (SHA-256 554b2b4a...116d5) to baseline backend/data/raw/bsa/a2023-47.pdf (As on 6 October 2025). Post-2025-10-06 statutory currency remains unverified."
+}

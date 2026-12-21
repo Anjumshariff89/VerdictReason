@@ -151,7 +151,14 @@ export function QueryFilterForm({
     onSubmitQuery(values.query.trim(), filters);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey && (!acOpen || activeIdx < 0)) {
+      e.preventDefault();
+      if (!isPending) {
+        void handleSubmit(handleValidSubmit)();
+      }
+      return;
+    }
     if (!acOpen || suggestions.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -174,42 +181,43 @@ export function QueryFilterForm({
   const { onBlur: rhfQueryBlur, ...queryRegister } = register("query");
 
   return (
-    <Card className="border-l-4 border-l-[#B45309] p-5 md:p-6">
+    <Card className="border-[#E2E8F0] border-l-4 border-l-[#B4833E] bg-white p-5 md:p-6">
       <form onSubmit={handleSubmit(handleValidSubmit)} className="space-y-4">
         <div className="relative">
           <label
             htmlFor="bail-query"
-            className="mb-2 block text-sm font-semibold text-[#0F172A]"
+            className="mb-2 block text-sm font-semibold text-[#102A43]"
           >
             Ask a Judicial Reasoning Question
           </label>
-          <div className="flex flex-col gap-2.5 sm:flex-row">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
-              <input
+              <Search className="pointer-events-none absolute left-3.5 top-4 h-4 w-4 text-[#334E68]" />
+              <textarea
                 id="bail-query"
-                type="text"
+                rows={2}
                 role="combobox"
                 aria-expanded={acOpen && suggestions.length > 0}
                 aria-controls={listboxId}
                 aria-activedescendant={activeIdx >= 0 ? `${listboxId}-${activeIdx}` : undefined}
                 autoComplete="off"
-                placeholder="e.g., What reasons do courts give for rejecting bail in narcotics cases?"
+                disabled={isPending}
+                placeholder="e.g., Why was bail rejected in NDPS cases?"
                 onFocus={() => setAcOpen(true)}
                 onBlur={(e) => {
                   rhfQueryBlur(e);
                   setTimeout(() => setAcOpen(false), 150);
                 }}
                 onKeyDown={handleKeyDown}
-                className="h-[54px] w-full rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] pl-10 pr-10 text-sm text-[#0F172A] placeholder:text-[#475569]/70 focus:border-[#B45309] focus:outline-none focus:ring-2 focus:ring-[#B45309]/25"
+                className="min-h-[60px] w-full resize-y rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] py-3 pl-10 pr-10 text-sm leading-relaxed text-[#102A43] placeholder:text-[#334E68]/65 focus:border-[#B4833E] focus:outline-none focus:ring-2 focus:ring-[#B4833E]/25 disabled:opacity-60"
                 {...queryRegister}
               />
-              {watchedQuery && (
+              {watchedQuery && !isPending && (
                 <button
                   type="button"
                   onClick={() => setValue("query", "", { shouldValidate: false })}
                   aria-label="Clear query"
-                  className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#475569] hover:bg-[#E5E2DA]/50 hover:text-[#0F172A]"
+                  className="absolute right-2.5 top-3 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#334E68] hover:bg-[#E2E8F0]/60 hover:text-[#102A43]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -220,7 +228,7 @@ export function QueryFilterForm({
                   id={listboxId}
                   role="listbox"
                   aria-label="Suggested legal research questions"
-                  className="absolute left-0 right-0 top-[58px] z-30 max-h-60 overflow-auto rounded-xl border border-[#E5E2DA] bg-white p-1.5 shadow-lg"
+                  className="absolute left-0 right-0 top-[66px] z-30 max-h-60 overflow-auto rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-lg"
                 >
                   {suggestions.map((s, idx) => (
                     <li
@@ -235,8 +243,8 @@ export function QueryFilterForm({
                       }}
                       className={`cursor-pointer rounded-lg px-3 py-2 text-xs leading-relaxed ${
                         idx === activeIdx
-                          ? "bg-[#0F172A] text-white"
-                          : "text-[#0F172A] hover:bg-[#FAF9F6]"
+                          ? "bg-[#102A43] text-white"
+                          : "text-[#102A43] hover:bg-[#FAF8F5]"
                       }`}
                     >
                       {s}
@@ -246,11 +254,11 @@ export function QueryFilterForm({
               )}
             </div>
 
-            <Button type="submit" disabled={isPending} className="h-[54px] shrink-0 px-6">
+            <Button type="submit" disabled={isPending} className="min-h-[60px] shrink-0 px-6">
               {isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Analysing...</span>
+                  <span>Analysing retrieved judgments...</span>
                 </>
               ) : (
                 <span>Analyse Judgments</span>
@@ -299,9 +307,9 @@ export function QueryFilterForm({
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="px-2 py-1 text-xs font-medium text-[#475569] underline hover:text-[#0F172A]"
+                className="px-2 py-1 text-xs font-semibold text-[#334E68] underline hover:text-[#102A43]"
               >
-                Clear all
+                Clear Filters
               </button>
             </div>
           )}
@@ -358,12 +366,12 @@ export function QueryFilterForm({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#475569]">
+              <label className="mb-1 block text-xs font-semibold text-[#334E68]">
                 Court
               </label>
               <select
                 {...register("court")}
-                className="min-h-[44px] w-full rounded-xl border border-[#E5E2DA] bg-white px-3 py-2 text-xs text-[#0F172A] focus:border-[#B45309] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102A43] focus:border-[#B4833E] focus:outline-none"
               >
                 {COURTS.map((ct) => (
                   <option key={ct} value={ct}>
@@ -371,6 +379,17 @@ export function QueryFilterForm({
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-[#E2E8F0] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#334E68]">
+                <span className="font-medium">
+                  Date Range Filter: <span className="font-mono-code text-[11px]">Unavailable</span>
+                </span>
+                <span className="text-[11px] text-[#334E68]/80">
+                  Server-side date-range filtering requires backend RetrievalFilters support; only API-supported filters are active above.
+                </span>
+              </div>
             </div>
           </div>
         )}

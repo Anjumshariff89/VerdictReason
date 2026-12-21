@@ -26,6 +26,64 @@ FASTEMBED_CACHE_DIR = os.getenv("FASTEMBED_CACHE_DIR", "./fastembed_cache")
 MAX_QUERY_CHARS = 2000
 DEFAULT_TOP_K = 8
 
+ALLOWED_FILTER_FIELDS = frozenset(
+    {"crime_type", "bail_outcome", "bail_type", "court", "bail_cancellation_case"}
+)
+ALLOWED_FILTER_OPERATORS = frozenset({"eq"})
+_SQLI_PATTERN = re.compile(
+    r"(?:;|--|/\*|\*/|\b(?:union\s+select|drop\s+table|delete\s+from|insert\s+into|update\s+\w+\s+set|or\s+1\s*=\s*1)\b)",
+    re.IGNORECASE,
+)
+
+
+class FilterValidationError(ValueError):
+    """Raised when planner or caller metadata filters fail strict allowlist validation."""
+
+
+def validate_metadata_filters(filters: dict[str, Any] | None) -> dict[str, Any]:
+    """Validate metadata filters against explicit field, operator, and type allowlists.
+
+    Never silently drops invalid fields/operators; always raises FilterValidationError.
+    """
+    if filters is None:
+        return {}
+    if not isinstance(filters, dict):
+        raise FilterValidationError("Filters must be a JSON object.")
+
+    validated: dict[str, Any] = {}
+    for raw_key, raw_val in filters.items():
+        if not isinstance(raw_key, str) or raw_key not in ALLOWED_FILTER_FIELDS:
+            raise FilterValidationError(f"Unsupported metadata filter field: {raw_key!r}")
+
+        if raw_val is None:
+            continue
+
+        # Support optional explicit operator dict {"eq": value}; reject all other operators/nested dicts
+        if isinstance(raw_val, dict):
+            if len(raw_val) != 1:
+                raise FilterValidationError(f"Malformed operator structure for {raw_key!r}.")
+            op, inner_val = next(iter(raw_val.items()))
+            if op not in ALLOWED_FILTER_OPERATORS:
+                raise FilterValidationError(f"Unsupported filter operator {op!r} for {raw_key!r}.")
+            raw_val = inner_val
+
+        if raw_key == "bail_cancellation_case":
+            if type(raw_val) is not bool:
+                raise FilterValidationError(f"Filter {raw_key!r} must be a boolean.")
+            validated[raw_key] = raw_val
+            continue
+
+        if not isinstance(raw_val, str):
+            raise FilterValidationError(f"Filter {raw_key!r} must be a string.")
+        cleaned = raw_val.strip()
+        if len(cleaned) > 120:
+            raise FilterValidationError(f"Filter {raw_key!r} exceeds maximum length.")
+        if _SQLI_PATTERN.search(cleaned):
+            raise FilterValidationError(f"Filter {raw_key!r} contains disallowed characters.")
+        validated[raw_key] = cleaned
+
+    return validated
+
 _CRIME_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b(narcotics|ndps|ganja|heroin|charas|opium|contraband|drug)\b", re.I), "Narcotics"),
     (re.compile(r"\battempt\s+to\s+murder\b", re.I), "Attempt to Murder"),
@@ -132,25 +190,23 @@ def merge_filters(
     explicit_filters: dict[str, Any] | None,
     parsed_intent: dict[str, Any],
 ) -> dict[str, Any]:
-    """Merge parsed query intent with explicit UI filters (explicit overrides)."""
+    """Merge parsed query intent with validated explicit UI filters (explicit overrides)."""
+    validated_explicit = validate_metadata_filters(explicit_filters)
     merged = dict(parsed_intent)
-    if explicit_filters:
-        for key, val in explicit_filters.items():
-            if val is None:
+    for key, val in validated_explicit.items():
+        if isinstance(val, str):
+            cleaned = val.strip()
+            if not cleaned or cleaned.lower() in {"all", "any"}:
+                merged.pop(key, None)
                 continue
-            if isinstance(val, str):
-                cleaned = val.strip()
-                if not cleaned or cleaned.lower() in {"all", "any"}:
-                    merged.pop(key, None)
-                    continue
-                if key == "bail_outcome" and cleaned.lower() == "cancelled":
-                    merged["bail_cancellation_case"] = True
-                    merged.pop("bail_outcome", None)
-                    continue
-                merged[key] = cleaned
-            elif isinstance(val, bool) and val:
-                merged[key] = True
-    return merged
+            if key == "bail_outcome" and cleaned.lower() == "cancelled":
+                merged["bail_cancellation_case"] = True
+                merged.pop("bail_outcome", None)
+                continue
+            merged[key] = cleaned
+        elif isinstance(val, bool) and val:
+            merged[key] = True
+    return validate_metadata_filters(merged)
 
 
 def _suggest_relaxations(active_filters: dict[str, Any]) -> list[str]:
@@ -180,7 +236,7 @@ def retrieve_judgments(
     """Execute hybrid search (pgvector + FTS + metadata filters) via Supabase RRF."""
     normalized_query = re.sub(r"\s+", " ", query).strip()[:MAX_QUERY_CHARS]
     parsed_intent = parse_query_intent(normalized_query)
-    active_filters = merge_filters(filters, parsed_intent)
+    active_filters = validate_metadata_filters(merge_filters(filters, parsed_intent))
 
     if not normalized_query:
         return {

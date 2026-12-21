@@ -23,6 +23,7 @@ class RetrieveRequest(BaseModel):
 
 class RetrievedCase(BaseModel):
     case_id: str
+    chunk_id: str | None = None
     case_title: str
     court: str = "Unknown"
     region: str = "Unknown"
@@ -38,6 +39,14 @@ class RetrievedCase(BaseModel):
     prior_cases: str = "Unknown"
     chunk_text: str
     rrf_score: float = 0.0
+    document_type: str | None = None
+    source_url: str | None = None
+    source_authority: str | None = None
+    page_start: int | None = None
+    page_end: int | None = None
+    source_hash: str | None = None
+    source_doc_hash: str | None = None
+    verification_status: str | None = None
 
 
 class RetrieveResponse(BaseModel):

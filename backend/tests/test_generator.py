@@ -125,3 +125,32 @@ def test_api_analyze_endpoint(monkeypatch) -> None:
     assert body["thematic_summary"].startswith("Based on the cases retrieved,")
     assert len(body["retrieved_cases"]) == 1
     assert "1 July 2024" in body["statutory_notice"]
+
+
+def test_synthesize_server_error_falls_back_to_secondary_model() -> None:
+    from google.genai import errors as genai_errors
+
+    seen_models: list[str] = []
+
+    def _generate_content_server_err(**kwargs):
+        model = kwargs.get("model")
+        seen_models.append(str(model))
+        if model == "gemini-3.5-flash-lite":
+            raise genai_errors.ServerError(503, {"error": {"message": "overloaded"}}, None)
+        return SimpleNamespace(
+            text=(
+                "Based on the cases retrieved, bail was rejected "
+                "[Jibangshu Paul vs National Investigation Agency, Gauhati High Court, 2011-07-27]."
+            )
+        )
+
+    fake_client = SimpleNamespace(models=SimpleNamespace(generate_content=_generate_content_server_err))
+    res = synthesize_reasoning(
+        "Why reject bail in narcotics cases?",
+        {"status": "low_evidence", "results": [SAMPLE_CASE]},
+        model_id="gemini-3.5-flash-lite",
+        client=fake_client,
+    )
+    assert seen_models == ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
+    assert res["status"] == "ok"
+    assert res["model_id"] == "gemini-2.5-flash"

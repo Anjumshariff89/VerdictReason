@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg: #faf8f3;
+  --bg: #faf8f5;
   --surface: #ffffff;
-  --border: #e5e2da;
-  --navy: #0f233a;
-  --ink-muted: #475569;
-  --gold: #a8792a;
+  --border: #e2e8f0;
+  --navy: #102a43;
+  --ink-muted: #334e68;
+  --gold: #b4833e;
   --gold-tint: #fef3e2;
-  --granted: #166534;
-  --granted-bg: #ecfdf3;
-  --rejected: #991b1b;
+  --granted: #1e6f50;
+  --granted-bg: #ecfdf5;
+  --rejected: #9b2c2c;
   --rejected-bg: #fef2f2;
 }
 
@@ -28,6 +28,7 @@ body {
 
 .font-mono-code {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

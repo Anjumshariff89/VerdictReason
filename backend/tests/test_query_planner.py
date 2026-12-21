@@ -142,21 +142,22 @@ def test_max_three_subqueries_and_deterministic_ordering() -> None:
 
 
 def test_supported_and_unsupported_metadata_filters() -> None:
+    import pytest
+    from src.retriever import FilterValidationError
+
     plan = plan_queries(
         "Bail under Section 420 IPC",
         base_filters={
             "crime_type": "Fraud or Cheating",
             "court": "Delhi High Court",
-            "year": "2024",
-            "ipc_sections": "420",
-            "unknown_col": "foo",
         },
     )
     filters = plan.subqueries[0].filters
     assert filters == {"crime_type": "Fraud or Cheating", "court": "Delhi High Court"}
-    assert "year" not in filters
-    assert "ipc_sections" not in filters
-    assert "unknown_col" not in filters
+
+    for bad_key, bad_val in [("year", "2024"), ("ipc_sections", "420"), ("unknown_col", "foo")]:
+        with pytest.raises(FilterValidationError):
+            plan_queries("Bail under Section 420 IPC", base_filters={bad_key: bad_val})
 
 
 def test_chunk_level_dedup_case_id_fallback_and_provenance() -> None:

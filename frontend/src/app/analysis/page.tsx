@@ -3,6 +3,7 @@
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { CaseReferenceCard, toCaseDomId } from "@/components/CaseReferenceCard";
+import { CoverageStateBanner } from "@/components/CoverageStateBanner";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
 import { RetrievedDistributionChart } from "@/components/RetrievedDistributionChart";
 import { ThematicSummary } from "@/components/ThematicSummary";
@@ -54,6 +55,8 @@ export default function AnalysisPage() {
         subtitle={response.query ? `Active Query: "${response.query}"` : undefined}
       />
 
+      <CoverageStateBanner data={response} surface="light" />
+
       <ThematicSummary
         data={response}
         query={query || response.query}
@@ -83,28 +86,28 @@ export default function AnalysisPage() {
           <RetrievedDistributionChart cases={cases} />
 
           <Card className="p-6">
-            <h2 className="font-serif-display text-lg font-semibold text-[#0F172A]">
+            <h2 className="font-serif-display text-lg font-semibold text-[#102A43]">
               Outcome Grouping — Among the {cases.length} cases retrieved
             </h2>
-            <p className="mt-1 text-xs text-[#475569]">
+            <p className="mt-1 text-xs text-[#334E68]">
               Counts reflect only the {cases.length} cases retrieved for this query, never corpus-wide probabilities.
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="rounded-xl border border-[#166534]/25 bg-[#ECFDF3] p-4">
+              <div className="rounded-xl border border-[#1E6F50]/25 bg-[#ECFDF5] p-4">
                 <OutcomeBadge outcome="Granted" />
-                <p className="mt-2 text-2xl font-bold text-[#166534]">
+                <p className="mt-2 text-2xl font-bold text-[#1E6F50] tabular-nums">
                   <AnimatedCounter value={granted.length} />
                 </p>
               </div>
-              <div className="rounded-xl border border-[#991B1B]/25 bg-[#FEF2F2] p-4">
+              <div className="rounded-xl border border-[#9B2C2C]/25 bg-[#FEF2F2] p-4">
                 <OutcomeBadge outcome="Rejected" />
-                <p className="mt-2 text-2xl font-bold text-[#991B1B]">
+                <p className="mt-2 text-2xl font-bold text-[#9B2C2C] tabular-nums">
                   <AnimatedCounter value={rejected.length} />
                 </p>
               </div>
-              <div className="rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] p-4">
                 <OutcomeBadge outcome="Other / Unknown" />
-                <p className="mt-2 text-2xl font-bold text-[#0F172A]">
+                <p className="mt-2 text-2xl font-bold text-[#102A43] tabular-nums">
                   <AnimatedCounter value={other.length} />
                 </p>
               </div>
@@ -112,7 +115,7 @@ export default function AnalysisPage() {
           </Card>
 
           <div className="space-y-3">
-            <h2 className="font-serif-display text-lg font-semibold text-[#F8F4EC]">
+            <h2 className="font-serif-display text-lg font-semibold text-[#102A43]">
               Supporting Precedents ({cases.length})
             </h2>
             {cases.map((item, idx) => (

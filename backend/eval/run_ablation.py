@@ -245,6 +245,9 @@ def _run_system_a(
     retrieved_chunk_ids = {
         str(c.get("chunk_id") or c.get("case_id") or "") for c in results if c.get("case_id")
     }
+    initial_top_k_case_ids = sorted(retrieved_case_ids)
+    retry_top_k_case_ids = sorted(retrieved_case_ids)
+    gen_ms = 0.0
 
     if not results:
         payload = {
@@ -257,7 +260,9 @@ def _run_system_a(
             "disclaimer": None,
         }
     else:
+        t_gen0 = time.perf_counter()
         synth = synth_fn(row["query"], retrieval)
+        gen_ms = (time.perf_counter() - t_gen0) * 1000.0
         payload = {
             "status": synth.get("status", "ok"),
             "query": row["query"],
@@ -296,7 +301,17 @@ def _run_system_a(
         "unique_chunk_count": len(retrieved_chunk_ids),
         "unique_case_count": len(retrieved_case_ids),
         "retrieval_latency_ms": round(retrieval_ms, 2),
+        "generation_latency_ms": round(gen_ms, 2),
         "total_latency_ms": round(total_ms, 2),
+        "initial_top_k_case_ids": initial_top_k_case_ids,
+        "retry_top_k_case_ids": retry_top_k_case_ids,
+        "expected_citations": list(row.get("expected_citations") or []),
+        "cited_case_ids": emitted,
+        "retrieved_case_ids": sorted(retrieved_case_ids),
+        "allowed_citations": sorted(
+            retrieved_case_ids
+            | {str(c.get("case_title", "")) for c in results if c.get("case_title")}
+        ),
     }
 
 
@@ -350,6 +365,7 @@ def _run_system_b(
         else initial_resolver
     )
 
+    initial_top_k_case_ids = [str(c.get("case_id", "")) for c in results if c.get("case_id")]
     retry_fired = False
     retry_reason: str | None = None
     coverage = evaluate_coverage(query, results, resolver_res)
@@ -364,12 +380,14 @@ def _run_system_b(
             results = merge_passages(results, retry_res["results"], limit=6)
         coverage = evaluate_coverage(query, results, resolver_res)
 
+    retry_top_k_case_ids = [str(c.get("case_id", "")) for c in results if c.get("case_id")]
     retrieval_ms = (time.perf_counter() - t_ret0) * 1000.0
     retrieved_case_ids = {str(c.get("case_id", "")) for c in results if c.get("case_id")}
     retrieved_chunk_ids = {
         str(c.get("chunk_id") or c.get("case_id") or "") for c in results if c.get("case_id")
     }
 
+    gen_ms = 0.0
     if not results or coverage.coverage_status == "insufficient":
         raw_payload: dict[str, Any] = {
             "status": "abstained",
@@ -383,7 +401,9 @@ def _run_system_b(
         }
     else:
         retrieval_obj = {"status": "ok", "query": query, "results": results}
+        t_gen0 = time.perf_counter()
         synth = synth_fn(query, retrieval_obj)
+        gen_ms = (time.perf_counter() - t_gen0) * 1000.0
         raw_payload = {
             "status": synth.get("status", "ok"),
             "query": query,
@@ -429,7 +449,17 @@ def _run_system_b(
         "unique_chunk_count": len(retrieved_chunk_ids),
         "unique_case_count": len(retrieved_case_ids),
         "retrieval_latency_ms": round(retrieval_ms, 2),
+        "generation_latency_ms": round(gen_ms, 2),
         "total_latency_ms": round(total_ms, 2),
+        "initial_top_k_case_ids": initial_top_k_case_ids,
+        "retry_top_k_case_ids": retry_top_k_case_ids,
+        "expected_citations": list(row.get("expected_citations") or []),
+        "cited_case_ids": list(audited.cited_cases),
+        "retrieved_case_ids": sorted(retrieved_case_ids),
+        "allowed_citations": sorted(
+            retrieved_case_ids
+            | {str(c.get("case_title", "")) for c in results if c.get("case_title")}
+        ),
     }
 
 

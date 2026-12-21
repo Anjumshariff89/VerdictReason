@@ -41,10 +41,10 @@ export function SearchLoadingTracker() {
       transition={{ duration: 0.3, ease: EASE_JUDICIAL }}
       className="space-y-4"
     >
-      <Card className="overflow-hidden border border-[#334155] border-l-4 border-l-[#B45309] bg-[#0F172A] p-5 text-[#F8FAFC]">
+      <Card className="overflow-hidden border border-[#334155] border-l-4 border-l-[#B4833E] bg-[#102A43] p-5 text-[#F8FAFC]">
         <div className="mb-3 flex items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#E2E8F0]">
-            Research Pipeline Active
+            Analysing retrieved judgments...
           </p>
           <span className="font-mono-code text-[11px] text-[#FBBF24]">
             Step {stageIdx + 1} / {STAGES.length}

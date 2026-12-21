@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
         />
       </head>
-      <body className="min-h-screen bg-[#FAF9F6] text-[#0F172A] antialiased">
+      <body className="min-h-screen bg-[#FAF8F5] text-[#102A43] antialiased">
         <Providers>
           <ResearchProvider>
             <AppShell>{children}</AppShell>
