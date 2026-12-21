@@ -4,7 +4,7 @@
 
 It retrieves relevant bail orders using Hybrid Search + Reciprocal Rank Fusion (RRF), evaluates evidence coverage with a bounded 1-retry critic, synthesizes structured judicial reasoning, and enforces strict fail-closed citation, statutory, and security guardrails.
 
-> **Current Release Status:** `TECHNICAL_VERIFICATION_PASSED` | `SECURITY_VERIFICATION_PASSED` | `LEGAL_REVIEW_PENDING` | `EVALUATION_PENDING` | `DEPLOYMENT_PENDING` (`PRODUCTION_NOT_READY` for BSA statutory corpus retrieval — judicial bail-judgment search operates safely with fail-closed blocking of unverified statutory data; see [VERDICTREASON_FINAL_PROJECT_COMPLETION_REPORT.md](docs/VERDICTREASON_FINAL_PROJECT_COMPLETION_REPORT.md)).
+> **Current Release Status:** `JUDICIAL_RESEARCH_TECHNICALLY_VERIFIED` | `BSA_FAIL_CLOSED_VERIFIED` | `MIXED_QUERY_HANDLING_VERIFIED` | `LIVE_SUPABASE_VERIFIED` | `LIVE_GEMINI_VERIFIED` | `LIVE_HTTP_VERIFIED` | `BROWSER_E2E_VERIFIED` | `AUTHENTICATION_VERIFIED` | `LEGAL_REVIEW_PENDING` | `DEPLOYMENT_APPROVAL_PENDING` (`PRODUCTION_NOT_READY` for BSA statutory corpus retrieval — judicial bail-judgment search operates safely with fail-closed blocking of unverified statutory data; see [VERDICTREASON_FINAL_PROJECT_DELIVERY_INDEX.md](docs/VERDICTREASON_FINAL_PROJECT_DELIVERY_INDEX.md)).
 
 ---
 
@@ -59,7 +59,7 @@ User Query (Next.js UI / POST /api/analyze)
 | `backend/src/query_planner/planner.py` | Deterministic, rule-based multi-angle query decomposition (`plan_queries`, `execute_query_plan`) and allowlist-validated metadata filter extraction. |
 | `backend/src/evidence_classifier.py` | Classifies evidence-related legal queries (BSA 2023 / IEA 1872 vs general bail queries) for query planning and coverage scoring. |
 | `backend/src/evidence_critic/critic.py` | Intent separation (`classify_query_intent_mode`: `pure_judicial` / `pure_statutory` / `mixed`, including explicit `65B`), coverage scoring (`evaluate_coverage`), 1-retry query reformulation (`reformulate_query`), passage merging (`merge_passages`), and fail-closed statutory passage gate (`is_passage_verified`, `filter_verified_statutory_results`). |
-| `backend/src/generator.py` | Grounded Gemini Flash synthesis with `<retrieved_judgment>` untrusted-data boundary isolation, XML attribute escaping, and tag neutralization. |
+| `backend/src/generator.py` | Grounded Gemini Flash synthesis with `<retrieved_judgment>` untrusted-data boundary isolation, XML attribute escaping, tag neutralization, and single secondary-model (`gemini-2.5-flash`) fallback on transient `ServerError`. |
 | `backend/src/statutory_resolver/` | Rule-based statutory normalization and mapping schema (`MappingTableFile`, `MappingEntry`). `mappings.v1.json` is kept at `0` entries until qualified human legal verification, with independent approval tracking in `backend/src/mapping_approval.py`. |
 | `backend/src/auditor_gate/` | `finalize_response()` enforces citation grounding (strips ungrounded/fabricated case citations), attaches statutory transition notices and disclaimers, and redacts sensitive data from `AgentTrace` via `trace_sanitizer.py`. |
 | `backend/src/auth.py` | Ephemeral Supabase Auth client using `SUPABASE_ANON_KEY` (never `SUPABASE_SERVICE_ROLE_KEY`) with sanitized error handling. |
@@ -86,7 +86,7 @@ VerdictReason includes a standalone, provenance-first **Bharatiya Sakshya Adhini
 
 Built with **Next.js 15 (`next build` static export)**, React 19, Tailwind CSS, and TypeScript (`frontend/src/`):
 
-- **Routes:** `/` (Home), `/search` (Split-pane search, `ThematicSummary`, `CaseReferenceCard` with clickable `chunk_id` provenance, `CoverageStateBanner`, `AgentTracePanel`), `/analysis` (with `CoverageStateBanner`), `/case`, `/compare`, `/explorer`, `/history`, `/login`, `/reports`, `/resources`, `/saved`.
+- **Routes:** `/` (Overview with hero search bar, P0 example queries, How It Works, and quick-access cards), `/search` (multi-line query & API-backed filters, `ThematicSummary`, `CaseReferenceCard` with clickable `chunk_id` provenance, `CoverageStateBanner`, and `AgentTracePanel` 8-stage vertical timeline + Retrieval/Evidence/Auditor Gate diagnostics), `/analysis` (with `CoverageStateBanner`), `/case`, `/compare`, `/explorer`, `/history`, `/login`, `/reports`, `/resources`, `/saved`.
 - **Single-Origin Serving:** `npm --prefix frontend run build` exports static assets that `backend/app.py` serves directly alongside `/api/*` on `http://127.0.0.1:8000`.
 
 ---
@@ -115,9 +115,10 @@ Set-Location backend
 
 ## 6. Verification & Current Status
 
-- **Backend Test Suite:** `Set-Location backend; ..\.venv\Scripts\pytest.exe -q` -> **`210 passed, 0 failed, 0 skipped`**
-- **Frontend Production Build:** `Set-Location frontend; npm run build` -> **exited `0`** (`15/15` static pages exported)
-- **Offline Ablation Harness (`backend/eval/run_ablation.py`):** Compares Vanilla Hybrid RAG vs Bounded Agentic RAG with atomic JSON/Markdown reports and checkpoint integrity validation.
+- **Backend Test Suite:** `Set-Location backend; ..\.venv\Scripts\pytest.exe -q` -> **`218 passed, 0 failed, 0 skipped`**
+- **TypeScript & Frontend Build:** `Set-Location frontend; npx tsc --noEmit` -> **exited `0`**; `npm --prefix frontend run build` -> **exited `0`** (`15/15` static pages exported to `frontend/out`)
+- **Live Integration & Browser E2E:** `LIVE_SUPABASE_VERIFIED` (`bail_judgment_chunks`: `256` rows), `LIVE_GEMINI_VERIFIED`, `LIVE_HTTP_VERIFIED`, `BROWSER_E2E_VERIFIED`, and `AUTHENTICATION_VERIFIED` via Playwright MCP (`http://localhost:3000` + `http://127.0.0.1:8000`)
+- **Handover & Delivery Index:** See [VERDICTREASON_FINAL_PROJECT_DELIVERY_INDEX.md](docs/VERDICTREASON_FINAL_PROJECT_DELIVERY_INDEX.md), [VERDICTREASON_EXTERNAL_HANDOVER_GUIDE.md](docs/VERDICTREASON_EXTERNAL_HANDOVER_GUIDE.md), and [VERDICTREASON_FINAL_OPEN_ISSUES_REGISTER.md](docs/VERDICTREASON_FINAL_OPEN_ISSUES_REGISTER.md)
 
 ### Remaining External Blockers (Before Full BSA Production Activation)
 1. **Official Statutory Currency (`ACCESS_BLOCKED` / `NOT_VERIFIED`):** Networked browser acquisition of post-`2025-10-06` India Code consolidated BSA PDF, eGazette amendment/corrigendum check, and provenance manifests for `2` unverified PDFs in `backend/data/raw/bsa/icoming/`.

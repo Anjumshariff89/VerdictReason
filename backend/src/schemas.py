@@ -65,6 +65,47 @@ class AnalyzeRequest(BaseModel):
     k: int = Field(default=6, ge=1, le=8)
 
 
+class TraceStage(BaseModel):
+    """Single stage status in the /api/analyze execution pipeline."""
+
+    id: str
+    label: str
+    status: Literal["completed", "running", "failed", "skipped", "pending"]
+    detail: str | None = None
+
+
+class RetrievalTraceInfo(BaseModel):
+    """Safe retrieval metrics surfaced to AgentTracePanel."""
+
+    total_passages: int | None = None
+    unique_cases: int | None = None
+    semantic_status: str | None = None
+    keyword_status: str | None = None
+    filters_applied: dict[str, Any] = Field(default_factory=dict)
+    retry_attempted: bool = False
+    deduplicated_passages: int | None = None
+
+
+class EvidenceTraceInfo(BaseModel):
+    """Evidence Critic evaluation details surfaced to AgentTracePanel."""
+
+    status: Literal["sufficient", "weak", "insufficient"] = "sufficient"
+    explanation: str | None = None
+    retry_attempted: bool = False
+    proceeded_to_generation: bool = False
+    abstained: bool = False
+
+
+class CitationAuditTraceInfo(BaseModel):
+    """Auditor Gate reference-matching summary surfaced to AgentTracePanel."""
+
+    references_checked: int | None = None
+    references_matched: int | None = None
+    unsupported_removed: int | None = None
+    audit_status: str | None = None
+    failure_explanation: str | None = None
+
+
 class AgentTrace(BaseModel):
     """Lightweight reviewer-friendly execution summary for /search."""
 
@@ -75,6 +116,11 @@ class AgentTrace(BaseModel):
     retrieved_case_count: int = 0
     verified_citation_count: int = 0
     guardrail_status: Literal["passed", "redacted", "fallback", "abstained"] = "passed"
+    stages: list[TraceStage] | None = None
+    retrieval_info: RetrievalTraceInfo | None = None
+    evidence_info: EvidenceTraceInfo | None = None
+    citation_audit: CitationAuditTraceInfo | None = None
+    user_message: str | None = None
 
 
 class AnalyzeResponse(BaseModel):

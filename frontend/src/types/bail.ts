@@ -39,6 +39,39 @@ export interface RetrievedCase {
   verification_status?: string | null;
 }
 
+export interface TraceStage {
+  id: string;
+  label: string;
+  status: "completed" | "running" | "failed" | "skipped" | "pending";
+  detail?: string | null;
+}
+
+export interface RetrievalTraceInfo {
+  total_passages?: number | null;
+  unique_cases?: number | null;
+  semantic_status?: string | null;
+  keyword_status?: string | null;
+  filters_applied?: Record<string, unknown>;
+  retry_attempted?: boolean;
+  deduplicated_passages?: number | null;
+}
+
+export interface EvidenceTraceInfo {
+  status: "sufficient" | "weak" | "insufficient";
+  explanation?: string | null;
+  retry_attempted?: boolean;
+  proceeded_to_generation?: boolean;
+  abstained?: boolean;
+}
+
+export interface CitationAuditTraceInfo {
+  references_checked?: number | null;
+  references_matched?: number | null;
+  unsupported_removed?: number | null;
+  audit_status?: string | null;
+  failure_explanation?: string | null;
+}
+
 export interface AgentTrace {
   sub_queries_executed: string[];
   retry_fired: boolean;
@@ -47,6 +80,11 @@ export interface AgentTrace {
   retrieved_case_count: number;
   verified_citation_count: number;
   guardrail_status: "passed" | "redacted" | "fallback" | "abstained";
+  stages?: TraceStage[] | null;
+  retrieval_info?: RetrievalTraceInfo | null;
+  evidence_info?: EvidenceTraceInfo | null;
+  citation_audit?: CitationAuditTraceInfo | null;
+  user_message?: string | null;
 }
 
 export interface AnalyzeResponse {

@@ -10,7 +10,7 @@
 ---
 
 ## A. Executive Summary
-VerdictReason's software engineering, security hardening, fail-closed statutory runtime gates, SQL migration validator, human review workspace, intake validator, evaluation annotation workflow, and frontend provenance/coverage UI are **genuinely complete and verified** (`210 passed` in backend `pytest`, `15/15` static pages exported in Next.js `npm run build`, `RELEASE_SYNC_OK`, `git diff --check` exit `0`, and `7/7` protected SHA-256 hashes unchanged).
+VerdictReason's software engineering, security hardening, fail-closed statutory runtime gates, SQL migration validator, human review workspace, intake validator, evaluation annotation workflow, and frontend provenance/coverage UI are **genuinely complete and verified** (`218 passed` in backend `pytest`, `15/15` static pages exported in Next.js `npm run build`, `RELEASE_SYNC_OK`, `git diff --check` exit `0`, and `7/7` protected SHA-256 hashes unchanged).
 
 External human/legal/networked gates remain open: post-`2025-10-06` official BSA statutory currency is `NOT_VERIFIED` (`ACCESS_BLOCKED`), `0 / 172` BSA entries and `0 / 184` chunks have qualified human legal approval, `BSA-DISC-001` remains `OPEN_PENDING_AUTHORITATIVE_OR_LEGAL_EVIDENCE`, `0 / 10` evaluation queries have human annotations, live evaluation is `NOT_MEASURED`, and SQL migrations remain `NOT_DEPLOYED`.
 
@@ -60,7 +60,7 @@ External human/legal/networked gates remain open: post-`2025-10-06` official BSA
 - **DBA Checklist:** (1) Confirm all `172` entries / `184` chunks `human_verified` & `BSA-DISC-001` resolved, (2) take DB backup, (3) apply `bsa_corpus_proposed.sql` then `bsa_corpus_proposed_phase3.sql`, (4) run verified-only `bsa_ingest.py`, (5) verify post-deploy row counts & constraint checks.
 
 ## K. Full Test and Build Results — `VERIFIED`
-- **Full Backend Pytest Suite (`Set-Location backend; ..\.venv\Scripts\pytest.exe -q`):** **`210 passed in 19.73s`** (`0` failed, `0` skipped, exit code `0`).
+- **Full Backend Pytest Suite (`Set-Location backend; ..\.venv\Scripts\pytest.exe -q`):** **`218 passed in 34.77s`** (`0` failed, `0` skipped, exit code `0`).
 - **Frontend Production Build (`npm --prefix frontend run build`):** Exited `0` (`15/15` static pages generated, `2/2` exported, Next.js `15.5.29`).
 - **BSA Intake Validator (`validate_bsa_intake.py`):** Exited `0` (`status: "PASS"`, `pdf_count: 1`).
 - **Migration Dry-Run (`check_bsa_migration.py --dry-run`):** Exited `0` (`OVERALL_STATUS: PASS`, `DEPLOYMENT_STATUS: NOT_DEPLOYED`).
@@ -101,7 +101,7 @@ External human/legal/networked gates remain open: post-`2025-10-06` official BSA
 
 ## P. Final Consolidated Verification & Multi-Axis Readiness Update (`2026-12-21`)
 
-- **Technical:** `TECHNICAL_VERIFICATION_PASSED` (`210 passed in 19.73s`, `npm --prefix frontend run build` exit `0` with `15/15` static pages, adversarial SQL probes `FAIL`/`FAIL`/`FAIL`/`PASS`, `check_bsa_migration.py --dry-run` `PASS`, `validate_bsa_intake.py` `PASS`, `check_release_sync.py` `RELEASE_SYNC_OK`, `git diff --check` exit `0`, `0` secret-pattern hits, and `7/7` protected SHA-256 hashes verified).
+- **Technical:** `TECHNICAL_VERIFICATION_PASSED` (`218 passed in 34.77s`, `npm --prefix frontend run build` exit `0` with `15/15` static pages, adversarial SQL probes `FAIL`/`FAIL`/`FAIL`/`PASS`, `check_bsa_migration.py --dry-run` `PASS`, `validate_bsa_intake.py` `PASS`, `check_release_sync.py` `RELEASE_SYNC_OK`, `git diff --check` exit `0`, `0` secret-pattern hits, and `7/7` protected SHA-256 hashes verified).
 - **Legal/Statutory:** `LEGAL_REVIEW_PENDING` (`ACCESS_BLOCKED` for post-`2025-10-06` live portals; `0/172` entries signed off; `BSA-DISC-001` `AWAITING_LEGAL_REVIEW`; `0` approved mappings).
 - **Evaluation:** `EVALUATION_PENDING` (`0/10` `eval_queries.v2.jsonl` human annotations; live metrics `NOT_MEASURED`).
 - **Deployment:** `DEPLOYMENT_PENDING` (`DRY_RUN_PASSED`, `NOT_DEPLOYED`, `AWAITING_DBA_REVIEW`).

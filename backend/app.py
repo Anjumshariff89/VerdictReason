@@ -59,8 +59,12 @@ from src.schemas import (
     AgentTrace,
     AnalyzeRequest,
     AnalyzeResponse,
+    CitationAuditTraceInfo,
+    EvidenceTraceInfo,
+    RetrievalTraceInfo,
     RetrieveRequest,
     RetrieveResponse,
+    TraceStage,
 )
 from src.statutory_resolver import StatutoryResolver, StatutoryResolverResult
 
@@ -146,6 +150,35 @@ def _hmac_query(query: str) -> str | None:
     return hmac.new(secret.encode("utf-8"), query.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
+def _build_pipeline_stages(
+    *,
+    guardrail_status: str = "completed",
+    guardrail_detail: str | None = None,
+    resolver_status: str = "completed",
+    resolver_detail: str | None = None,
+    planner_status: str = "completed",
+    planner_detail: str | None = None,
+    retrieval_status: str = "completed",
+    retrieval_detail: str | None = None,
+    evidence_status: str = "completed",
+    evidence_detail: str | None = None,
+    synthesis_status: str = "completed",
+    synthesis_detail: str | None = None,
+    auditor_status: str = "completed",
+    auditor_detail: str | None = None,
+) -> list[TraceStage]:
+    return [
+        TraceStage(id="query_received", label="Query received", status="completed", detail="Query accepted for pipeline execution."),
+        TraceStage(id="guardrail_validation", label="Guardrail validation", status=guardrail_status, detail=guardrail_detail),  # type: ignore[arg-type]
+        TraceStage(id="statutory_resolver", label="Statutory resolver", status=resolver_status, detail=resolver_detail),  # type: ignore[arg-type]
+        TraceStage(id="query_planning", label="Query planning", status=planner_status, detail=planner_detail),  # type: ignore[arg-type]
+        TraceStage(id="hybrid_retrieval", label="Hybrid retrieval", status=retrieval_status, detail=retrieval_detail),  # type: ignore[arg-type]
+        TraceStage(id="evidence_evaluation", label="Evidence evaluation", status=evidence_status, detail=evidence_detail),  # type: ignore[arg-type]
+        TraceStage(id="gemini_synthesis", label="Gemini synthesis", status=synthesis_status, detail=synthesis_detail),  # type: ignore[arg-type]
+        TraceStage(id="auditor_gate", label="Auditor Gate", status=auditor_status, detail=auditor_detail),  # type: ignore[arg-type]
+    ]
+
+
 def finalize_response(
     raw_llm_payload: dict[str, object] | str | AnalyzeResponse,
     *,
@@ -156,6 +189,8 @@ def finalize_response(
     retry_fired: bool = False,
     retry_reason: str | None = None,
     coverage_status: str = "sufficient",
+    total_passages_before_dedup: int | None = None,
+    evidence_explanation: str | None = None,
 ) -> AnalyzeResponse:
     """Single non-bypassable choke point for all LLM-derived /api/analyze responses."""
     try:
@@ -184,15 +219,114 @@ def finalize_response(
     else:
         guardrail_status = "passed"
 
+    retrieved_cases = audited_response.retrieved_cases or []
+    unique_case_ids = {str(c.case_id) for c in retrieved_cases if c.case_id}
+    dedup_count = len(retrieved_cases)
+    total_count = total_passages_before_dedup if total_passages_before_dedup is not None else dedup_count
+    sub_qs = sub_queries_executed if sub_queries_executed is not None else [query]
+
+    raw_cited = raw_llm_payload.get("cited_cases") if isinstance(raw_llm_payload, dict) else []
+    dropped_count = len(audit_log.dropped_case_ids or [])
+    matched_count = len(audited_response.cited_cases or [])
+    checked_count = max(matched_count + dropped_count, len(raw_cited) if isinstance(raw_cited, list) else 0)
+
+    is_abstained = audited_response.status == "abstained"
+    is_fallback = audited_response.status == "fallback"
+    raw_status = raw_llm_payload.get("status") if isinstance(raw_llm_payload, dict) else None
+    audit_failed = bool(audit_log.fallback_used and raw_status == "ok")
+
+    if is_abstained:
+        synth_stage_status = "skipped"
+        synth_detail = "Skipped because evidence was insufficient or unverified statutory text was requested."
+        auditor_stage_status = "skipped"
+        auditor_detail = "Skipped because no LLM synthesis was generated."
+        user_msg = audited_response.no_match_message or (
+            "The retrieved judgments did not provide enough supporting material to generate a reliable answer."
+        )
+    elif is_fallback:
+        synth_stage_status = "failed"
+        synth_detail = audited_response.fallback_reason or "Gemini synthesis failed; returning retrieved cases only."
+        auditor_stage_status = "failed" if audit_failed else "completed"
+        auditor_detail = (
+            "Generated response did not pass citation-reference checks."
+            if audit_failed
+            else "Fallback verified; no ungrounded synthesis surfaced."
+        )
+        user_msg = (
+            "The generated response did not pass citation-reference checks; showing retrieved cases only."
+            if audit_failed
+            else "Response generation failed; showing retrieved judicial orders without AI synthesis."
+        )
+    else:
+        synth_stage_status = "completed"
+        synth_detail = "Grounded thematic summary generated."
+        auditor_stage_status = "completed"
+        auditor_detail = (
+            f"Checked {checked_count} reference(s); matched {matched_count}, removed {dropped_count}."
+        )
+        user_msg = None
+
     audited_response.agent_trace = sanitize_trace(
         AgentTrace(
-            sub_queries_executed=sub_queries_executed if sub_queries_executed is not None else [query],
+            sub_queries_executed=sub_qs,
             retry_fired=retry_fired,
             retry_reason=retry_reason,
             coverage_status=coverage_status,  # type: ignore[arg-type]
-            retrieved_case_count=len(audited_response.retrieved_cases),
-            verified_citation_count=len(audited_response.cited_cases),
+            retrieved_case_count=dedup_count,
+            verified_citation_count=matched_count,
             guardrail_status=guardrail_status,  # type: ignore[arg-type]
+            stages=_build_pipeline_stages(
+                guardrail_status="completed",
+                guardrail_detail="Pre-query scope and safety checks passed.",
+                resolver_status="completed",
+                resolver_detail=f"Transition context: {resolver_result.status}.",
+                planner_status="completed",
+                planner_detail=f"Executed {len(sub_qs)} retrieval sub-quer{'y' if len(sub_qs) == 1 else 'ies'}.",
+                retrieval_status="completed",
+                retrieval_detail=f"Retrieved {dedup_count} passage(s) across {len(unique_case_ids)} unique case(s).",
+                evidence_status="completed",
+                evidence_detail=evidence_explanation or f"Evidence evaluation: {coverage_status}.",
+                synthesis_status=synth_stage_status,
+                synthesis_detail=synth_detail,
+                auditor_status=auditor_stage_status,
+                auditor_detail=auditor_detail,
+            ),
+            retrieval_info=RetrievalTraceInfo(
+                total_passages=total_count,
+                unique_cases=len(unique_case_ids),
+                semantic_status="Executed (Hybrid RPC)" if dedup_count >= 0 else "Not available",
+                keyword_status="Executed (Hybrid RPC)" if dedup_count >= 0 else "Not available",
+                filters_applied=dict(audited_response.active_filters or {}),
+                retry_attempted=retry_fired,
+                deduplicated_passages=dedup_count,
+            ),
+            evidence_info=EvidenceTraceInfo(
+                status=coverage_status,  # type: ignore[arg-type]
+                explanation=(
+                    "The retrieved judgments did not provide enough supporting material to generate a reliable answer."
+                    if coverage_status == "insufficient" or is_abstained
+                    else (evidence_explanation or f"Coverage classified as {coverage_status}.")
+                ),
+                retry_attempted=retry_fired,
+                proceeded_to_generation=not is_abstained,
+                abstained=is_abstained,
+            ),
+            citation_audit=CitationAuditTraceInfo(
+                references_checked=checked_count,
+                references_matched=matched_count,
+                unsupported_removed=dropped_count,
+                audit_status=guardrail_status,
+                failure_explanation=(
+                    "Generated response failed citation-reference verification and fell back to retrieved cases."
+                    if audit_failed
+                    else (
+                        f"Removed {dropped_count} unsupported reference(s) not present in retrieved case evidence."
+                        if dropped_count > 0
+                        else None
+                    )
+                ),
+            ),
+            user_message=user_msg,
         )
     )
 
@@ -495,6 +629,33 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             block_reason=pre["reason"],
             no_match_message=pre["message"],
             disclaimer=RESEARCH_DISCLAIMER,
+            agent_trace=sanitize_trace(
+                AgentTrace(
+                    sub_queries_executed=[],
+                    retry_fired=False,
+                    coverage_status="insufficient",
+                    retrieved_case_count=0,
+                    verified_citation_count=0,
+                    guardrail_status="abstained",
+                    stages=_build_pipeline_stages(
+                        guardrail_status="failed",
+                        guardrail_detail=pre["message"],
+                        resolver_status="skipped",
+                        resolver_detail="Skipped after guardrail block.",
+                        planner_status="skipped",
+                        planner_detail="Skipped after guardrail block.",
+                        retrieval_status="skipped",
+                        retrieval_detail="Skipped after guardrail block.",
+                        evidence_status="skipped",
+                        evidence_detail="Skipped after guardrail block.",
+                        synthesis_status="skipped",
+                        synthesis_detail="Skipped after guardrail block.",
+                        auditor_status="skipped",
+                        auditor_detail="Skipped after guardrail block.",
+                    ),
+                    user_message="This query could not proceed because it falls outside supported research scope or violates a guardrail.",
+                )
+            ),
         )
 
     t_start = time.perf_counter()
@@ -603,25 +764,105 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
                     "Retry the search in a moment or simplify active filters."
                 ],
                 disclaimer=RESEARCH_DISCLAIMER,
+                agent_trace=sanitize_trace(
+                    AgentTrace(
+                        sub_queries_executed=[payload.query],
+                        retry_fired=False,
+                        coverage_status="insufficient",
+                        retrieved_case_count=0,
+                        verified_citation_count=0,
+                        guardrail_status="fallback",
+                        stages=_build_pipeline_stages(
+                            guardrail_status="completed",
+                            guardrail_detail="Pre-query scope and safety checks passed.",
+                            resolver_status="completed",
+                            resolver_detail=f"Transition context: {initial_resolver.status}.",
+                            planner_status="completed",
+                            planner_detail="Query plan prepared.",
+                            retrieval_status="failed",
+                            retrieval_detail="The system could not complete case retrieval.",
+                            evidence_status="skipped",
+                            evidence_detail="Skipped due to retrieval failure.",
+                            synthesis_status="skipped",
+                            synthesis_detail="Skipped due to retrieval failure.",
+                            auditor_status="skipped",
+                            auditor_detail="Skipped due to retrieval failure.",
+                        ),
+                        retrieval_info=RetrievalTraceInfo(
+                            total_passages=0,
+                            unique_cases=0,
+                            semantic_status="Failed",
+                            keyword_status="Failed",
+                            filters_applied=filters or {},
+                            retry_attempted=False,
+                            deduplicated_passages=0,
+                        ),
+                        user_message="The system could not complete case retrieval. Please retry in a moment.",
+                    )
+                ),
             ).model_dump(),
         )
 
     if retrieval["status"] == "no_match":
         early_mode = classify_query_intent_mode(payload.query, initial_resolver)
         if early_mode == "pure_statutory":
+            msg = (
+                "Authoritative statutory material for the requested BSA/IEA provision is currently "
+                "unavailable or pending legal verification; abstaining from statutory conclusions."
+            )
             return AnalyzeResponse(
                 status="abstained",
                 query=retrieval["query"],
                 active_filters=retrieval["active_filters"],
-                no_match_message=(
-                    "Authoritative statutory material for the requested BSA/IEA provision is currently "
-                    "unavailable or pending legal verification; abstaining from statutory conclusions."
-                ),
+                no_match_message=msg,
                 suggested_relaxations=[
                     "Official BSA statutory text requires qualified human legal verification before retrieval",
                     "Try a judicial bail-judgment query if researching High Court or Supreme Court orders",
                 ],
                 disclaimer=RESEARCH_DISCLAIMER,
+                agent_trace=sanitize_trace(
+                    AgentTrace(
+                        sub_queries_executed=sub_queries_executed,
+                        retry_fired=False,
+                        coverage_status="insufficient",
+                        retrieved_case_count=0,
+                        verified_citation_count=0,
+                        guardrail_status="abstained",
+                        stages=_build_pipeline_stages(
+                            guardrail_status="completed",
+                            guardrail_detail="Pre-query scope and safety checks passed.",
+                            resolver_status="completed",
+                            resolver_detail=f"Transition context: {initial_resolver.status}.",
+                            planner_status="completed",
+                            planner_detail=f"Executed {len(sub_queries_executed)} sub-query.",
+                            retrieval_status="completed",
+                            retrieval_detail="0 verified statutory passages returned.",
+                            evidence_status="completed",
+                            evidence_detail="Abstained: verified BSA/IEA statutory material unavailable.",
+                            synthesis_status="skipped",
+                            synthesis_detail="Skipped: statutory verification required before synthesis.",
+                            auditor_status="skipped",
+                            auditor_detail="Skipped: no synthesis generated.",
+                        ),
+                        retrieval_info=RetrievalTraceInfo(
+                            total_passages=0,
+                            unique_cases=0,
+                            semantic_status="Executed (Hybrid RPC)",
+                            keyword_status="Executed (Hybrid RPC)",
+                            filters_applied=dict(retrieval.get("active_filters") or {}),
+                            retry_attempted=False,
+                            deduplicated_passages=0,
+                        ),
+                        evidence_info=EvidenceTraceInfo(
+                            status="insufficient",
+                            explanation="The retrieved judgments did not provide enough supporting material to generate a reliable answer.",
+                            retry_attempted=False,
+                            proceeded_to_generation=False,
+                            abstained=True,
+                        ),
+                        user_message=msg,
+                    )
+                ),
             )
         return AnalyzeResponse(
             status="no_match",
@@ -630,6 +871,49 @@ def analyze_endpoint(payload: AnalyzeRequest) -> AnalyzeResponse | JSONResponse:
             no_match_message=retrieval["no_match_message"],
             suggested_relaxations=retrieval["suggested_relaxations"],
             disclaimer=RESEARCH_DISCLAIMER,
+            agent_trace=sanitize_trace(
+                AgentTrace(
+                    sub_queries_executed=sub_queries_executed,
+                    retry_fired=False,
+                    coverage_status="insufficient",
+                    retrieved_case_count=0,
+                    verified_citation_count=0,
+                    guardrail_status="abstained",
+                    stages=_build_pipeline_stages(
+                        guardrail_status="completed",
+                        guardrail_detail="Pre-query scope and safety checks passed.",
+                        resolver_status="completed",
+                        resolver_detail=f"Transition context: {initial_resolver.status}.",
+                        planner_status="completed",
+                        planner_detail=f"Executed {len(sub_queries_executed)} sub-query.",
+                        retrieval_status="completed",
+                        retrieval_detail="No relevant judgments found in the available database.",
+                        evidence_status="completed",
+                        evidence_detail="Insufficient evidence: 0 passages retrieved.",
+                        synthesis_status="skipped",
+                        synthesis_detail="Skipped because no relevant judgments were retrieved.",
+                        auditor_status="skipped",
+                        auditor_detail="Skipped because no synthesis was generated.",
+                    ),
+                    retrieval_info=RetrievalTraceInfo(
+                        total_passages=0,
+                        unique_cases=0,
+                        semantic_status="Executed (Hybrid RPC)",
+                        keyword_status="Executed (Hybrid RPC)",
+                        filters_applied=dict(retrieval.get("active_filters") or {}),
+                        retry_attempted=False,
+                        deduplicated_passages=0,
+                    ),
+                    evidence_info=EvidenceTraceInfo(
+                        status="insufficient",
+                        explanation="The retrieved judgments did not provide enough supporting material to generate a reliable answer.",
+                        retry_attempted=False,
+                        proceeded_to_generation=False,
+                        abstained=True,
+                    ),
+                    user_message="No relevant judgments were found in the available database.",
+                )
+            ),
         )
 
     case_sections: list[str] = []

@@ -1,8 +1,105 @@
 "use client";
 
-import { Activity, ChevronDown, ChevronUp, RefreshCw, ShieldCheck } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  CircleDashed,
+  Database,
+  FileCheck2,
+  Loader2,
+  RefreshCw,
+  Scale,
+  ShieldAlert,
+  ShieldCheck,
+  SkipForward,
+  XCircle,
+} from "lucide-react";
 import { useState } from "react";
-import type { AgentTrace } from "@/types/bail";
+import type { AgentTrace, TraceStage } from "@/types/bail";
+
+function StageStatusBadge({ status }: { status: TraceStage["status"] }) {
+  const styles: Record<TraceStage["status"], { label: string; cls: string }> = {
+    completed: {
+      label: "Completed",
+      cls: "border-[#1E6F50]/45 bg-[#1E6F50]/20 text-[#4ADE80]",
+    },
+    running: {
+      label: "Running",
+      cls: "border-[#B4833E]/55 bg-[#B4833E]/20 text-[#FBBF24]",
+    },
+    failed: {
+      label: "Failed",
+      cls: "border-[#9B2C2C]/60 bg-[#9B2C2C]/25 text-[#FCA5A5]",
+    },
+    skipped: {
+      label: "Skipped",
+      cls: "border-[#475569] bg-[#334155]/70 text-[#CBD5E1]",
+    },
+    pending: {
+      label: "Pending",
+      cls: "border-[#334155] bg-[#1E293B] text-[#94A3B8]",
+    },
+  };
+  const cfg = styles[status] || styles.pending;
+  return (
+    <span className={`font-mono-code rounded border px-1.5 py-0.5 text-[10px] font-medium ${cfg.cls}`}>
+      {cfg.label}
+    </span>
+  );
+}
+
+function StageStatusIcon({ status }: { status: TraceStage["status"] }) {
+  if (status === "completed") {
+    return <CheckCircle2 className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />;
+  }
+  if (status === "running") {
+    return <Loader2 className="h-4 w-4 animate-spin text-[#FBBF24]" aria-hidden="true" />;
+  }
+  if (status === "failed") {
+    return <XCircle className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />;
+  }
+  if (status === "skipped") {
+    return <SkipForward className="h-4 w-4 text-[#94A3B8]" aria-hidden="true" />;
+  }
+  return <CircleDashed className="h-4 w-4 text-[#64748B]" aria-hidden="true" />;
+}
+
+function TimelineStageItem({ stage, isLast }: { stage: TraceStage; isLast: boolean }) {
+  return (
+    <li className="relative flex gap-3 pb-3.5 last:pb-0">
+      {!isLast && (
+        <span
+          aria-hidden="true"
+          className="absolute left-[11px] top-6 bottom-0 w-px bg-[#334155]"
+        />
+      )}
+      <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#334155] bg-[#0F172A]">
+        <StageStatusIcon status={stage.status} />
+      </span>
+      <div className="min-w-0 flex-1 pt-0.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-semibold text-[#F8FAFC]">{stage.label}</span>
+          <StageStatusBadge status={stage.status} />
+        </div>
+        <p className="mt-0.5 text-[11px] leading-relaxed text-[#CBD5E1]">
+          {stage.detail || "Not available"}
+        </p>
+      </div>
+    </li>
+  );
+}
+
+function MetricRow({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] py-1 last:border-b-0">
+      <span className="text-[#94A3B8]">{label}</span>
+      <span className="font-mono-code text-right text-[#F8FAFC]">{value}</span>
+    </div>
+  );
+}
 
 export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
   const [expanded, setExpanded] = useState(false);
@@ -11,10 +108,10 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
 
   const coverageTone =
     trace.coverage_status === "sufficient"
-      ? "text-[#4ADE80] border-[#166534]/50 bg-[#166534]/20"
+      ? "text-[#4ADE80] border-[#1E6F50]/50 bg-[#1E6F50]/20"
       : trace.coverage_status === "weak"
-      ? "text-[#FBBF24] border-[#B45309]/60 bg-[#B45309]/20"
-      : "text-[#FCA5A5] border-[#991B1B]/60 bg-[#991B1B]/20";
+      ? "text-[#FBBF24] border-[#B4833E]/60 bg-[#B4833E]/20"
+      : "text-[#FCA5A5] border-[#9B2C2C]/60 bg-[#9B2C2C]/20";
 
   const guardrailTone =
     trace.guardrail_status === "passed"
@@ -23,8 +120,25 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
       ? "text-[#FBBF24]"
       : "text-[#FCA5A5]";
 
+  const stages = Array.isArray(trace.stages) ? trace.stages : [];
+  const retrieval = trace.retrieval_info;
+  const evidence = trace.evidence_info;
+  const audit = trace.citation_audit;
+  const subQueries = Array.isArray(trace.sub_queries_executed) ? trace.sub_queries_executed : [];
+
+  const filtersEntries = Object.entries(retrieval?.filters_applied || {}).filter(
+    ([, v]) => v !== undefined && v !== null && String(v).trim() !== ""
+  );
+  const filtersSummary =
+    filtersEntries.length > 0
+      ? filtersEntries.map(([k, v]) => `${k}: ${String(v)}`).join(", ")
+      : "None";
+
   return (
-    <div className="mb-5 rounded-2xl border border-[#334155] bg-[#0F172A]/95 px-4 py-3 text-xs text-[#E2E8F0]">
+    <section
+      aria-label="Agent Trace and Pipeline Diagnostics"
+      className="mb-5 rounded-2xl border border-[#334155] bg-[#0F172A]/95 px-4 py-3 text-xs text-[#E2E8F0]"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
@@ -40,7 +154,7 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
             <RefreshCw className="h-3 w-3 text-[#FBBF24]" />
             Retry: {trace.retry_fired ? "1" : "0"}
           </span>
-          <span className="rounded-md border border-[#334155] bg-[#334155]/70 px-2 py-0.5 text-[11px] text-[#E2E8F0]">
+          <span className="font-mono-code rounded-md border border-[#334155] bg-[#334155]/70 px-2 py-0.5 text-[11px] text-[#E2E8F0]">
             Cases: {trace.retrieved_case_count} · Verified Citations: {trace.verified_citation_count}
           </span>
           <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${guardrailTone}`}>
@@ -60,28 +174,180 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
         </button>
       </div>
 
+      {trace.user_message && (
+        <div
+          role="status"
+          className="mt-3 flex items-start gap-2 rounded-xl border border-[#B4833E]/45 bg-[#1E293B]/90 px-3 py-2 text-[11px] text-[#F8FAFC]"
+        >
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FBBF24]" />
+          <span>{trace.user_message}</span>
+        </div>
+      )}
+
       {expanded && (
-        <div className="mt-3 space-y-2 border-t border-[#334155] pt-3 text-[11px] text-[#E2E8F0]">
+        <div className="mt-3 space-y-4 border-t border-[#334155] pt-4 text-[11px] text-[#E2E8F0]">
+          {/* Vertical Processing Timeline */}
+          <div>
+            <p className="mb-2.5 flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#FBBF24]">
+              <Scale className="h-3.5 w-3.5" />
+              Processing Timeline
+            </p>
+            {stages.length > 0 ? (
+              <ol className="space-y-0">
+                {stages.map((stage, idx) => (
+                  <TimelineStageItem
+                    key={`${stage.id}-${idx}`}
+                    stage={stage}
+                    isLast={idx === stages.length - 1}
+                  />
+                ))}
+              </ol>
+            ) : (
+              <p className="rounded-xl border border-[#334155] bg-[#1E293B]/60 px-3 py-2 text-[#94A3B8]">
+                Stage-by-stage timeline details: Not available
+              </p>
+            )}
+          </div>
+
+          {/* 3-Column Diagnostics Grid: Retrieval, Evidence Critic, Auditor Gate */}
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+            {/* Retrieval Summary */}
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3">
+              <p className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
+                <Database className="h-3.5 w-3.5 text-[#FBBF24]" />
+                Retrieval Summary
+              </p>
+              <MetricRow
+                label="Total passages"
+                value={retrieval?.total_passages ?? "Not available"}
+              />
+              <MetricRow
+                label="Unique cases"
+                value={retrieval?.unique_cases ?? "Not available"}
+              />
+              <MetricRow
+                label="Semantic retrieval"
+                value={retrieval?.semantic_status || "Not available"}
+              />
+              <MetricRow
+                label="Keyword retrieval"
+                value={retrieval?.keyword_status || "Not available"}
+              />
+              <MetricRow label="Filters applied" value={filtersSummary} />
+              <MetricRow
+                label="Reformulated retry"
+                value={
+                  retrieval?.retry_attempted ?? trace.retry_fired ? "Yes" : "No"
+                }
+              />
+              <MetricRow
+                label="After deduplication"
+                value={retrieval?.deduplicated_passages ?? trace.retrieved_case_count}
+              />
+            </div>
+
+            {/* Evidence Evaluation */}
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3">
+              <p className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
+                <FileCheck2 className="h-3.5 w-3.5 text-[#FBBF24]" />
+                Evidence Evaluation
+              </p>
+              <MetricRow
+                label="Evidence status"
+                value={(evidence?.status || trace.coverage_status).toUpperCase()}
+              />
+              <MetricRow
+                label="Retry attempted"
+                value={
+                  (evidence?.retry_attempted ?? trace.retry_fired) ? "Yes" : "No"
+                }
+              />
+              <MetricRow
+                label="Proceeded to generation"
+                value={
+                  evidence?.proceeded_to_generation === undefined
+                    ? "Not available"
+                    : evidence.proceeded_to_generation
+                    ? "Yes"
+                    : "No"
+                }
+              />
+              <MetricRow
+                label="Abstained"
+                value={
+                  evidence?.abstained === undefined
+                    ? trace.guardrail_status === "abstained"
+                      ? "Yes"
+                      : "No"
+                    : evidence.abstained
+                    ? "Yes"
+                    : "No"
+                }
+              />
+              <p className="mt-2 rounded-lg border border-[#334155] bg-[#0F172A]/70 p-2 text-[11px] leading-relaxed text-[#CBD5E1]">
+                {evidence?.explanation ||
+                  (trace.coverage_status === "insufficient"
+                    ? "The retrieved judgments did not provide enough supporting material to generate a reliable answer."
+                    : "Not available")}
+              </p>
+            </div>
+
+            {/* Citation Audit Information */}
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3">
+              <p className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
+                <ShieldAlert className="h-3.5 w-3.5 text-[#FBBF24]" />
+                Citation Audit (Auditor Gate)
+              </p>
+              <MetricRow
+                label="References checked"
+                value={audit?.references_checked ?? "Not available"}
+              />
+              <MetricRow
+                label="Matched to retrieved"
+                value={audit?.references_matched ?? trace.verified_citation_count}
+              />
+              <MetricRow
+                label="Unsupported removed"
+                value={audit?.unsupported_removed ?? "Not available"}
+              />
+              <MetricRow
+                label="Audit status"
+                value={audit?.audit_status || trace.guardrail_status}
+              />
+              {audit?.failure_explanation && (
+                <p className="mt-2 rounded-lg border border-[#9B2C2C]/50 bg-[#9B2C2C]/15 p-2 text-[11px] text-[#FCA5A5]">
+                  {audit.failure_explanation}
+                </p>
+              )}
+              <p className="mt-2 text-[10px] leading-relaxed text-[#94A3B8]">
+                Reference matching verifies that cited case IDs appear in retrieved excerpts; it does not certify legal correctness or original judgment authenticity.
+              </p>
+            </div>
+          </div>
+
           {trace.retry_reason && (
             <p>
               <span className="font-semibold text-[#FBBF24]">Retry Reason: </span>
               <span className="font-mono-code">{trace.retry_reason}</span>
             </p>
           )}
-          <div>
-            <p className="mb-1 font-semibold text-[#F8FAFC]">
-              Sub-Queries Executed ({trace.sub_queries_executed.length}):
-            </p>
-            <ol className="list-decimal space-y-1 pl-5 text-[#E2E8F0]">
-              {trace.sub_queries_executed.map((sq, idx) => (
-                <li key={`${idx}-${sq}`} className="break-words font-mono-code text-[11px]">
-                  {sq}
-                </li>
-              ))}
-            </ol>
-          </div>
+
+          {subQueries.length > 0 && (
+            <div>
+              <p className="mb-1 font-semibold text-[#F8FAFC]">
+                Sub-Queries Executed ({subQueries.length}):
+              </p>
+              <ol className="list-decimal space-y-1 pl-5 text-[#E2E8F0]">
+                {subQueries.map((sq, idx) => (
+                  <li key={`${idx}-${sq}`} className="break-words font-mono-code text-[11px]">
+                    {sq}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </div>
       )}
-    </div>
+    </section>
   );
 }
