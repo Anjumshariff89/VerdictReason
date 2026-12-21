@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, FileText, Printer, Trash2 } from "lucide-react";
+import { Check, Copy, Download, FileText, Printer, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
@@ -63,7 +63,20 @@ export default function ReportsPage() {
   const txtTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    return () => {
+    const handleDownloadMarkdown = () => {
+    const content = buildMarkdownBrief();
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "verdictreason-research-brief.md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  return () => {
       if (mdTimerRef.current !== null) window.clearTimeout(mdTimerRef.current);
       if (txtTimerRef.current !== null) window.clearTimeout(txtTimerRef.current);
     };
@@ -185,6 +198,19 @@ export default function ReportsPage() {
     }, 2000);
   };
 
+  const handleDownloadMarkdown = () => {
+    const content = buildMarkdownBrief();
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "verdictreason-research-brief.md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -237,6 +263,10 @@ export default function ReportsPage() {
                     : "Copy as Plain Text"}
                 </span>
               </Button>
+              <Button type="button" variant="outline" onClick={handleDownloadMarkdown}>
+                <Download className="h-4 w-4 text-[#B4833E]" />
+                <span>Download .md</span>
+              </Button>
               <Button type="button" onClick={() => window.print()}>
                 <Printer className="h-4 w-4" />
                 <span>Print / Save as PDF</span>
@@ -260,16 +290,30 @@ export default function ReportsPage() {
       ) : (
         <div className="space-y-6">
           <Card className="space-y-4 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DA] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#334E68]">
                   VerdictReason Research Brief
                 </p>
-                <h2 className="font-serif-display text-xl font-semibold text-[#0F172A]">
+                <h2 className="font-serif-display text-xl font-semibold text-[#102A43]">
                   {response?.query || "Selected Bail Jurisprudence Precedents"}
                 </h2>
+                <p className="font-mono-code mt-1 text-[11px] text-[#334E68]">
+                  Generated: {new Date().toISOString().slice(0, 10)} · Cases Referenced: {reportCases.length}
+                </p>
               </div>
               <Badge variant="gold">AI-Assisted Synthesis</Badge>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] px-4 py-3 text-xs text-[#334E68]">
+              <strong className="text-[#102A43]">Evidence &amp; Scope Limitations: </strong>
+              {response?.agent_trace?.coverage_status
+                ? `Judicial coverage evaluated as "${response.agent_trace.coverage_status}". `
+                : ""}
+              {response?.fallback_reason
+                ? `Synthesis fallback: ${response.fallback_reason}. `
+                : ""}
+              BSA statutory corpus retrieval remains fail-closed pending qualified human legal verification.
             </div>
 
             {response?.statutory_notice && (

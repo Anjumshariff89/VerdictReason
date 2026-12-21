@@ -2,7 +2,12 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { z } from "zod";
+import { getStoredAuthSession } from "@/lib/auth";
 import { getCaseKey } from "@/lib/caseKey";
+import {
+  createResearchHistoryRemote,
+  createSavedResearchRemote,
+} from "@/lib/researchApi";
 import {
   HistoryEntrySchema,
   SavedAnalysisSchema,
@@ -175,6 +180,14 @@ export function ResearchProvider({ children }: { children: React.ReactNode }) {
   const recordSearchResult = useCallback(
     (q: string, f: RetrievalFilters, r: AnalyzeResponse) => {
       setWorkspaceState(q, f, r);
+      if (getStoredAuthSession()?.access_token) {
+        void createResearchHistoryRemote(
+          q.trim(),
+          f,
+          r.retrieved_cases.length,
+          r.status
+        ).catch(() => {});
+      }
       const sig = `${q.trim().toLowerCase()}::${normalizeFilterSig(f)}`;
       setHistory((prev) => {
         const filtered = prev.filter(
@@ -210,6 +223,9 @@ export function ResearchProvider({ children }: { children: React.ReactNode }) {
 
   const saveAnalysis = useCallback(
     (q: string, f: RetrievalFilters, r: AnalyzeResponse): StorageResult<SavedAnalysis[]> => {
+      if (getStoredAuthSession()?.access_token) {
+        void createSavedResearchRemote(q.trim(), f, r).catch(() => {});
+      }
       const sig = `${q.trim().toLowerCase()}::${normalizeFilterSig(f)}`;
       const exists = savedAnalyses.some(
         (a) => `${a.query.trim().toLowerCase()}::${normalizeFilterSig(a.filters)}` === sig

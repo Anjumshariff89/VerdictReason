@@ -67,7 +67,57 @@ export default function ComparePage() {
           }
         />
       ) : (
-        <Card className="overflow-x-auto">
+        <>
+          <Card className="border-[#E2E8F0] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif-display text-base font-semibold text-[#102A43]">
+                Deterministic Metadata Comparison
+              </h2>
+              <span className="font-mono-code rounded border border-[#E2E8F0] bg-[#FAF8F5] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#334E68]">
+                Structured Fields Only · No AI Extrapolation
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+              <div className="rounded-xl border border-[#1E6F50]/25 bg-[#ECFDF5]/60 p-3.5">
+                <p className="font-semibold text-[#1E6F50]">Observed Similarities</p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[#102A43]">
+                  {(() => {
+                    const sims: string[] = [];
+                    const outcomes = new Set(cases.map((c) => c.bail_outcome || "Unknown"));
+                    const courts = new Set(cases.map((c) => c.court || "Unknown"));
+                    const crimes = new Set(cases.map((c) => c.crime_type || "Unknown"));
+                    const types = new Set(cases.map((c) => c.bail_type || "Unknown"));
+                    if (outcomes.size === 1) sims.push(`Same bail outcome: ${Array.from(outcomes)[0]}`);
+                    if (courts.size === 1) sims.push(`Same court: ${Array.from(courts)[0]}`);
+                    if (crimes.size === 1) sims.push(`Same crime category: ${Array.from(crimes)[0]}`);
+                    if (types.size === 1) sims.push(`Same bail type: ${Array.from(types)[0]}`);
+                    if (sims.length === 0) sims.push("No identical top-level outcome, court, or category fields across selected orders.");
+                    return sims.map((s) => <li key={s}>{s}</li>);
+                  })()}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-[#B4833E]/30 bg-[#FEF3E2]/50 p-3.5">
+                <p className="font-semibold text-[#92400E]">Observed Differences</p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[#102A43]">
+                  {(() => {
+                    const diffs: string[] = [];
+                    const outcomes = new Set(cases.map((c) => c.bail_outcome || "Unknown"));
+                    const courts = new Set(cases.map((c) => c.court || "Unknown"));
+                    const dates = new Set(cases.map((c) => c.date || "Unknown"));
+                    const ipcs = new Set(cases.map((c) => c.ipc_sections || "Unknown"));
+                    if (outcomes.size > 1) diffs.push(`Outcomes differ: ${Array.from(outcomes).join(" vs ")}`);
+                    if (courts.size > 1) diffs.push(`Courts differ: ${Array.from(courts).join(" vs ")}`);
+                    if (dates.size > 1) diffs.push(`Decision dates differ: ${Array.from(dates).join(" vs ")}`);
+                    if (ipcs.size > 1) diffs.push(`IPC sections differ: ${Array.from(ipcs).join(" vs ")}`);
+                    if (diffs.length === 0) diffs.push("Selected metadata fields are identical; inspect verbatim excerpts below.");
+                    return diffs.map((d) => <li key={d}>{d}</li>);
+                  })()}
+                </ul>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[#E5E2DA] bg-[#FAF9F6]">
@@ -139,6 +189,7 @@ export default function ComparePage() {
             </tbody>
           </table>
         </Card>
+        </>
       )}
 
       <DisclaimerFooter />

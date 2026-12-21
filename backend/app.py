@@ -54,6 +54,28 @@ from src.evidence_critic.critic import (
 from src.generator import synthesize_reasoning
 from src.guardrails import RESEARCH_DISCLAIMER, validate_query
 from src.query_planner import execute_query_plan, plan_queries
+from src.research_store import (
+    CollectionCreateRequest,
+    CollectionItemAddRequest,
+    CollectionRenameRequest,
+    PersistenceError,
+    SaveHistoryRequest,
+    SaveResearchRequest,
+    add_collection_item,
+    clear_research_history,
+    create_collection,
+    create_research_history,
+    create_saved_research,
+    delete_collection,
+    delete_research_history_item,
+    delete_saved_research_item,
+    get_saved_research_item,
+    list_collections,
+    list_research_history,
+    list_saved_research,
+    remove_collection_item,
+    rename_collection,
+)
 from src.retriever import FilterValidationError, get_cached_embedder, retrieve_judgments
 from src.schemas import (
     AgentTrace,
@@ -1127,6 +1149,143 @@ def auth_forgot_password_endpoint(payload: ForgotPasswordRequest) -> JSONRespons
         return JSONResponse(status_code=200, content=data)
     except AuthError as exc:
         return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+
+
+def _require_authenticated_user(authorization: str | None) -> str:
+    """Verify Supabase bearer token and return authoritative user_id (never trust body user_id)."""
+    token = ""
+    if authorization and authorization.lower().startswith("bearer "):
+        token = authorization[7:].strip()
+    if not token:
+        raise AuthError(401, "Authentication required.")
+    user_info = verify_access_token(token)
+    user_id = str(user_info.get("id") or "").strip()
+    if not user_id:
+        raise AuthError(401, "Invalid authentication session.")
+    return user_id
+
+
+def _persistence_call(authorization: str | None, fn) -> JSONResponse:
+    try:
+        user_id = _require_authenticated_user(authorization)
+        result = fn(user_id)
+        return JSONResponse(status_code=200, content=result)
+    except AuthError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+    except PersistenceError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.message})
+
+
+@app.get("/api/saved")
+def list_saved_endpoint(authorization: str | None = Header(default=None)) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"items": list_saved_research(uid)})
+
+
+@app.post("/api/saved")
+def create_saved_endpoint(
+    payload: SaveResearchRequest,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"item": create_saved_research(uid, payload)})
+
+
+@app.get("/api/saved/{saved_id}")
+def get_saved_endpoint(
+    saved_id: str,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"item": get_saved_research_item(uid, saved_id)})
+
+
+@app.delete("/api/saved/{saved_id}")
+def delete_saved_endpoint(
+    saved_id: str,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: delete_saved_research_item(uid, saved_id))
+
+
+@app.get("/api/history")
+def list_history_endpoint(authorization: str | None = Header(default=None)) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"items": list_research_history(uid)})
+
+
+@app.post("/api/history")
+def create_history_endpoint(
+    payload: SaveHistoryRequest,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"item": create_research_history(uid, payload)})
+
+
+@app.delete("/api/history/{history_id}")
+def delete_history_endpoint(
+    history_id: str,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: delete_research_history_item(uid, history_id))
+
+
+@app.delete("/api/history")
+def clear_history_endpoint(authorization: str | None = Header(default=None)) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: clear_research_history(uid))
+
+
+@app.get("/api/collections")
+def list_collections_endpoint(authorization: str | None = Header(default=None)) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"items": list_collections(uid)})
+
+
+@app.post("/api/collections")
+def create_collection_endpoint(
+    payload: CollectionCreateRequest,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: {"item": create_collection(uid, payload)})
+
+
+@app.patch("/api/collections/{collection_id}")
+def rename_collection_endpoint(
+    collection_id: str,
+    payload: CollectionRenameRequest,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(
+        authorization,
+        lambda uid: {"item": rename_collection(uid, collection_id, payload)},
+    )
+
+
+@app.delete("/api/collections/{collection_id}")
+def delete_collection_endpoint(
+    collection_id: str,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(authorization, lambda uid: delete_collection(uid, collection_id))
+
+
+@app.post("/api/collections/{collection_id}/items")
+def add_collection_item_endpoint(
+    collection_id: str,
+    payload: CollectionItemAddRequest,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(
+        authorization,
+        lambda uid: add_collection_item(uid, collection_id, payload.saved_id),
+    )
+
+
+@app.delete("/api/collections/{collection_id}/items/{saved_id}")
+def remove_collection_item_endpoint(
+    collection_id: str,
+    saved_id: str,
+    authorization: str | None = Header(default=None),
+) -> JSONResponse:
+    return _persistence_call(
+        authorization,
+        lambda uid: remove_collection_item(uid, collection_id, saved_id),
+    )
 
 
 # Mount static Next.js export (frontend/out) AFTER all /api/* and /health routes

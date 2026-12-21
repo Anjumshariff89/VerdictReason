@@ -380,17 +380,6 @@ export function QueryFilterForm({
                 ))}
               </select>
             </div>
-
-            <div className="sm:col-span-2 lg:col-span-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-[#E2E8F0] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#334E68]">
-                <span className="font-medium">
-                  Date Range Filter: <span className="font-mono-code text-[11px]">Unavailable</span>
-                </span>
-                <span className="text-[11px] text-[#334E68]/80">
-                  Server-side date-range filtering requires backend RetrievalFilters support; only API-supported filters are active above.
-                </span>
-              </div>
-            </div>
           </div>
         )}
       </form>

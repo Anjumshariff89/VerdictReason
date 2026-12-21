@@ -3,7 +3,7 @@
 import { ArrowLeft, Bookmark, BookmarkCheck, Check, Copy, Scale } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,28 @@ function CaseDetailsInner() {
   const [copied, setCopied] = useState(false);
 
   const item = refKey ? findCaseByKey(refKey) : null;
+
+  useEffect(() => {
+    if (!item || typeof window === "undefined") return;
+    try {
+      const k = getCaseKey(item);
+      const raw = window.sessionStorage.getItem("vr_recent_cases_v1");
+      const existing = raw ? (JSON.parse(raw) as Array<{ caseKey: string; case_title: string; court: string; date: string; viewedAt: string }>) : [];
+      const next = [
+        {
+          caseKey: k,
+          case_title: item.case_title || "Unknown",
+          court: item.court || "Unknown",
+          date: item.date || "Unknown",
+          viewedAt: new Date().toISOString(),
+        },
+        ...existing.filter((x) => x.caseKey !== k),
+      ].slice(0, 10);
+      window.sessionStorage.setItem("vr_recent_cases_v1", JSON.stringify(next));
+    } catch {
+      // Ignore sessionStorage errors
+    }
+  }, [item]);
 
   if (!item) {
     return (
