@@ -357,7 +357,7 @@ export default function DashboardPage() {
                   className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#FDE68A]/80 to-transparent blur-[1px]"
                 />
               )}
-              <div className="relative flex flex-col gap-2.5 rounded-[14.5px] bg-[#1B1510]/92 p-2  sm:flex-row sm:items-center">
+              <div className="relative flex flex-col gap-2.5 rounded-[14.5px] bg-[#1B1510]/95 p-2 sm:flex-row sm:items-center sm:bg-[#1B1510]/92">
                 <div className="relative flex-1">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#E7C68E]" />
                   <input
