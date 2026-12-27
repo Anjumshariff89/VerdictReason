@@ -143,18 +143,18 @@ export function CaseReferenceCard({
       variants={floatingCardVariant}
       initial="hidden"
       animate="visible"
-      whileHover={{ y: -2 }}
+      whileHover={{ y: -6, transition: { type: "spring", stiffness: 300, damping: 24 } }}
       className="scroll-mt-24"
     >
     <Card
       className={`overflow-hidden transition-all duration-300 ease-out ${
         isNavy
           ? isHighlightedActive
-            ? "border-[#F59E0B] border-l-4 border-l-[#F59E0B] bg-[#0F172A] text-[#F8FAFC] ring-1 ring-[#FBBF24]"
-            : "border-[#334155] bg-[#0F172A] text-[#F8FAFC] shadow-sm hover:border-[#B45309]/80"
+            ? "border-[#D4AF37] border-l-4 border-l-[#D4AF37] bg-[#0F172A] text-[#F8FAFC] ring-2 ring-[#D4AF37]/70 shadow-[0_0_24px_rgba(212,175,55,0.28)]"
+            : "border-[#334155] bg-[#0F172A] text-[#F8FAFC] shadow-sm hover:border-[#D4AF37]/75 hover:shadow-[0_12px_28px_rgba(212,175,55,0.16)]"
           : isHighlightedActive
-          ? "border-[#B45309] border-l-4 border-l-[#B45309] bg-[#FEF3C7]/25 ring-1 ring-[#B45309]/70"
-          : "hover:border-[#A8792A]/50"
+          ? "border-[#B4833E] border-l-4 border-l-[#B4833E] bg-[#FEF3C7]/35 ring-2 ring-[#B4833E]/70 shadow-[0_0_20px_rgba(180,131,62,0.22)]"
+          : "hover:border-[#B4833E]/75 hover:shadow-[0_10px_24px_rgba(180,131,62,0.14)]"
       }`}
     >
       <div className="p-5">
@@ -219,40 +219,50 @@ export function CaseReferenceCard({
                 chunk: {item.chunk_id || item.case_id || "unassigned"}
               </button>
             </div>
-            {provenanceOpen && (
-              <div
-                role="region"
-                aria-label="Chunk provenance details"
-                className={`mt-2 rounded-lg border p-3 text-xs space-y-1 ${
-                  isNavy
-                    ? "border-[#475569] bg-[#1E293B]/90 text-[#E2E8F0]"
-                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]"
-                }`}
-              >
-                <p><span className="font-semibold">Chunk ID:</span> {item.chunk_id || "Not available in response"}</p>
-                <p><span className="font-semibold">Case / Entry ID:</span> {item.case_id || "Not available in response"}</p>
-                <p><span className="font-semibold">Source Document:</span> {item.source_authority || cleanMeta(item.case_title) || "Not available in response"}</p>
-                <p>
-                  <span className="font-semibold">Page Anchor:</span>{" "}
-                  {item.page_start != null
-                    ? item.page_end != null && item.page_end !== item.page_start
-                      ? `Pages ${item.page_start}–${item.page_end}`
-                      : `Page ${item.page_start}`
-                    : "Not available in response"}
-                </p>
-                <p className="break-all">
-                  <span className="font-semibold">Source Hash:</span>{" "}
-                  {item.source_doc_hash || item.source_hash || "Not available in response"}
-                </p>
-                <p>
-                  <span className="font-semibold">Verification Status:</span>{" "}
-                  {item.verification_status ||
-                    (item.document_type === "bsa_statutory_text"
-                      ? "pending_review"
-                      : "Judicial Order (Indexed)")}
-                </p>
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {provenanceOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.22, ease: EASE_JUDICIAL }}
+                  className="overflow-hidden"
+                >
+                  <div
+                    role="region"
+                    aria-label="Chunk provenance details"
+                    className={`mt-2 rounded-lg border p-3 text-xs space-y-1 ${
+                      isNavy
+                        ? "border-[#475569] bg-[#1E293B]/90 text-[#E2E8F0]"
+                        : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]"
+                    }`}
+                  >
+                    <p><span className="font-semibold">Chunk ID:</span> {item.chunk_id || "Not available in response"}</p>
+                    <p><span className="font-semibold">Case / Entry ID:</span> {item.case_id || "Not available in response"}</p>
+                    <p><span className="font-semibold">Source Document:</span> {item.source_authority || cleanMeta(item.case_title) || "Not available in response"}</p>
+                    <p>
+                      <span className="font-semibold">Page Anchor:</span>{" "}
+                      {item.page_start != null
+                        ? item.page_end != null && item.page_end !== item.page_start
+                          ? `Pages ${item.page_start}–${item.page_end}`
+                          : `Page ${item.page_start}`
+                        : "Not available in response"}
+                    </p>
+                    <p className="break-all">
+                      <span className="font-semibold">Source Hash:</span>{" "}
+                      {item.source_doc_hash || item.source_hash || "Not available in response"}
+                    </p>
+                    <p>
+                      <span className="font-semibold">Verification Status:</span>{" "}
+                      {item.verification_status ||
+                        (item.document_type === "bsa_statutory_text"
+                          ? "pending_review"
+                          : "Judicial Order (Indexed)")}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {isNavy && isHighlightedActive && (
@@ -463,7 +473,7 @@ export function CaseReferenceCard({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: EASE_JUDICIAL }}
+            transition={{ duration: 0.36, ease: EASE_JUDICIAL }}
             className={`overflow-hidden border-t transition-colors duration-300 ${
               isNavy
                 ? isHighlightedActive

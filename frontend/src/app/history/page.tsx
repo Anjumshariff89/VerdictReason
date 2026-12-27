@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Clock, History, Loader2, RotateCw, Search, Trash2 } from "lucide-react";
+import { AnimatedCard, MACRO_SPRING } from "@/components/motion/primitives";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -226,57 +228,69 @@ export default function HistoryPage() {
           </div>
 
           <div className="space-y-3">
-            {items.map((entry) => (
-              <Card key={entry.id} className="flex flex-col gap-3 border-[#E2E8F0] p-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-1">
-                  <p className="font-serif-display text-base font-semibold text-[#102A43]">
-                    {entry.query}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#334E68]">
-                    <span className="font-mono-code">{new Date(entry.created_at).toLocaleString()}</span>
-                    <Badge>{entry.result_count} cases</Badge>
-                    <Badge variant="gold">{entry.status}</Badge>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setWorkspaceState(entry.query, entry.filters, null);
-                      router.push("/search?autorun=1");
-                    }}
-                  >
-                    <RotateCw className="h-3.5 w-3.5" />
-                    <span>Re-run</span>
-                  </Button>
-                  {pendingDeleteId === entry.id ? (
-                    <>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => void handleDeleteOne(entry.id)}
-                        className="border-[#9B2C2C] text-[#9B2C2C]"
-                      >
-                        Confirm Delete
-                      </Button>
-                      <Button type="button" variant="ghost" onClick={() => setPendingDeleteId(null)}>
-                        Cancel
-                      </Button>
-                    </>
-                  ) : (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      aria-label={`Delete ${entry.query}`}
-                      onClick={() => setPendingDeleteId(entry.id)}
-                    >
-                      <Trash2 className="h-4 w-4 text-[#9B2C2C]" />
-                    </Button>
-                  )}
-                </div>
-              </Card>
-            ))}
+            <AnimatePresence initial={false}>
+              {items.map((entry) => (
+                <motion.div
+                  key={entry.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+                  transition={MACRO_SPRING}
+                >
+                  <AnimatedCard>
+                    <Card className="flex flex-col gap-3 border-[#E2E8F0] p-5 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="space-y-1">
+                        <p className="font-serif-display text-base font-semibold text-[#102A43]">
+                          {entry.query}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#334E68]">
+                          <span className="font-mono-code">{new Date(entry.created_at).toLocaleString()}</span>
+                          <Badge>{entry.result_count} cases</Badge>
+                          <Badge variant="gold">{entry.status}</Badge>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => {
+                            setWorkspaceState(entry.query, entry.filters, null);
+                            router.push("/search?autorun=1");
+                          }}
+                        >
+                          <RotateCw className="h-3.5 w-3.5" />
+                          <span>Re-run</span>
+                        </Button>
+                        {pendingDeleteId === entry.id ? (
+                          <>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={() => void handleDeleteOne(entry.id)}
+                              className="border-[#9B2C2C] text-[#9B2C2C]"
+                            >
+                              Confirm Delete
+                            </Button>
+                            <Button type="button" variant="ghost" onClick={() => setPendingDeleteId(null)}>
+                              Cancel
+                            </Button>
+                          </>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            aria-label={`Delete ${entry.query}`}
+                            onClick={() => setPendingDeleteId(entry.id)}
+                          >
+                            <Trash2 className="h-4 w-4 text-[#9B2C2C]" />
+                          </Button>
+                        )}
+                      </div>
+                    </Card>
+                  </AnimatedCard>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         </>
       )}

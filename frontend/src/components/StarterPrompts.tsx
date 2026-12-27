@@ -81,22 +81,22 @@ export function StarterPrompts({
               key={item.title}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className="group flex items-stretch justify-between gap-3 rounded-2xl border border-[#E5E2DA] bg-white p-4 transition-all duration-200 hover:border-[#B45309]/50 hover:shadow-sm"
+              className="group flex items-stretch justify-between gap-3 rounded-2xl border border-[#334155] bg-[#0F172A]/90 p-4 transition-all duration-200 hover:border-[#D4AF37]/55 hover:shadow-lg"
             >
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => (onFill ? onFill(item.question) : onSelect(item.question))}
-                className="flex flex-1 items-start gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] rounded-xl disabled:opacity-55"
+                className="flex flex-1 items-start gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-xl disabled:opacity-55"
               >
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FEF3E2] text-[#B45309]">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#1E293B] text-[#FBBF24]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <span className="block text-sm font-semibold text-[#0F172A]">
+                  <span className="block text-sm font-semibold text-[#F8FAFC]">
                     {item.title}
                   </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-[#475569]">
+                  <span className="mt-0.5 block text-xs leading-relaxed text-[#CBD5E1]">
                     &ldquo;{item.question}&rdquo;
                   </span>
                 </div>
@@ -109,7 +109,7 @@ export function StarterPrompts({
                 aria-label={`Run query: ${item.title}`}
                 title="Run query"
                 className={cn(
-                  "inline-flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] text-[#0F172A] transition-colors hover:border-[#B45309] hover:bg-[#0F172A] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] disabled:opacity-55"
+                  "inline-flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-xl border border-[#334155] bg-[#1E293B] text-[#FBBF24] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] disabled:opacity-55"
                 )}
               >
                 <Play className="h-4 w-4" />

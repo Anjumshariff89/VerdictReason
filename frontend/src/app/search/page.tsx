@@ -1,7 +1,9 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { MACRO_SPRING, StaggerContainer, StaggerItem } from "@/components/motion/primitives";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { AgentTracePanel } from "@/components/AgentTracePanel";
@@ -34,6 +36,7 @@ function toFriendlySearchError(err: unknown): string {
 }
 
 function SearchWorkspaceInner() {
+  const prefersReduced = useReducedMotion();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { query, filters, response, recordSearchResult } = useResearch();
@@ -110,42 +113,86 @@ function SearchWorkspaceInner() {
   const activeData = mutation.data || response;
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={prefersReduced ? false : { opacity: 0, x: -20, y: 32 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-6"
+    >
       <PageHeader
         title="AI Legal Search"
         subtitle="Hybrid semantic & keyword retrieval grounded in the indexed Indian bail corpus."
       />
 
-      <QueryFilterForm
-        externalQuery={query}
-        externalFilters={filters}
-        isPending={mutation.isPending}
-        onSubmitQuery={(q, f) => mutation.mutate({ q, f })}
-      />
-
-      {!activeData && !mutation.isPending && !mutation.isError && (
-        <StarterPrompts
-          disabled={mutation.isPending}
-          onSelect={(prompt) => mutation.mutate({ q: prompt, f: {} })}
+      <motion.div
+        initial={prefersReduced ? false : { opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <QueryFilterForm
+          externalQuery={query}
+          externalFilters={filters}
+          isPending={mutation.isPending}
+          onSubmitQuery={(q, f) => mutation.mutate({ q, f })}
         />
-      )}
+      </motion.div>
 
-      {mutation.isPending && <SearchLoadingTracker />}
+      <AnimatePresence mode="wait">
+        {!activeData && !mutation.isPending && !mutation.isError && (
+          <motion.div
+            key="starter"
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
+            transition={MACRO_SPRING}
+          >
+            <StarterPrompts
+              disabled={mutation.isPending}
+              onSelect={(prompt) => mutation.mutate({ q: prompt, f: {} })}
+            />
+          </motion.div>
+        )}
 
-      {mutation.isError && (
-        <ErrorState
-          title="Unable to complete legal search"
-          message={toFriendlySearchError(mutation.error)}
-          onRetry={() => {
-            if (query.trim().length >= 3) {
-              mutation.mutate({ q: query, f: filters });
-            }
-          }}
-        />
-      )}
+        {mutation.isPending && (
+          <motion.div
+            key="loading"
+            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={MACRO_SPRING}
+          >
+            <SearchLoadingTracker />
+          </motion.div>
+        )}
 
-      {!mutation.isPending && activeData && (
-        <section className="relative overflow-visible rounded-3xl border border-[#B45309]/35 bg-[#0F172A] p-5 shadow-xl md:p-6">
+        {mutation.isError && (
+          <motion.div
+            key="error"
+            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={MACRO_SPRING}
+          >
+            <ErrorState
+              title="Unable to complete legal search"
+              message={toFriendlySearchError(mutation.error)}
+              onRetry={() => {
+                if (query.trim().length >= 3) {
+                  mutation.mutate({ q: query, f: filters });
+                }
+              }}
+            />
+          </motion.div>
+        )}
+
+        {!mutation.isPending && activeData && (
+          <motion.section
+            key={`results-${activeData.query}-${activeData.status}`}
+            initial={prefersReduced ? false : { opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-visible rounded-3xl border border-[#B45309]/35 bg-[#0F172A] p-5 shadow-xl md:p-6"
+          >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_top_right,rgba(180,83,9,0.12),transparent_60%)]"
@@ -200,27 +247,29 @@ function SearchWorkspaceInner() {
                     )}
                   </button>
                 </div>
-                <div className={mobileCasesOpen ? "space-y-3" : "hidden space-y-3 lg:block"}>
+                <StaggerContainer className={mobileCasesOpen ? "space-y-3" : "hidden space-y-3 lg:block"}>
                   {activeData.retrieved_cases.map((item, idx) => {
                     const caseKey = getCaseKey(item);
                     return (
-                      <CaseReferenceCard
-                        key={caseKey}
-                        item={item}
-                        index={idx}
-                        surface="navy"
-                      />
+                      <StaggerItem key={caseKey}>
+                        <CaseReferenceCard
+                          item={item}
+                          index={idx}
+                          surface="navy"
+                        />
+                      </StaggerItem>
                     );
                   })}
-                </div>
+                </StaggerContainer>
               </div>
             )}
           </div>
-        </section>
-      )}
+        </motion.section>
+        )}
+      </AnimatePresence>
 
       <DisclaimerFooter />
-    </div>
+    </motion.div>
   );
 }
 

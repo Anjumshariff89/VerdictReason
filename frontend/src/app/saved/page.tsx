@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Bookmark, FolderOpen, FolderPlus, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { AnimatedCard, MACRO_SPRING } from "@/components/motion/primitives";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -416,93 +418,104 @@ export default function SavedPage() {
           />
         ) : (
           <div className="space-y-3">
-            {filteredAnalyses.map((item) => (
-              <Card
-                key={item.id}
-                className="flex flex-col gap-3 border-[#E2E8F0] p-5 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="space-y-1">
-                  <p className="font-serif-display text-base font-semibold text-[#102A43]">
-                    {item.query}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#334E68]">
-                    <span className="font-mono-code">Saved {new Date(item.created_at).toLocaleString()}</span>
-                    <Badge>{(item.response.retrieved_cases || []).length} cases</Badge>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {collections.length > 0 && (
-                    <select
-                      aria-label={`Add ${item.query} to collection`}
-                      defaultValue=""
-                      onChange={async (e) => {
-                        const colId = e.target.value;
-                        e.target.value = "";
-                        if (!colId) return;
-                        try {
-                          await addCollectionItemRemote(colId, item.id);
-                          setCollections((prev) =>
-                            prev.map((c) =>
-                              c.id === colId && !c.saved_ids.includes(item.id)
-                                ? { ...c, saved_ids: [...c.saved_ids, item.id] }
-                                : c
-                            )
-                          );
-                          setActionNotice("Added saved analysis to collection.");
-                        } catch (err) {
-                          setActionNotice(
-                            err instanceof Error ? err.message : "Could not add to collection."
-                          );
-                        }
-                      }}
-                      className="min-h-[38px] rounded-xl border border-[#E2E8F0] bg-white px-2.5 text-xs text-[#102A43]"
+            <AnimatePresence initial={false}>
+              {filteredAnalyses.map((item) => (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+                  transition={MACRO_SPRING}
+                >
+                  <AnimatedCard>
+                    <Card
+                      className="flex flex-col gap-3 border-[#E2E8F0] p-5 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <option value="">+ Add to Collection</option>
-                      {collections.map((c) => (
-                        <option key={c.id} value={c.id} disabled={c.saved_ids.includes(item.id)}>
-                          {c.name} {c.saved_ids.includes(item.id) ? "(Added)" : ""}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setWorkspaceState(item.query, item.filters, item.response);
-                      router.push("/analysis");
-                    }}
-                  >
-                    <span>Open</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Button>
-                  {pendingDeleteId === item.id ? (
-                    <>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => void handleDeleteSaved(item.id)}
-                        className="border-[#9B2C2C] text-[#9B2C2C]"
-                      >
-                        Confirm Delete
-                      </Button>
-                      <Button type="button" variant="ghost" onClick={() => setPendingDeleteId(null)}>
-                        Cancel
-                      </Button>
-                    </>
-                  ) : (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      aria-label={`Remove ${item.query}`}
-                      onClick={() => setPendingDeleteId(item.id)}
-                    >
-                      <Trash2 className="h-4 w-4 text-[#9B2C2C]" />
-                    </Button>
-                  )}
-                </div>
-              </Card>
-            ))}
+                      <div className="space-y-1">
+                        <p className="font-serif-display text-base font-semibold text-[#102A43]">
+                          {item.query}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#334E68]">
+                          <span className="font-mono-code">Saved {new Date(item.created_at).toLocaleString()}</span>
+                          <Badge>{(item.response.retrieved_cases || []).length} cases</Badge>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {collections.length > 0 && (
+                          <select
+                            aria-label={`Add ${item.query} to collection`}
+                            defaultValue=""
+                            onChange={async (e) => {
+                              const colId = e.target.value;
+                              e.target.value = "";
+                              if (!colId) return;
+                              try {
+                                await addCollectionItemRemote(colId, item.id);
+                                setCollections((prev) =>
+                                  prev.map((c) =>
+                                    c.id === colId && !c.saved_ids.includes(item.id)
+                                      ? { ...c, saved_ids: [...c.saved_ids, item.id] }
+                                      : c
+                                  )
+                                );
+                                setActionNotice("Added saved analysis to collection.");
+                              } catch (err) {
+                                setActionNotice(
+                                  err instanceof Error ? err.message : "Could not add to collection."
+                                );
+                              }
+                            }}
+                            className="min-h-[38px] rounded-xl border border-[#E2E8F0] bg-white px-2.5 text-xs text-[#102A43]"
+                          >
+                            <option value="">+ Add to Collection</option>
+                            {collections.map((c) => (
+                              <option key={c.id} value={c.id} disabled={c.saved_ids.includes(item.id)}>
+                                {c.name} {c.saved_ids.includes(item.id) ? "(Added)" : ""}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => {
+                            setWorkspaceState(item.query, item.filters, item.response);
+                            router.push("/analysis");
+                          }}
+                        >
+                          <span>Open</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Button>
+                        {pendingDeleteId === item.id ? (
+                          <>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={() => void handleDeleteSaved(item.id)}
+                              className="border-[#9B2C2C] text-[#9B2C2C]"
+                            >
+                              Confirm Delete
+                            </Button>
+                            <Button type="button" variant="ghost" onClick={() => setPendingDeleteId(null)}>
+                              Cancel
+                            </Button>
+                          </>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            aria-label={`Remove ${item.query}`}
+                            onClick={() => setPendingDeleteId(item.id)}
+                          >
+                            <Trash2 className="h-4 w-4 text-[#9B2C2C]" />
+                          </Button>
+                        )}
+                      </div>
+                    </Card>
+                  </AnimatedCard>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         )
       ) : filteredCases.length === 0 ? (

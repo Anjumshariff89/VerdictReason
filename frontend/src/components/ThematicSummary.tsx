@@ -509,26 +509,32 @@ export function ThematicSummary({
                     }`}
                   >
                     {snapshot.granted > 0 && (
-                      <div
-                        style={{
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{
                           width: `${(snapshot.granted / snapshot.knownOutcomeTotal) * 100}%`,
                         }}
+                        transition={{ duration: 0.55, ease: EASE_JUDICIAL }}
                         className="h-full bg-[#166534]"
                       />
                     )}
                     {snapshot.rejected > 0 && (
-                      <div
-                        style={{
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{
                           width: `${(snapshot.rejected / snapshot.knownOutcomeTotal) * 100}%`,
                         }}
+                        transition={{ duration: 0.55, delay: 0.08, ease: EASE_JUDICIAL }}
                         className="h-full bg-[#991B1B]"
                       />
                     )}
                     {snapshot.cancelled > 0 && (
-                      <div
-                        style={{
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{
                           width: `${(snapshot.cancelled / snapshot.knownOutcomeTotal) * 100}%`,
                         }}
+                        transition={{ duration: 0.55, delay: 0.16, ease: EASE_JUDICIAL }}
                         className="h-full bg-[#F59E0B]"
                       />
                     )}
@@ -699,8 +705,11 @@ export function ThematicSummary({
                 </p>
               )}
               {parsed.themes.map((theme, themeIdx) => (
-                <div
+                <motion.div
                   key={theme.heading}
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.48, delay: Math.min(themeIdx * 0.1, 0.4), ease: EASE_JUDICIAL }}
                   className={
                     isNavy
                       ? `space-y-3 ${themeIdx > 0 ? "border-t border-[#334155]/75 pt-5" : ""}`
@@ -752,14 +761,27 @@ export function ThematicSummary({
                       );
                     })}
                   </ul>
-                </div>
+                </motion.div>
               ))}
             </div>
           ) : (
-            <Alert variant="info">
-              {data.fallback_reason ||
-                "AI synthesis is temporarily unavailable. Displaying the retrieved Case Reference Cards below."}
-            </Alert>
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: EASE_JUDICIAL }}
+            >
+              <Alert
+                variant="info"
+                className={
+                  isNavy
+                    ? "border-[#B45309]/45 bg-[#1E293B]/90 text-[#E2E8F0]"
+                    : undefined
+                }
+              >
+                {data.fallback_reason ||
+                  "AI synthesis is temporarily unavailable. Displaying the retrieved Case Reference Cards below."}
+              </Alert>
+            </motion.div>
           )}
         </CardContent>
       </Card>

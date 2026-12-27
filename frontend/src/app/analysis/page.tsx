@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CaseReferenceCard, toCaseDomId } from "@/components/CaseReferenceCard";
 import { CoverageStateBanner } from "@/components/CoverageStateBanner";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
+import { StaggerContainer, StaggerItem } from "@/components/motion/primitives";
 import { RetrievedDistributionChart } from "@/components/RetrievedDistributionChart";
 import { ThematicSummary } from "@/components/ThematicSummary";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
@@ -115,12 +116,16 @@ export default function AnalysisPage() {
           </Card>
 
           <div className="space-y-3">
-            <h2 className="font-serif-display text-lg font-semibold text-[#102A43]">
+            <h2 className="font-serif-display text-lg font-semibold text-[#F8F4EC]">
               Supporting Precedents ({cases.length})
             </h2>
-            {cases.map((item, idx) => (
-              <CaseReferenceCard key={getCaseKey(item)} item={item} index={idx} />
-            ))}
+            <StaggerContainer className="space-y-3">
+              {cases.map((item, idx) => (
+                <StaggerItem key={getCaseKey(item)}>
+                  <CaseReferenceCard item={item} index={idx} />
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
           </div>
         </>
       )}

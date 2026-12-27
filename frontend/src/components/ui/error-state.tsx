@@ -12,16 +12,24 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <Alert variant="error" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <Alert
+      variant="error"
+      className="flex flex-col gap-3 border-[#9B2C2C]/60 bg-[#1F1215]/95 text-[#FECACA] sm:flex-row sm:items-center sm:justify-between"
+    >
       <div className="flex items-start gap-3">
-        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FCA5A5]" />
         <div>
-          <p className="font-semibold">{title}</p>
-          <p className="mt-0.5 text-xs opacity-90">{message}</p>
+          <p className="font-semibold text-[#FEE2E2]">{title}</p>
+          <p className="mt-0.5 text-xs text-[#FECACA]/90">{message}</p>
         </div>
       </div>
       {onRetry && (
-        <Button type="button" variant="outline" onClick={onRetry} className="shrink-0">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onRetry}
+          className="shrink-0 border-[#FCA5A5]/40 bg-[#2D161B] text-[#FEE2E2] hover:border-[#FCA5A5] hover:bg-[#3B1D24]"
+        >
           <RefreshCw className="h-4 w-4" />
           <span>Retry</span>
         </Button>

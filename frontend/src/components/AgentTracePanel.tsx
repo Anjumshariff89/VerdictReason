@@ -1,23 +1,20 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
   AlertTriangle,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  CircleDashed,
   Database,
   FileCheck2,
-  Loader2,
   RefreshCw,
   Scale,
   ShieldAlert,
   ShieldCheck,
-  SkipForward,
-  XCircle,
 } from "lucide-react";
 import { useState } from "react";
+import { MACRO_SPRING, MICRO_SPRING, TimelineNode } from "@/components/motion/primitives";
 import type { AgentTrace, TraceStage } from "@/types/bail";
 
 function StageStatusBadge({ status }: { status: TraceStage["status"] }) {
@@ -51,47 +48,6 @@ function StageStatusBadge({ status }: { status: TraceStage["status"] }) {
   );
 }
 
-function StageStatusIcon({ status }: { status: TraceStage["status"] }) {
-  if (status === "completed") {
-    return <CheckCircle2 className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />;
-  }
-  if (status === "running") {
-    return <Loader2 className="h-4 w-4 animate-spin text-[#FBBF24]" aria-hidden="true" />;
-  }
-  if (status === "failed") {
-    return <XCircle className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />;
-  }
-  if (status === "skipped") {
-    return <SkipForward className="h-4 w-4 text-[#94A3B8]" aria-hidden="true" />;
-  }
-  return <CircleDashed className="h-4 w-4 text-[#64748B]" aria-hidden="true" />;
-}
-
-function TimelineStageItem({ stage, isLast }: { stage: TraceStage; isLast: boolean }) {
-  return (
-    <li className="relative flex gap-3 pb-3.5 last:pb-0">
-      {!isLast && (
-        <span
-          aria-hidden="true"
-          className="absolute left-[11px] top-6 bottom-0 w-px bg-[#334155]"
-        />
-      )}
-      <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#334155] bg-[#0F172A]">
-        <StageStatusIcon status={stage.status} />
-      </span>
-      <div className="min-w-0 flex-1 pt-0.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-[#F8FAFC]">{stage.label}</span>
-          <StageStatusBadge status={stage.status} />
-        </div>
-        <p className="mt-0.5 text-[11px] leading-relaxed text-[#CBD5E1]">
-          {stage.detail || "Not available"}
-        </p>
-      </div>
-    </li>
-  );
-}
-
 function MetricRow({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] py-1 last:border-b-0">
@@ -103,6 +59,7 @@ function MetricRow({ label, value }: { label: string; value: string | number }) 
 
 export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
   const [expanded, setExpanded] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   if (!trace) return null;
 
@@ -163,15 +120,18 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
           </span>
         </div>
 
-        <button
+        <motion.button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
+          whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+          transition={MICRO_SPRING}
           className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-[#334155] bg-[#334155]/80 px-2.5 py-1 text-[11px] font-semibold text-[#FBBF24] transition-colors hover:border-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
         >
           <span>{expanded ? "Hide Trace" : "View Trace"}</span>
           {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-        </button>
+        </motion.button>
       </div>
 
       {trace.user_message && (
@@ -184,35 +144,58 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
         </div>
       )}
 
-      {expanded && (
-        <div className="mt-3 space-y-4 border-t border-[#334155] pt-4 text-[11px] text-[#E2E8F0]">
-          {/* Vertical Processing Timeline */}
-          <div>
-            <p className="mb-2.5 flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#FBBF24]">
-              <Scale className="h-3.5 w-3.5" />
-              Processing Timeline
-            </p>
-            {stages.length > 0 ? (
-              <ol className="space-y-0">
-                {stages.map((stage, idx) => (
-                  <TimelineStageItem
-                    key={`${stage.id}-${idx}`}
-                    stage={stage}
-                    isLast={idx === stages.length - 1}
-                  />
-                ))}
-              </ol>
-            ) : (
-              <p className="rounded-xl border border-[#334155] bg-[#1E293B]/60 px-3 py-2 text-[#94A3B8]">
-                Stage-by-stage timeline details: Not available
-              </p>
-            )}
-          </div>
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={MACRO_SPRING}
+            className="mt-3 space-y-4 overflow-hidden border-t border-[#334155] pt-4 text-[11px] text-[#E2E8F0]"
+          >
+            {/* Vertical Processing Timeline */}
+            <div>
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#FBBF24]">
+                  <Scale className="h-3.5 w-3.5" />
+                  Processing Timeline
+                </p>
+                {stages.length > 0 && (
+                  <span className="font-mono-code rounded border border-[#334155] bg-[#1E293B] px-2 py-0.5 text-[10px] text-[#CBD5E1]">
+                    {stages.filter((s) => s.status === "completed").length}/{stages.length} completed
+                  </span>
+                )}
+              </div>
+              {stages.length > 0 ? (
+                <ol className="space-y-0">
+                  {stages.map((stage, idx) => (
+                    <TimelineNode
+                      key={`${stage.id}-${idx}`}
+                      label={stage.label}
+                      status={stage.status}
+                      detail={stage.detail}
+                      index={idx}
+                      isLast={idx === stages.length - 1}
+                      badge={<StageStatusBadge status={stage.status} />}
+                    />
+                  ))}
+                </ol>
+              ) : (
+                <p className="rounded-xl border border-[#334155] bg-[#1E293B]/60 px-3 py-2 text-[#94A3B8]">
+                  Stage-by-stage timeline details: Not available
+                </p>
+              )}
+            </div>
 
           {/* 3-Column Diagnostics Grid: Retrieval, Evidence Critic, Auditor Gate */}
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
             {/* Retrieval Summary */}
-            <div className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3"
+            >
               <p className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
                 <Database className="h-3.5 w-3.5 text-[#FBBF24]" />
                 Retrieval Summary
@@ -244,10 +227,15 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
                 label="After deduplication"
                 value={retrieval?.deduplicated_passages ?? trace.retrieved_case_count}
               />
-            </div>
+            </motion.div>
 
             {/* Evidence Evaluation */}
-            <div className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3"
+            >
               <p className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
                 <FileCheck2 className="h-3.5 w-3.5 text-[#FBBF24]" />
                 Evidence Evaluation
@@ -290,10 +278,15 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
                     ? "The retrieved judgments did not provide enough supporting material to generate a reliable answer."
                     : "Not available")}
               </p>
-            </div>
+            </motion.div>
 
             {/* Citation Audit Information */}
-            <div className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-xl border border-[#334155] bg-[#1E293B]/55 p-3"
+            >
               <p className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
                 <ShieldAlert className="h-3.5 w-3.5 text-[#FBBF24]" />
                 Citation Audit (Auditor Gate)
@@ -322,7 +315,7 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
               <p className="mt-2 text-[10px] leading-relaxed text-[#94A3B8]">
                 Reference matching verifies that cited case IDs appear in retrieved excerpts; it does not certify legal correctness or original judgment authenticity.
               </p>
-            </div>
+            </motion.div>
           </div>
 
           {trace.retry_reason && (
@@ -346,8 +339,9 @@ export function AgentTracePanel({ trace }: { trace?: AgentTrace | null }) {
               </ol>
             </div>
           )}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

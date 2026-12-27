@@ -24,6 +24,7 @@ import {
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { useResearch } from "@/context/ResearchContext";
 import { LoginModal } from "@/components/LoginModal";
+import { AnimatedPage, AnimatedStatusIndicator, MACRO_SPRING } from "@/components/motion/primitives";
 import { WorkspaceTabBackdrop } from "@/components/WorkspaceTabBackdrop";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { isProtectedRoute } from "@/lib/auth";
@@ -79,7 +80,12 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const { sidebarCollapsed, setSidebarCollapsed } = useResearch();
   const { session, initializing, openLoginModal, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
@@ -220,15 +226,22 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                         aria-current={active ? "page" : undefined}
                         title={collapsed ? item.label : undefined}
                         className={cn(
-                          "flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]",
+                          "relative flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]",
                           collapsed && "justify-center px-2",
                           active
-                            ? "border-l-4 border-[#C59B43] bg-[#C59B43]/15 text-[#F8F4EC] shadow-[0_0_14px_rgba(197,155,67,0.14)]"
+                            ? "text-[#F8F4EC]"
                             : "text-[#D6CEC0] hover:bg-[#141D2F] hover:text-[#E7C68E]"
                         )}
                       >
-                        <Icon className={cn("h-4 w-4 shrink-0", active && "text-[#E7C68E]")} />
-                        {!collapsed && <span className="truncate">{item.label}</span>}
+                        {active && (
+                          <motion.span
+                            layoutId="sidebar-active-indicator"
+                            transition={MACRO_SPRING}
+                            className="absolute inset-0 rounded-xl border-l-4 border-[#C59B43] bg-[#C59B43]/15 shadow-[0_0_14px_rgba(197,155,67,0.14)]"
+                          />
+                        )}
+                        <Icon className={cn("relative z-10 h-4 w-4 shrink-0", active && "text-[#E7C68E]")} />
+                        {!collapsed && <span className="relative z-10 truncate">{item.label}</span>}
                       </Link>
                     </li>
                   );
@@ -299,7 +312,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={mounted ? "user" : "never"}>
     <div
       className={cn(
         "relative flex min-h-screen",
@@ -349,7 +362,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="absolute right-3 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#C8BEB0] hover:bg-[#141D2F] hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
+                className="absolute right-3 top-3.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#C8BEB0] hover:bg-[#141D2F] hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -366,7 +379,10 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           !isOverview && (sidebarCollapsed ? "lg:pl-[72px]" : "lg:pl-[272px]")
         )}
       >
-        <header
+        <motion.header
+          initial={{ y: -12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ ...MACRO_SPRING, delay: 0.05 }}
           className={cn(
             "no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b px-4 backdrop-blur-md md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
             isOverview
@@ -395,13 +411,18 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 className="flex items-center gap-2.5 whitespace-nowrap rounded-lg pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43]"
                 title="VerdictReason — Grounded Court Reasoning Analyser"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C59B43]/45 bg-[#1E1711]/90 p-1 shadow-[0_0_12px_rgba(197,155,67,0.18)]">
+                <motion.div
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ ...MACRO_SPRING, delay: 0.08 }}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C59B43]/45 bg-[#1E1711]/90 p-1 shadow-[0_0_12px_rgba(197,155,67,0.18)]"
+                >
                   <img
                     src="/images/verdict-reason-logo.png"
                     alt="VerdictReason logo"
                     className="h-full w-full object-contain"
                   />
-                </div>
+                </motion.div>
                 <div className="leading-tight">
                   <div className="flex items-center gap-2">
                     <span className="font-serif-display text-base font-bold tracking-wide text-[#F8F4EC] md:text-lg">
@@ -434,37 +455,35 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
               aria-label="Overview quick links"
               className="hidden items-center justify-center gap-5 whitespace-nowrap text-xs font-medium text-[#D6CEC0] lg:flex xl:gap-6"
             >
-              <Link
-                href="/"
-                aria-current="page"
-                className="border-b-2 border-[#C59B43] pb-1 text-[#F8F4EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded-t"
-              >
-                Overview
-              </Link>
-              <Link
-                href="/search"
-                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
-              >
-                Analyser
-              </Link>
-              <Link
-                href="/resources"
-                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
-              >
-                BNS / BNSS
-              </Link>
-              <Link
-                href="/saved"
-                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
-              >
-                Saved
-              </Link>
-              <Link
-                href="/reports"
-                className="pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded"
-              >
-                Reports
-              </Link>
+              {[
+                { label: "Overview", href: "/" },
+                { label: "Analyser", href: "/search" },
+                { label: "BNS / BNSS", href: "/resources" },
+                { label: "Saved", href: "/saved" },
+                { label: "Reports", href: "/reports" },
+              ].map((navItem) => {
+                const active = normalizedPath === navItem.href;
+                return (
+                  <Link
+                    key={navItem.href}
+                    href={navItem.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative pb-1 transition-colors hover:text-[#E7C68E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B43] rounded",
+                      active && "text-[#F8F4EC]"
+                    )}
+                  >
+                    {navItem.label}
+                    {active && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        transition={MACRO_SPRING}
+                        className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#C59B43]"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
             </nav>
           ) : (
             <div
@@ -509,9 +528,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                   : "border-[#C59B43]/35 bg-[#141D2F]/90 text-[#E7C68E]"
               )}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
-              <span className="hidden xl:inline">Guardrails Active</span>
-              <span className="xl:hidden">Guardrails</span>
+              <AnimatedStatusIndicator label="Guardrails Active" tone="green" className="hidden xl:inline-flex" />
+              <AnimatedStatusIndicator label="Guardrails" tone="green" className="xl:hidden" />
             </span>
 
             <span
@@ -564,15 +582,10 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
               className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#A8792A] via-[#E7C68E] to-[#A8792A]"
             />
           )}
-        </header>
+        </motion.header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8">
-          <motion.div
-            key={normalizedPath}
-            initial={{ opacity: 0.96, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <AnimatedPage key={normalizedPath}>
             {routeProtected && initializing ? (
               <div className="mx-auto my-16 flex max-w-md flex-col items-center justify-center rounded-2xl border border-[#C59B43]/30 bg-[#0B111E]/90 p-8 text-center backdrop-blur-md">
                 <Loader2 className="h-6 w-6 animate-spin text-[#E7C68E]" />
@@ -610,7 +623,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             ) : (
               children
             )}
-          </motion.div>
+          </AnimatedPage>
         </main>
       </div>
     </div>

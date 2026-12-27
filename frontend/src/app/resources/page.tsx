@@ -4,6 +4,7 @@ import { BookOpen, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { DisclaimerFooter } from "@/components/DisclaimerFooter";
+import { AnimatedCard } from "@/components/motion/primitives";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -190,20 +191,22 @@ export default function ResourcesPage() {
                 g.explanation.toLowerCase().includes(q) ||
                 g.context.toLowerCase().includes(q)
               );
-            }).map((g) => (
-              <Card key={g.term} className="space-y-2 border-[#E2E8F0] p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-serif-display text-base font-semibold text-[#102A43]">
-                    {g.term}
-                  </h2>
-                  <Badge variant="gold">Bail Concept</Badge>
-                </div>
-                <p className="text-xs leading-relaxed text-[#102A43]">{g.explanation}</p>
-                <p className="text-xs leading-relaxed text-[#334E68]">
-                  <strong className="text-[#102A43]">Bail Context:</strong> {g.context}
-                </p>
-                <p className="font-mono-code text-[11px] text-[#334E68]">{g.statute}</p>
-              </Card>
+            }).map((g, idx) => (
+              <AnimatedCard key={g.term} delay={Math.min(idx * 0.03, 0.2)}>
+                <Card className="h-full space-y-2 border-[#E2E8F0] p-4 transition-colors hover:border-[#B4833E]/60">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-serif-display text-base font-semibold text-[#102A43]">
+                      {g.term}
+                    </h2>
+                    <Badge variant="gold">Bail Concept</Badge>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#102A43]">{g.explanation}</p>
+                  <p className="text-xs leading-relaxed text-[#334E68]">
+                    <strong className="text-[#102A43]">Bail Context:</strong> {g.context}
+                  </p>
+                  <p className="font-mono-code text-[11px] text-[#334E68]">{g.statute}</p>
+                </Card>
+              </AnimatedCard>
             ))}
           </div>
           <p className="text-[11px] text-[#334E68]">

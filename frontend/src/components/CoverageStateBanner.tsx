@@ -1,7 +1,9 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Info, ShieldAlert } from "lucide-react";
 import React from "react";
+import { MACRO_SPRING } from "@/components/motion/primitives";
 import type { AnalyzeResponse } from "@/types/bail";
 
 export function CoverageStateBanner({
@@ -11,6 +13,7 @@ export function CoverageStateBanner({
   data: AnalyzeResponse;
   surface?: "light" | "navy";
 }) {
+  const prefersReduced = useReducedMotion();
   const isNavy = surface === "navy";
   const noticeText = `${data.statutory_notice ?? ""} ${data.no_match_message ?? ""}`.toLowerCase();
   const isStatutoryFailClosed =
@@ -43,9 +46,19 @@ export function CoverageStateBanner({
   const isMixedPartial = hasVerifiedEvidence && isStatutoryFailClosed;
 
   return (
-    <div className="space-y-2.5" aria-live="polite">
+    <motion.div
+      key={`${data.status}-${isMixedPartial}-${isStatutoryFailClosed}`}
+      initial={prefersReduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={MACRO_SPRING}
+      className="space-y-2.5 transition-colors duration-300"
+      aria-live="polite"
+    >
       {hasVerifiedEvidence && (
-        <section
+        <motion.section
+          initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Verified evidence available"
           className={
             isNavy
@@ -67,11 +80,14 @@ export function CoverageStateBanner({
               permitted by active verification gates.
             </p>
           </div>
-        </section>
+        </motion.section>
       )}
 
       {isRetrievalUnavailable && (
-        <section
+        <motion.section
+          initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Retrieval service unavailable"
           className={
             isNavy
@@ -86,11 +102,14 @@ export function CoverageStateBanner({
               {data.no_match_message || "Retrieval or synthesis service is temporarily unavailable."}
             </p>
           </div>
-        </section>
+        </motion.section>
       )}
 
       {isJudicialInsufficient && (
-        <section
+        <motion.section
+          initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Judicial coverage insufficient"
           className={
             isNavy
@@ -105,11 +124,14 @@ export function CoverageStateBanner({
               Retrieved bail orders did not meet the minimum evidence threshold to support grounded judicial synthesis. This reflects judicial corpus coverage only, not a statutory verification failure.
             </p>
           </div>
-        </section>
+        </motion.section>
       )}
 
       {isStatutoryFailClosed && (
-        <section
+        <motion.section
+          initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           aria-label="BSA statutory fail-closed"
           className={
             isNavy
@@ -126,8 +148,8 @@ export function CoverageStateBanner({
               Authoritative BSA/IEA statutory text is unavailable because required qualified legal verification and reviewer sign-off are pending. Unverified statutory content is never surfaced as authoritative law.
             </p>
           </div>
-        </section>
+        </motion.section>
       )}
-    </div>
+    </motion.div>
   );
 }
